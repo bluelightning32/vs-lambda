@@ -83,7 +83,12 @@ public class TopLabelRenderer : BlockEntitySignRenderer {
 
   public override void OnRenderFrame(float deltaTime, EnumRenderStage stage) {
     if (loadedTexture == null) {
-      return;
+      if (_text.Length > 0) {
+        loadedTexture = RenderText();
+      }
+      if (loadedTexture == null) {
+        return;
+      }
     }
 
     IRenderAPI rpi = api.Render;
