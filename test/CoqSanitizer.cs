@@ -8,8 +8,8 @@ using Lambda.Token;
 public class CoqSanitizerTest {
   [TestMethod]
   public void DisallowDrop() {
-    Assert.ThrowsExactly<ArgumentException>(() =>
-    CoqSanitizer.Sanitize(new StringReader("Drop.\n")));
+    Assert.ThrowsExactly<ArgumentException>(
+        () => CoqSanitizer.Sanitize(new StringReader("Drop.\n")));
   }
 
   [TestMethod]
@@ -24,14 +24,15 @@ public class CoqSanitizerTest {
 
   [TestMethod]
   public void DisallowRedirect() {
-    Assert.ThrowsExactly<ArgumentException>(() =>
-    CoqSanitizer.Sanitize(new StringReader("Redirect \"escape\" Check nat.\n")));
+    Assert.ThrowsExactly<ArgumentException>(
+        () => CoqSanitizer.Sanitize(
+            new StringReader("Redirect \"escape\" Check nat.\n")));
   }
 
   [TestMethod]
   public void DisallowCD() {
-    Assert.ThrowsExactly<ArgumentException>(() =>
-    CoqSanitizer.Sanitize(new StringReader("Cd \"..\".\n")));
+    Assert.ThrowsExactly<ArgumentException>(
+        () => CoqSanitizer.Sanitize(new StringReader("Cd \"..\".\n")));
   }
 
   [TestMethod]

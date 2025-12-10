@@ -989,8 +989,8 @@ public class BlockNodeTemplateTest {
 
   [TestMethod]
   public void InvalidParent() {
-    Assert.ThrowsExactly<KeyNotFoundException>(() =>
-        _manager.ParseBlockNodeTemplate(JsonObject.FromJson(@"
+    Assert.ThrowsExactly<KeyNotFoundException>(
+        () => _manager.ParseBlockNodeTemplate(JsonObject.FromJson(@"
         {
           nodes: [
             {
@@ -1000,7 +1000,7 @@ public class BlockNodeTemplateTest {
             }
           ]
         }"),
-                                        0, 0));
+                                              0, 0));
   }
 
   [TestMethod]

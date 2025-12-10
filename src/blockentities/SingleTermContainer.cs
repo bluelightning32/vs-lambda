@@ -171,4 +171,10 @@ public class SingleTermContainer : BlockEntityOpenableContainer {
       invDialog = null;
     }
   }
+
+  public override void Dispose() {
+    base.Dispose();
+    _labelRenderer?.Dispose();
+    _labelRenderer = null;
+  }
 }
