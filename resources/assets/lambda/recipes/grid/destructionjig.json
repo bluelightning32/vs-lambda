@@ -2,7 +2,7 @@
   {
     ingredientPattern: "SPS,SCS,SSS",
     ingredients: {
-      "P": { type: "block", code: "game:claypot-burned" },
+      "P": { type: "block", code: "game:claypot-*-cooked" },
       "C": { type: "item", code: "game:clay-*" },
       "S": {
         type: "item", code: "game:stone-*", name: "stone",
@@ -22,7 +22,7 @@
   {
     ingredientPattern: "SPS,SCS,SSS",
     ingredients: {
-      "P": { type: "block", code: "game:claypot-burned" },
+      "P": { type: "block", code: "game:claypot-*-cooked" },
       "C": { type: "item", code: "game:clay-*" },
       "S": {
         type: "item", code: "game:flint"

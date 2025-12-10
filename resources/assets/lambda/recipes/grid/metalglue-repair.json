@@ -7,7 +7,7 @@
         name: "tool",
         allowedVariants: ["pickaxe", "axe-felling", "shovel", "blade-falx", "hoe", "prospectingpick", "knife-generic", "spear-generic" ]
       },
-      "B": { type: "block", code: "game:bowl-fired" }
+      "B": { type: "block", code: "game:bowl-*-fired" }
     },
     attributes: {
       liquidContainerProps: {
@@ -29,7 +29,7 @@
         name: "tool",
         allowedVariants: ["pickaxe", "axe-felling", "shovel", "blade-falx", "hoe", "prospectingpick", "knife-generic", "spear-generic" ]
       },
-      "B": { type: "block", code: "game:bowl-fired" }
+      "B": { type: "block", code: "game:bowl-*-fired" }
     },
     attributes: {
       liquidContainerProps: {
@@ -51,7 +51,7 @@
         name: "tool",
         allowedVariants: ["pickaxe", "axe-felling", "shovel", "blade-falx", "hoe", "prospectingpick", "knife-generic", "spear-generic" ]
       },
-      "B": { type: "block", code: "game:bowl-fired" }
+      "B": { type: "block", code: "game:bowl-*-fired" }
     },
     attributes: {
       liquidContainerProps: {
@@ -73,7 +73,7 @@
         name: "tool",
         allowedVariants: ["pickaxe", "axe-felling", "shovel", "blade-falx", "hoe", "prospectingpick", "knife-generic", "spear-generic" ]
       },
-      "B": { type: "block", code: "game:bowl-fired" }
+      "B": { type: "block", code: "game:bowl-*-fired" }
     },
     attributes: {
       liquidContainerProps: {
@@ -95,7 +95,7 @@
         name: "tool",
         allowedVariants: ["pickaxe", "axe-felling", "shovel", "blade-falx", "hoe", "prospectingpick", "knife-generic", "spear-generic" ]
       },
-      "B": { type: "block", code: "game:bowl-fired" }
+      "B": { type: "block", code: "game:bowl-*-fired" }
     },
     attributes: {
       liquidContainerProps: {
@@ -117,7 +117,7 @@
         name: "tool",
         allowedVariants: ["pickaxe", "axe-felling", "shovel", "blade-falx", "hoe", "prospectingpick", "knife-generic", "spear-generic" ]
       },
-      "B": { type: "block", code: "game:bowl-fired" }
+      "B": { type: "block", code: "game:bowl-*-fired" }
     },
     attributes: {
       liquidContainerProps: {
@@ -139,7 +139,7 @@
         name: "tool",
         allowedVariants: ["pickaxe", "axe-felling", "shovel", "blade-falx", "hoe", "prospectingpick", "knife-generic", "spear-generic" ]
       },
-      "B": { type: "block", code: "game:bowl-fired" }
+      "B": { type: "block", code: "game:bowl-*-fired" }
     },
     attributes: {
       liquidContainerProps: {
@@ -161,7 +161,7 @@
         name: "tool",
         allowedVariants: ["pickaxe", "axe-felling", "shovel", "blade-falx", "hoe", "prospectingpick", "knife-generic", "spear-generic" ]
       },
-      "B": { type: "block", code: "game:bowl-fired" }
+      "B": { type: "block", code: "game:bowl-*-fired" }
     },
     attributes: {
       liquidContainerProps: {
@@ -183,7 +183,7 @@
         name: "tool",
         allowedVariants: ["pickaxe", "axe-felling", "shovel", "blade-falx", "hoe", "prospectingpick", "knife-generic", "spear-generic" ]
       },
-      "B": { type: "block", code: "game:bowl-fired" }
+      "B": { type: "block", code: "game:bowl-*-fired" }
     },
     attributes: {
       liquidContainerProps: {

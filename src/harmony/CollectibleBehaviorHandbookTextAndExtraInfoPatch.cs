@@ -65,10 +65,10 @@ class CollectibleBehaviorHandbookTextAndExtraInfoPatch {
   [HarmonyPostfix]
   [HarmonyPatch("addProcessesIntoInfo")]
   static void addProcessesIntoInfoPostfix(
-      ref bool __result, ItemSlot inSlot, ICoreClientAPI capi,
+      ref bool __result, ICoreClientAPI capi,
       ActionConsumable<string> openDetailPageFor, ItemStack stack,
       List<RichTextComponentBase> components, float marginTop,
-      float marginBottom, bool haveText) {
+      float marginBottom, List<ItemStack> containers, List<ItemStack> fuels, bool haveText) {
     __result = InscriptionSystem.GetInstance(capi).AddHandbookProcessesIntoInfo(
         openDetailPageFor, stack, components, marginTop, marginBottom,
         __result);

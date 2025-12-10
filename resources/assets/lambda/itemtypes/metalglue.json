@@ -48,7 +48,7 @@
       tabs: ["general", "liquids"],
       stacks: [
         {
-          type: "block", code: "game:bowl-fired",
+          type: "block", code: "game:bowl-blue-fired",
           attributes: {
             ucontents: [ { type:"item", code: "lambda:metalglueportion-{metal}", makefull: true } ]
           }

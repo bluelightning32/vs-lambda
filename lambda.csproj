@@ -133,6 +133,9 @@
             resources, the build system automatically removes it from the zip
             temporary folder. Otherwise, if a resource was removed, it would
             keep getting packaged into the zip file on every subsequent build.
+
+            The @(property->'transform) syntax is a transform modifier.
+            https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-transforms?view=vs-2022
         -->
         <FileWrites
             Include="@(Package->'$(IntermediateOutputPath)/zip/%(Dest)')"/>

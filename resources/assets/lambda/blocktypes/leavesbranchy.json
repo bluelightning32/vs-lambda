@@ -88,7 +88,7 @@
   drops: [
     {
       type: "item",
-      code: "treeseed",
+      code: "treeseed-lambda",
       quantity: { avg: 0.10, var: 0 }
     },
     {

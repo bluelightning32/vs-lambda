@@ -6,7 +6,7 @@
       quantity: 2
     },
     "C": {
-      type: "item", code: "game:powder-charcoal-raw",
+      type: "item", code: "game:powder-charcoal",
       quantity: 2
     },
     "M": {
@@ -17,13 +17,13 @@
       ],
       quantity: 10
     },
-    "B": { type: "block", code: "game:bowl-fired" },
+    "B": { type: "block", code: "game:bowl-*-fired", name: "color" },
     "T": { type: "item", code: "term-gluegoal" }
   },
   width: 3,
   height: 2,
   output: {
-    type: "block", code: "game:bowl-fired",
+    type: "block", code: "game:bowl-{color}-fired",
     attributes: {
       ucontents: [ { type:"item", code: "lambda:metalglueportion-{metal}", makefull: true } ]
     }
