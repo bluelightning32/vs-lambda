@@ -1,6 +1,6 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Lambda.Tests;
+namespace Lambda.Test;
 
 using Lambda.Token;
 

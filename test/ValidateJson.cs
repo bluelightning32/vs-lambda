@@ -3,7 +3,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace Lambda.Tests;
+namespace Lambda.Test;
 
 [TestClass]
 public class ValidateJson {
@@ -11,19 +11,9 @@ public class ValidateJson {
   // https://learn.microsoft.com/en-us/visualstudio/test/how-to-create-a-data-driven-unit-test?view=vs-2022#add-a-testcontext-to-the-test-class
   public TestContext TestContext { get; set; } = null!;
 
-  private string ResourcesPath() {
-    string path = (string)TestContext.Properties["ResourcesPath"];
-    if (path is null) {
-      return null;
-    }
-
-    return Path.GetFullPath(
-        Path.Combine(TestContext.DeploymentDirectory, path));
-  }
-
   [TestMethod]
   public void Validate() {
-    string resources = ResourcesPath();
+    string resources = ServerApiWithAssets.LambdaResourcesPath;
     Assert.IsNotNull(resources);
     TestContext.WriteLine($"Json path: {resources}");
     int validated = 0;

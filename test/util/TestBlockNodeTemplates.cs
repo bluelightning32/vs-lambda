@@ -3,7 +3,7 @@ using Lambda.Network;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 
-namespace Lambda.Tests;
+namespace Lambda.Test;
 
 public class TestBlockNodeTemplates {
   public BlockNodeTemplate FourWay;

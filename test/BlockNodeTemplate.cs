@@ -7,7 +7,7 @@ using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Util;
 
-namespace Lambda.Tests;
+namespace Lambda.Test;
 
 [TestClass]
 public class BlockNodeTemplateTest {

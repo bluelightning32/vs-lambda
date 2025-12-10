@@ -3,7 +3,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Vintagestory.API.Client;
 using Vintagestory.API.MathTools;
 
-namespace Lambda.Tests;
+namespace Lambda.Test;
 
 [TestClass]
 public class MeshUtilTest {

@@ -1,20 +1,32 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="MSTest.Sdk/3.10.1">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
 
     <IsPackable>false</IsPackable>
+    <TestingPlatformDotnetTestSupport>false</TestingPlatformDotnetTestSupport>
+    <RunSettingsFilePath>test.runsettings</RunSettingsFilePath>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.3.2" />
-    <PackageReference Include="MSTest.TestAdapter" Version="2.2.10" />
-    <PackageReference Include="MSTest.TestFramework" Version="2.2.10" />
+    <PackageReference Include="Mono.Cecil" version="0.11.6.0" />
     <PackageReference Include="coverlet.collector" Version="3.1.2" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <Reference Include="VintagestoryAPI">
       <HintPath>$(VINTAGE_STORY)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(VINTAGE_STORY)/VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSSurvivalMod">
+      <HintPath>$(VINTAGE_STORY)/Mods/VSSurvivalMod.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSEssentials">
+      <HintPath>$(VINTAGE_STORY)/Mods/VSEssentials.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
@@ -23,41 +35,34 @@
     <ProjectReference Include="../lambda.csproj">
       <Targets>Build</Targets>
     </ProjectReference>
+    <ResourcesPath Include="../resources"/>
   </ItemGroup>
 
   <!--
-    Copy test.runsettings config to the output directory and set its
-    ResourcesPath property to the path of the resources directory relative to
-    the test build directory. The test will use this to find and validate the
-    json files in the resources directory.
+    Write the location of the resources source directory to the output
+    directory. The test will use this to find and validate the json files in
+    the resources directory.
   -->
-  <Target Name="testconfig" AfterTargets="Build" Inputs="test.runsettings" Outputs="$(OutputPath)test.runsettings">
+  <Target Name="resourcespath" BeforeTargets="VSTest" Inputs="../resources/" Outputs="$(OutputPath)resourcespath.txt">
+    <WriteLinesToFile
+        File="$(OutputPath)resourcespath.txt"
+        Lines="&quot;%(ResourcesPath.FullPath)&quot;"
+        Overwrite="true"
+        Encoding="Unicode"/>
+  </Target>
+
+  <!-- Copy the modinfo.json file to the output directory so that the lambda
+       mod can be loaded from the test output directory. -->
+  <Target Name="modinfo" BeforeTargets="VSTest" Inputs="../resources/modinfo.json" Outputs="$(OutputPath)modinfo.json">
     <Copy
-      SourceFiles="test.runsettings"
-      DestinationFiles="$(OutputPath)test.runsettings"/>
-    <XmlPoke
-      XmlInputPath="$(OutputPath)test.runsettings"
-      Query="/RunSettings/TestRunParameters/Parameter[@name='ResourcesPath']/@value"
-      Value="$([System.IO.Path]::GetRelativePath('$(OutputPath)', '../resources'))"
-      />
+      SourceFiles="../resources/modinfo.json"
+      DestinationFiles="$(OutputPath)modinfo.json"
+      SkipUnchangedFiles="true"/>
   </Target>
 
   <!--
     Add an empty target so that DllOnly builds just the main dll when run for
     the solution. -->
   <Target Name="DllOnly"/>
-
-  <Target Name="setproperties" BeforeTargets="VSTest">
-    <PropertyGroup>
-      <!--
-        This property references the OutputPath property. However, the
-        OutputPath property is only set after all of the top level properties in
-        this file are evaluated. So the RunSettingsFilePath must be set inside
-        of a target so that it is evaluated after OutputPath is set, and before
-        the test is run.
-      -->
-      <RunSettingsFilePath>$(OutputPath)test.runsettings</RunSettingsFilePath>
-    </PropertyGroup>
-  </Target>
 
 </Project>

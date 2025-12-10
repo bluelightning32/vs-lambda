@@ -286,7 +286,7 @@ public class Manager {
         }
         if (sourceQueue.Key != _accessor.GetSource(item.Pos, item.NodeId)) {
           Debug("The queue claims node <{0}>:{1} has source {2}, but it " +
-                "really has source {3}.",
+                    "really has source {3}.",
                 item.Pos, item.NodeId, sourceQueue.Key,
                 _accessor.GetSource(item.Pos, item.NodeId));
           return false;
@@ -294,7 +294,7 @@ public class Manager {
         if (item.PropagationDistance !=
             _accessor.GetDistance(item.Pos, item.NodeId)) {
           Debug("The queue claims node <{0}>:{1} has distance {2}, but it " +
-                "really has distance {3}.",
+                    "really has distance {3}.",
                 item.Pos, item.NodeId, item.PropagationDistance,
                 _accessor.GetDistance(item.Pos, item.NodeId));
           return false;

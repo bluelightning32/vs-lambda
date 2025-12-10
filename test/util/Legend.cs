@@ -1,10 +1,9 @@
 using Lambda.Network;
 
-using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 
-namespace Lambda.Tests;
+namespace Lambda.Test;
 
 public class Legend {
   public readonly Dictionary<char, Tuple<BlockNodeTemplate, string>> Dict =

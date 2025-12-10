@@ -1,10 +1,9 @@
 using Lambda.Network;
 
-using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Util;
 
-namespace Lambda.Tests;
+namespace Lambda.Test;
 
 public class BlockNodeInfo {
   public BlockNodeTemplate Template;

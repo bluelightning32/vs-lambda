@@ -101,14 +101,15 @@ public partial class TermInfo {
     return result;
   }
 
-  [GeneratedRegex(@"^- : constr \* constr \* message \* bool " +
-                  @"=\s+\(constr:\((.+)\),\s+constr:\((.+)\),\s+message:\((.+" +
-                  @")\),\s+(true|false)\)\s+$",
-                  RegexOptions.Compiled | RegexOptions.Singleline)]
+  [GeneratedRegex(
+      @"^- : constr \* constr \* message \* bool " +
+          @"=\s+\(constr:\((.+)\),\s+constr:\((.+)\),\s+message:\((.+" +
+          @")\),\s+(true|false)\)\s+$",
+      RegexOptions.Compiled | RegexOptions.Singleline)]
   private static partial Regex ParseInfo();
 
   [GeneratedRegex(@"^\(constr:\((.+)\),\s+constr:\((.+)\),\s+message:\((.+)" +
-                  @"\),\s+(true|false)\)$",
+                      @"\),\s+(true|false)\)$",
                   RegexOptions.Compiled | RegexOptions.Singleline)]
   private static partial Regex ParseContentsInfo();
 
@@ -345,10 +346,11 @@ public partial class CoqResult {
                   RegexOptions.Multiline | RegexOptions.Compiled)]
   public static partial Regex ParseErrorLocationGenerator();
 
-  [GeneratedRegex(@"^Error:\nThe following term contains unresolved implicit " +
-                  @"arguments:\n.*More precisely:.*Cannot infer the type of " +
-                  @"(\S+) in.+environment:",
-                  RegexOptions.Compiled | RegexOptions.Singleline)]
+  [GeneratedRegex(
+      @"^Error:\nThe following term contains unresolved implicit " +
+          @"arguments:\n.*More precisely:.*Cannot infer the type of " +
+          @"(\S+) in.+environment:",
+      RegexOptions.Compiled | RegexOptions.Singleline)]
   private static partial Regex ParseUnresolvedParameterType();
 }
 
