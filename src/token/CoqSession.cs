@@ -44,7 +44,7 @@ public partial class TermInfo {
 
   private static string RemoveOuterTypeScope(string term) {
     if (term.StartsWith('(') && term.EndsWith(")%type")) {
-      return term[1.. ^ 6];
+      return term[1..^6];
     }
     return term;
   }
@@ -55,8 +55,11 @@ public partial class TermInfo {
       throw new ArgumentException("Coq output does not match regex.");
     }
     TermInfo result =
-        new() { Imports = imports, Term = match.Groups[2].Value,
-                Type = RemoveOuterTypeScope(match.Groups[1].Value) };
+        new() {
+          Imports = imports,
+          Term = match.Groups[2].Value,
+          Type = RemoveOuterTypeScope(match.Groups[1].Value)
+        };
     if (match.Groups[3].Value.StartsWith("constructor: ")) {
       result.Constructs =
           match.Groups[3].Value.Substring("constructor: ".Length);
@@ -81,8 +84,11 @@ public partial class TermInfo {
       throw new ArgumentException("Coq output does not match regex.");
     }
     TermInfo result =
-        new() { Imports = imports, Term = match.Groups[2].Value,
-                Type = RemoveOuterTypeScope(match.Groups[1].Value) };
+        new() {
+          Imports = imports,
+          Term = match.Groups[2].Value,
+          Type = RemoveOuterTypeScope(match.Groups[1].Value)
+        };
     if (match.Groups[3].Value.StartsWith("constructor: ")) {
       result.Constructs =
           match.Groups[3].Value.Substring("constructor: ".Length);
@@ -147,9 +153,12 @@ public partial class DestructInfo {
   public List<TermInfo> Terms;
 
   private static string TrimLtac2Error(string message) {
-    RegexMatch match = ParseLtac2Error().Match(message);
+    RegexMatch match = ParseLtac2Error_8_20_1().Match(message);
     if (!match.Success) {
-      return message;
+      match = ParseLtac2ErrorOld().Match(message);
+      if (!match.Success) {
+        return message;
+      }
     }
     return match.Groups[1].Value;
   }
@@ -219,7 +228,13 @@ public partial class DestructInfo {
   [GeneratedRegex(
       @".*Uncaught Ltac2 exception:.*\(Some\s+\(message:\((.*)\)\)\)\s*$",
       RegexOptions.Compiled | RegexOptions.Singleline)]
-  private static partial Regex ParseLtac2Error();
+  private static partial Regex ParseLtac2ErrorOld();
+
+  // This worked for Rocq 8.20.1.
+  [GeneratedRegex(
+      @".*Uncaught Ltac2 exception:.*\(Some\s+message:\((.*)\)\)\s*$",
+      RegexOptions.Compiled | RegexOptions.Singleline)]
+  private static partial Regex ParseLtac2Error_8_20_1();
 
   public void ToTreeAttributes(ITreeAttribute tree) {
     if (ErrorMessage != null) {
@@ -329,7 +344,7 @@ public partial class CoqResult {
     return new CoqResult() { Successful = false, ErrorMessage = message };
   }
 
-  private CoqResult() {}
+  private CoqResult() { }
 
   [GeneratedRegex("^File \"(.+)\", line (\\d+), characters (\\d+)-(\\d+):\\n",
                   RegexOptions.Multiline | RegexOptions.Compiled)]
@@ -365,12 +380,14 @@ public partial class CoqSession : IDisposable {
       StringBuilder stderrBuilder = new();
 
       using Process coqc = new() {
-        StartInfo = new ProcessStartInfo { FileName = _config.CoqcPath,
-                                           ArgumentList = { filename },
-                                           UseShellExecute = false,
-                                           RedirectStandardOutput = true,
-                                           RedirectStandardError = true,
-                                           CreateNoWindow = true },
+        StartInfo = new ProcessStartInfo {
+          FileName = _config.CoqcPath,
+          ArgumentList = { filename },
+          UseShellExecute = false,
+          RedirectStandardOutput = true,
+          RedirectStandardError = true,
+          CreateNoWindow = true
+        },
       };
       coqc.OutputDataReceived += (sender, e) =>
           stdoutBuilder.AppendLine(e.Data);
@@ -409,12 +426,14 @@ public partial class CoqSession : IDisposable {
       StringBuilder stderrBuilder = new();
 
       using Process coqc = new() {
-        StartInfo = new ProcessStartInfo { FileName = _config.CoqcPath,
-                                           ArgumentList = { filename },
-                                           UseShellExecute = false,
-                                           RedirectStandardOutput = true,
-                                           RedirectStandardError = true,
-                                           CreateNoWindow = true },
+        StartInfo = new ProcessStartInfo {
+          FileName = _config.CoqcPath,
+          ArgumentList = { filename },
+          UseShellExecute = false,
+          RedirectStandardOutput = true,
+          RedirectStandardError = true,
+          CreateNoWindow = true
+        },
       };
       coqc.OutputDataReceived += (sender, e) =>
           stdoutBuilder.AppendLine(e.Data);
@@ -456,12 +475,14 @@ public partial class CoqSession : IDisposable {
       StringBuilder stderrBuilder = new();
 
       using Process coqc = new() {
-        StartInfo = new ProcessStartInfo { FileName = _config.CoqcPath,
-                                           ArgumentList = { filename },
-                                           UseShellExecute = false,
-                                           RedirectStandardOutput = true,
-                                           RedirectStandardError = true,
-                                           CreateNoWindow = true },
+        StartInfo = new ProcessStartInfo {
+          FileName = _config.CoqcPath,
+          ArgumentList = { filename },
+          UseShellExecute = false,
+          RedirectStandardOutput = true,
+          RedirectStandardError = true,
+          CreateNoWindow = true
+        },
       };
       coqc.OutputDataReceived += (sender, e) =>
           stdoutBuilder.AppendLine(e.Data);
@@ -481,11 +502,15 @@ public partial class CoqSession : IDisposable {
   }
 
   public Version GetCoqcVersion() {
-    using Process coqc = new() { StartInfo = new ProcessStartInfo {
-      FileName = _config.CoqcPath, ArgumentList = { "--version" },
-      UseShellExecute = false, RedirectStandardOutput = true,
-      CreateNoWindow = true
-    } };
+    using Process coqc = new() {
+      StartInfo = new ProcessStartInfo {
+        FileName = _config.CoqcPath,
+        ArgumentList = { "--version" },
+        UseShellExecute = false,
+        RedirectStandardOutput = true,
+        CreateNoWindow = true
+      }
+    };
     coqc.Start();
     string output = coqc.StandardOutput.ReadToEnd();
     coqc.WaitForExit();
@@ -515,11 +540,11 @@ Ltac2 get_kind (c: constr) :=
   | Unsafe.Constructor a b =>
     fprintf "constructor: %t"
     (Constr.Unsafe.make (Constr.Unsafe.Ind (inductive a) b))
-  | Unsafe.Ind inductive instance =>
+  | Unsafe.Ind _ _ =>
     fprintf "inductive"
-  | Unsafe.Sort sort =>
+  | Unsafe.Sort _ =>
     fprintf "sort"
-  | Unsafe.Prod binder constr =>
+  | Unsafe.Prod _ _ =>
     fprintf "prod"
   | _ =>
     fprintf "unknown"
@@ -527,7 +552,7 @@ Ltac2 get_kind (c: constr) :=
 
 Ltac2 get_is_function (c: constr) :=
     (match! type c with
-    | forall x : _, ?y => true
+    | forall x : _, _ => true
     | _ => false
     end).
 
@@ -543,7 +568,7 @@ Ltac2 get_info (c: constr) :=
 
 Ltac2 rec destruct_term_aux (c: constr) : (constr * constr * message * bool) list :=
   match Unsafe.kind c with
-  | Unsafe.Constructor a b =>
+  | Unsafe.Constructor _ _ =>
     [ get_info c ]
   | Unsafe.App a b =>
     List.append (destruct_term_aux a) (List.map get_info (Array.to_list b))

@@ -258,7 +258,7 @@ public class AcceptPort : TokenEmitter, IAcceptPort, IInventoryControl {
         atlas.GetOrInsertTexture(
             replacement.Baked.BakedName, out int id,
             out TextureAtlasPosition tex,
-            () => atlas.LoadCompositeBitmap(replacement.Baked.BakedName));
+            () => atlas.LoadCompositeBitmap(new (replacement.Baked.BakedName)));
         return tex;
       }
     }

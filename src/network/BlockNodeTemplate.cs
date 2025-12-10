@@ -113,7 +113,7 @@ public class BlockNodeTemplate {
   }
 
   private static TextureAtlasPosition BakeTexture(ICoreClientAPI capi,
-                                                  CompositeTexture texture) {
+                                                  CompositeTexture texture, Block sourceBlock) {
     if (!texture.Base.HasDomain()) {
       texture.Base.Domain = CoreSystem.Domain;
     }
@@ -129,7 +129,7 @@ public class BlockNodeTemplate {
     ITextureAtlasAPI atlas = capi.BlockTextureAtlas;
     atlas.GetOrInsertTexture(
         texture.Baked.BakedName, out int id, out TextureAtlasPosition tex,
-        () => atlas.LoadCompositeBitmap(texture.Baked.BakedName));
+        () => atlas.LoadCompositeBitmap(new (texture.Baked.BakedName, "Lambda block code ", sourceBlock.Code)));
     return tex;
   }
 
@@ -145,7 +145,7 @@ public class BlockNodeTemplate {
             scope,
             out Dictionary<string, CompositeTexture> replacementTextures)) {
       if (replacementTextures.TryGetValue(name, out composite)) {
-        return BakeTexture(capi, composite);
+        return BakeTexture(capi, composite, block);
       }
     }
     if (!template.Textures.Contains(name)) {
@@ -166,7 +166,7 @@ public class BlockNodeTemplate {
           composite.BlendedOverlays?.Append(scopeBlend) ??
           new BlendedOverlayTexture[] { scopeBlend };
     }
-    return BakeTexture(capi, composite);
+    return BakeTexture(capi, composite, block);
   }
 
   private static void SetSourceScope(BlockPos pos, NodeTemplate nodeTemplate,
