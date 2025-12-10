@@ -113,7 +113,8 @@ public class BlockNodeTemplate {
   }
 
   private static TextureAtlasPosition BakeTexture(ICoreClientAPI capi,
-                                                  CompositeTexture texture, Block sourceBlock) {
+                                                  CompositeTexture texture,
+                                                  Block sourceBlock) {
     if (!texture.Base.HasDomain()) {
       texture.Base.Domain = CoreSystem.Domain;
     }
@@ -129,7 +130,8 @@ public class BlockNodeTemplate {
     ITextureAtlasAPI atlas = capi.BlockTextureAtlas;
     atlas.GetOrInsertTexture(
         texture.Baked.BakedName, out int id, out TextureAtlasPosition tex,
-        () => atlas.LoadCompositeBitmap(new (texture.Baked.BakedName, "Lambda block code ", sourceBlock.Code)));
+        () => atlas.LoadCompositeBitmap(new(
+            texture.Baked.BakedName, "Lambda block code ", sourceBlock.Code)));
     return tex;
   }
 

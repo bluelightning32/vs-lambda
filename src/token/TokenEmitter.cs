@@ -266,7 +266,8 @@ public class TokenEmitter : IDisposable {
             result = true;
             if (!_unreferencedRoots.Remove(target)) {
               throw new InvalidOperationException(
-                  "Unreferenced construct was not in the unreferenced constructs list.");
+                  "Unreferenced construct was not in the unreferenced " +
+                  "constructs list.");
             }
             if (!newEdgesByTarget.Remove(target,
                                          out HashSet<Parameter> sources)) {

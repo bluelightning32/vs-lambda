@@ -66,7 +66,7 @@ public class SealedCharcoalPit : BlockEntityBehavior, ICharcoalConverter {
         }
         ++borderFaces;
         Block decor = Api.World.BlockAccessor.GetDecor(
-            consider, BlockSelection.GetDecorIndex(facing.Opposite));
+            consider, (int)new DecorBits(facing.Opposite));
         if (decor != null) {
           foreach (AssetLocation sealedDecor in _sealedDecors) {
             // The `needle` parameter to Match is the one that can contain a

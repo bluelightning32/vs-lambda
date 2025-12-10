@@ -37,7 +37,8 @@ public class CaseTemplate : BlockNodeTemplate, IAcceptScopePort {
         if (nodeTemplate.IsSource) {
           if (_parameterId != -1) {
             throw new ArgumentException(
-                "Only one parameter port is allowed on the function block. Use scope blocks to add more parameters.");
+                "Only one parameter port is allowed on the function block. " +
+                "Use scope blocks to add more parameters.");
           }
           _parameterId = i;
         } else {

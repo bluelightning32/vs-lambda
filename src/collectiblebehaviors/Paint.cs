@@ -51,7 +51,7 @@ public class Paint : CollectibleBehavior {
       return false;
     }
     Block existingDecor = byEntity.World.BlockAccessor.GetDecor(
-        blockSel.Position, BlockSelection.GetDecorIndex(blockSel.Face));
+        blockSel.Position, (int)new DecorBits(blockSel.Face));
     if (existingDecor == decorBlock) {
       failureCode = null;
       return false;

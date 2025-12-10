@@ -54,7 +54,8 @@ public abstract class ConstructRoot : TermSource {
   public void ScopeMultiuseReady(AnchorPoint tracker) {
     if (IncomingEdgeCount == 1) {
       throw new InvalidOperationException(
-          "ScopeMultiuseReady should only be called for nodes with 2 or more references.");
+          "ScopeMultiuseReady should only be called for nodes with 2 or more " +
+          "references.");
     }
     ScopeMultiuseVisitChildren(tracker);
   }

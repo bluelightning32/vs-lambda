@@ -43,7 +43,10 @@ public class ServerConfig {
               .FirstOrDefault();
       if (CoqcPath == null) {
         throw new FileNotFoundException(
-            "The coqc program is required on the server side. First verify that Coq is installed. If Coq is installed, then either add coqc's path to the PATH environment variable, or set the CoqcPath config option to the location of the file.");
+            "The coqc program is required on the server side. First verify " +
+            "that Coq is installed. If Coq is installed, then either add " +
+            "coqc's path to the PATH environment variable, or set the " +
+            "CoqcPath config option to the location of the file.");
       }
     }
   }

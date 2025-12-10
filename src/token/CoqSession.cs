@@ -44,7 +44,7 @@ public partial class TermInfo {
 
   private static string RemoveOuterTypeScope(string term) {
     if (term.StartsWith('(') && term.EndsWith(")%type")) {
-      return term[1..^6];
+      return term[1.. ^ 6];
     }
     return term;
   }
@@ -55,11 +55,8 @@ public partial class TermInfo {
       throw new ArgumentException("Coq output does not match regex.");
     }
     TermInfo result =
-        new() {
-          Imports = imports,
-          Term = match.Groups[2].Value,
-          Type = RemoveOuterTypeScope(match.Groups[1].Value)
-        };
+        new() { Imports = imports, Term = match.Groups[2].Value,
+                Type = RemoveOuterTypeScope(match.Groups[1].Value) };
     if (match.Groups[3].Value.StartsWith("constructor: ")) {
       result.Constructs =
           match.Groups[3].Value.Substring("constructor: ".Length);
@@ -84,11 +81,8 @@ public partial class TermInfo {
       throw new ArgumentException("Coq output does not match regex.");
     }
     TermInfo result =
-        new() {
-          Imports = imports,
-          Term = match.Groups[2].Value,
-          Type = RemoveOuterTypeScope(match.Groups[1].Value)
-        };
+        new() { Imports = imports, Term = match.Groups[2].Value,
+                Type = RemoveOuterTypeScope(match.Groups[1].Value) };
     if (match.Groups[3].Value.StartsWith("constructor: ")) {
       result.Constructs =
           match.Groups[3].Value.Substring("constructor: ".Length);
@@ -107,14 +101,15 @@ public partial class TermInfo {
     return result;
   }
 
-  [GeneratedRegex(
-      @"^- : constr \* constr \* message \* bool =\s+\(constr:\((.+)\),\s+constr:\((.+)\),\s+message:\((.+)\),\s+(true|false)\)\s+$",
-      RegexOptions.Compiled | RegexOptions.Singleline)]
+  [GeneratedRegex(@"^- : constr \* constr \* message \* bool " +
+                  @"=\s+\(constr:\((.+)\),\s+constr:\((.+)\),\s+message:\((.+" +
+                  @")\),\s+(true|false)\)\s+$",
+                  RegexOptions.Compiled | RegexOptions.Singleline)]
   private static partial Regex ParseInfo();
 
-  [GeneratedRegex(
-      @"^\(constr:\((.+)\),\s+constr:\((.+)\),\s+message:\((.+)\),\s+(true|false)\)$",
-      RegexOptions.Compiled | RegexOptions.Singleline)]
+  [GeneratedRegex(@"^\(constr:\((.+)\),\s+constr:\((.+)\),\s+message:\((.+)" +
+                  @"\),\s+(true|false)\)$",
+                  RegexOptions.Compiled | RegexOptions.Singleline)]
   private static partial Regex ParseContentsInfo();
 
   public void ToTreeAttributes(ITreeAttribute tree) {
@@ -321,8 +316,8 @@ public partial class CoqResult {
       Token t = emitter.GetTokenByName(match.Groups[1].Value);
       if (t != null) {
         ErrorLocations.AddRange(t.Blocks);
-        sb.Append(
-            "Cannot infer the type of a parameter. Either use the parameter, or specify its type with a typed scope block.");
+        sb.Append("Cannot infer the type of a parameter. Either use the " +
+                  "parameter, or specify its type with a typed scope block.");
         return;
       }
     }
@@ -344,15 +339,16 @@ public partial class CoqResult {
     return new CoqResult() { Successful = false, ErrorMessage = message };
   }
 
-  private CoqResult() { }
+  private CoqResult() {}
 
   [GeneratedRegex("^File \"(.+)\", line (\\d+), characters (\\d+)-(\\d+):\\n",
                   RegexOptions.Multiline | RegexOptions.Compiled)]
   public static partial Regex ParseErrorLocationGenerator();
 
-  [GeneratedRegex(
-      @"^Error:\nThe following term contains unresolved implicit arguments:\n.*More precisely:.*Cannot infer the type of (\S+) in.+environment:",
-      RegexOptions.Compiled | RegexOptions.Singleline)]
+  [GeneratedRegex(@"^Error:\nThe following term contains unresolved implicit " +
+                  @"arguments:\n.*More precisely:.*Cannot infer the type of " +
+                  @"(\S+) in.+environment:",
+                  RegexOptions.Compiled | RegexOptions.Singleline)]
   private static partial Regex ParseUnresolvedParameterType();
 }
 
@@ -380,14 +376,12 @@ public partial class CoqSession : IDisposable {
       StringBuilder stderrBuilder = new();
 
       using Process coqc = new() {
-        StartInfo = new ProcessStartInfo {
-          FileName = _config.CoqcPath,
-          ArgumentList = { filename },
-          UseShellExecute = false,
-          RedirectStandardOutput = true,
-          RedirectStandardError = true,
-          CreateNoWindow = true
-        },
+        StartInfo = new ProcessStartInfo { FileName = _config.CoqcPath,
+                                           ArgumentList = { filename },
+                                           UseShellExecute = false,
+                                           RedirectStandardOutput = true,
+                                           RedirectStandardError = true,
+                                           CreateNoWindow = true },
       };
       coqc.OutputDataReceived += (sender, e) =>
           stdoutBuilder.AppendLine(e.Data);
@@ -426,14 +420,12 @@ public partial class CoqSession : IDisposable {
       StringBuilder stderrBuilder = new();
 
       using Process coqc = new() {
-        StartInfo = new ProcessStartInfo {
-          FileName = _config.CoqcPath,
-          ArgumentList = { filename },
-          UseShellExecute = false,
-          RedirectStandardOutput = true,
-          RedirectStandardError = true,
-          CreateNoWindow = true
-        },
+        StartInfo = new ProcessStartInfo { FileName = _config.CoqcPath,
+                                           ArgumentList = { filename },
+                                           UseShellExecute = false,
+                                           RedirectStandardOutput = true,
+                                           RedirectStandardError = true,
+                                           CreateNoWindow = true },
       };
       coqc.OutputDataReceived += (sender, e) =>
           stdoutBuilder.AppendLine(e.Data);
@@ -475,14 +467,12 @@ public partial class CoqSession : IDisposable {
       StringBuilder stderrBuilder = new();
 
       using Process coqc = new() {
-        StartInfo = new ProcessStartInfo {
-          FileName = _config.CoqcPath,
-          ArgumentList = { filename },
-          UseShellExecute = false,
-          RedirectStandardOutput = true,
-          RedirectStandardError = true,
-          CreateNoWindow = true
-        },
+        StartInfo = new ProcessStartInfo { FileName = _config.CoqcPath,
+                                           ArgumentList = { filename },
+                                           UseShellExecute = false,
+                                           RedirectStandardOutput = true,
+                                           RedirectStandardError = true,
+                                           CreateNoWindow = true },
       };
       coqc.OutputDataReceived += (sender, e) =>
           stdoutBuilder.AppendLine(e.Data);
@@ -502,15 +492,11 @@ public partial class CoqSession : IDisposable {
   }
 
   public Version GetCoqcVersion() {
-    using Process coqc = new() {
-      StartInfo = new ProcessStartInfo {
-        FileName = _config.CoqcPath,
-        ArgumentList = { "--version" },
-        UseShellExecute = false,
-        RedirectStandardOutput = true,
-        CreateNoWindow = true
-      }
-    };
+    using Process coqc = new() { StartInfo = new ProcessStartInfo {
+      FileName = _config.CoqcPath, ArgumentList = { "--version" },
+      UseShellExecute = false, RedirectStandardOutput = true,
+      CreateNoWindow = true
+    } };
     coqc.Start();
     string output = coqc.StandardOutput.ReadToEnd();
     coqc.WaitForExit();

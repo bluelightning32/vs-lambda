@@ -100,7 +100,7 @@ public class Construct : BlockBehavior {
     // SetBlock internally calls OnBlockPlaced.
     world.BlockAccessor.SetBlock(constructBlock.Id, constructPos);
     world.PlaySoundAt(
-        constructBlock.GetSounds(world.BlockAccessor, blockSel.Position).Place,
+        constructBlock.GetSounds(world.BlockAccessor, blockSel).Place,
         constructPos.X + 0.5, constructPos.Y + 0.5, constructPos.Z + 0.5,
         byPlayer, true, 12);
 

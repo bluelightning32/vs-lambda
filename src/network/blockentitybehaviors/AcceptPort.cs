@@ -88,13 +88,16 @@ public class AcceptPort : TokenEmitter, IAcceptPort, IInventoryControl {
   }
 
   protected virtual void SetKey() {
-    Block[] decors = Api.World.BlockAccessor.GetDecors(Pos);
+    Dictionary<int, Block> decors = Api.World.BlockAccessor.GetSubDecors(Pos);
     _portedSides = 0;
     // A null decors array indicates that none of the faces have a decor. See
     // https://github.com/anegostudios/vsapi/issues/16.
     if (decors != null) {
-      for (int i = 0; i < BlockFacing.ALLFACES.Length; ++i) {
-        Port port = decors[i]?.GetBehavior<Port>();
+      foreach ((int i, Block decor) in decors) {
+        if (i >= BlockFacing.ALLFACES.Length) {
+          break;
+        }
+        Port port = decor?.GetBehavior<Port>();
         if (port != null) {
           _portedSides |= 1 << i;
           _occupiedPorts |= (int)port.Direction
@@ -258,7 +261,7 @@ public class AcceptPort : TokenEmitter, IAcceptPort, IInventoryControl {
         atlas.GetOrInsertTexture(
             replacement.Baked.BakedName, out int id,
             out TextureAtlasPosition tex,
-            () => atlas.LoadCompositeBitmap(new (replacement.Baked.BakedName)));
+            () => atlas.LoadCompositeBitmap(new(replacement.Baked.BakedName)));
         return tex;
       }
     }

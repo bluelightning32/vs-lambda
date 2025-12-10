@@ -63,7 +63,8 @@ public class NetworkSystem : ModSystem {
 
     network.BeginSubCommand("togglesinglestep")
         .WithDescription(
-            "Toggles whether the network propagation should run automatically, or only one step each time singlestep is run.")
+            "Toggles whether the network propagation should run " +
+            "automatically, or only one step each time singlestep is run.")
         .HandleWith((args) => {
           manager.ToggleSingleStep();
           return TextCommandResult.Success(
