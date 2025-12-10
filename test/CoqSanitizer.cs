@@ -7,9 +7,9 @@ using Lambda.Token;
 [PrefixTestClass]
 public class CoqSanitizerTest {
   [TestMethod]
-  [ExpectedException(typeof(ArgumentException))]
   public void DisallowDrop() {
-    CoqSanitizer.Sanitize(new StringReader("Drop.\n"));
+    Assert.ThrowsExactly<ArgumentException>(() =>
+    CoqSanitizer.Sanitize(new StringReader("Drop.\n")));
   }
 
   [TestMethod]
@@ -23,15 +23,15 @@ public class CoqSanitizerTest {
   }
 
   [TestMethod]
-  [ExpectedException(typeof(ArgumentException))]
   public void DisallowRedirect() {
-    CoqSanitizer.Sanitize(new StringReader("Redirect \"escape\" Check nat.\n"));
+    Assert.ThrowsExactly<ArgumentException>(() =>
+    CoqSanitizer.Sanitize(new StringReader("Redirect \"escape\" Check nat.\n")));
   }
 
   [TestMethod]
-  [ExpectedException(typeof(ArgumentException))]
   public void DisallowCD() {
-    CoqSanitizer.Sanitize(new StringReader("Cd \"..\".\n"));
+    Assert.ThrowsExactly<ArgumentException>(() =>
+    CoqSanitizer.Sanitize(new StringReader("Cd \"..\".\n")));
   }
 
   [TestMethod]
@@ -42,28 +42,28 @@ From Ltac2 Require Import Ltac2.
   }
 
   [TestMethod]
-  [ExpectedException(typeof(ArgumentException))]
   public void DisallowLtac2External() {
+    Assert.ThrowsExactly<ArgumentException>(() =>
     CoqSanitizer.Sanitize(new StringReader("""
 From Ltac2 Require Import Ltac2.
 Ltac2 @ external print : message -> unit := "coq-core.plugins.ltac2" "print".
-"""));
+""")));
   }
 
   [TestMethod]
-  [ExpectedException(typeof(ArgumentException))]
   public void DisallowLocateFile() {
+    Assert.ThrowsExactly<ArgumentException>(() =>
     CoqSanitizer.Sanitize(new StringReader("""
 Locate File "Ltac2".
-"""));
+""")));
   }
 
   [TestMethod]
-  [ExpectedException(typeof(ArgumentException))]
   public void DisallowExtraction() {
+    Assert.ThrowsExactly<ArgumentException>(() =>
     CoqSanitizer.Sanitize(new StringReader("""
 Require Import Extraction.
-"""));
+""")));
   }
 
   [TestMethod]

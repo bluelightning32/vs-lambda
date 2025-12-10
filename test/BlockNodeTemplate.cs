@@ -845,7 +845,7 @@ public class BlockNodeTemplateTest {
 
     // Verify that all connectors (except 4 which was removed) are still
     // connected.
-    AssertConnected(connectors.RemoveEntry(4), sourceBlock);
+    AssertConnected(connectors.RemoveAt(4), sourceBlock);
   }
 
   [TestMethod]
@@ -912,7 +912,7 @@ public class BlockNodeTemplateTest {
 
     // Verify that all connectors (except 0 which was removed) are still
     // connected.
-    AssertConnected(connectors.RemoveEntry(0), sourceBlock);
+    AssertConnected(connectors.RemoveAt(0), sourceBlock);
   }
 
   [TestMethod]
@@ -988,9 +988,8 @@ public class BlockNodeTemplateTest {
   }
 
   [TestMethod]
-  [ExpectedException(typeof(KeyNotFoundException))]
   public void InvalidParent() {
-    BlockNodeTemplate invalid =
+    Assert.ThrowsExactly<KeyNotFoundException>(() =>
         _manager.ParseBlockNodeTemplate(JsonObject.FromJson(@"
         {
           nodes: [
@@ -1001,7 +1000,7 @@ public class BlockNodeTemplateTest {
             }
           ]
         }"),
-                                        0, 0);
+                                        0, 0));
   }
 
   [TestMethod]
