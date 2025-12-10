@@ -1,6 +1,6 @@
 using Lambda.Network;
 
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PrefixClassName.MsTest;
 
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
@@ -9,7 +9,7 @@ using Vintagestory.API.Util;
 
 namespace Lambda.Test;
 
-[TestClass]
+[PrefixTestClass]
 public class BlockNodeTemplateTest {
   private Manager _manager;
   private MemoryNodeAccessor _accessor;

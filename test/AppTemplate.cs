@@ -1,6 +1,6 @@
 using Lambda.Network;
 
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PrefixClassName.MsTest;
 
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -9,7 +9,7 @@ namespace Lambda.Test;
 
 using Lambda.Token;
 
-[TestClass]
+[PrefixTestClass]
 public class AppTemplateTest {
   private Manager _manager;
   private MemoryNodeAccessor _accessor;

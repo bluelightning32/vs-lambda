@@ -1,10 +1,10 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PrefixClassName.MsTest;
 
 namespace Lambda.Test;
 
 using Lambda.Token;
 
-[TestClass]
+[PrefixTestClass]
 public class CoqSanitizerTest {
   [TestMethod]
   [ExpectedException(typeof(ArgumentException))]
