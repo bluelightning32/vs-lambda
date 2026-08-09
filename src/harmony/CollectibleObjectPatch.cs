@@ -5,8 +5,8 @@ using Vintagestory.API.Common;
 namespace Lambda;
 
 interface ICraftingBehavior {
-  bool SatisfiesAsIngredient(ItemStack inputStack, GridRecipe gridRecipe,
-                             CraftingRecipeIngredient ingredient,
+  bool SatisfiesAsIngredient(ItemStack inputStack, IRecipeBase gridRecipe,
+                             IRecipeIngredient ingredient,
                              ref EnumHandling handled);
 }
 
@@ -18,16 +18,17 @@ interface ICraftingBehavior {
 class CollectibleObjectPatch {
   [HarmonyPrefix]
   [HarmonyPatch("MatchesForCrafting")]
-  public static bool
-  SatisfiesAsIngredientPrefix(ref bool __result, CollectibleObject __instance,
-                              ItemStack inputStack, GridRecipe gridRecipe,
-                              CraftingRecipeIngredient ingredient) {
+  public static bool SatisfiesAsIngredientPrefix(ref bool __result,
+                                                 CollectibleObject __instance,
+                                                 ItemStack inputStack,
+                                                 IRecipeBase recipe,
+                                                 IRecipeIngredient ingredient) {
     bool runDefault = true;
     foreach (CollectibleBehavior behavior in __instance.CollectibleBehaviors) {
       if (behavior is ICraftingBehavior craftingBehavior) {
         EnumHandling behaviorHandled = EnumHandling.PassThrough;
         bool behaviorResult = craftingBehavior.SatisfiesAsIngredient(
-            inputStack, gridRecipe, ingredient, ref behaviorHandled);
+            inputStack, recipe, ingredient, ref behaviorHandled);
         if (behaviorHandled != EnumHandling.PassThrough) {
           if (behaviorHandled == EnumHandling.PreventSubsequent) {
             // Return true to skip the default behavior.

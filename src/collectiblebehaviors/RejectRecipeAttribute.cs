@@ -9,9 +9,10 @@ namespace Lambda.CollectibleBehaviors;
 public class RejectRecipeAttribute : CollectibleBehavior, ICraftingBehavior {
   public RejectRecipeAttribute(CollectibleObject collObj) : base(collObj) {}
 
-  bool ICraftingBehavior.SatisfiesAsIngredient(
-      ItemStack inputStack, GridRecipe gridRecipe,
-      CraftingRecipeIngredient ingredient, ref EnumHandling handled) {
+  bool ICraftingBehavior.SatisfiesAsIngredient(ItemStack inputStack,
+                                               IRecipeBase gridRecipe,
+                                               IRecipeIngredient ingredient,
+                                               ref EnumHandling handled) {
     string[] rejectAttributes =
         ingredient.RecipeAttributes?["rejectAttributes"].AsArray<string>() ??
         Array.Empty<string>();
