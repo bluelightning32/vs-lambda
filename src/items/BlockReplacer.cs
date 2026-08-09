@@ -68,9 +68,8 @@ public class BlockReplacer : Item {
     Block current = api.World.BlockAccessor.GetBlock(blockSel.Position);
     if (_replacements.TryGetValue(current.Id, out Block replacement)) {
       api.World.BlockAccessor.ExchangeBlock(replacement.Id, blockSel.Position);
-      api.World.PlaySoundAt(
-          replacement.Sounds.Place, blockSel.Position.X + 0.5f,
-          blockSel.Position.Y + 0.5f, blockSel.Position.Z + 0.5f, byPlayer);
+      api.World.PlaySoundAt(replacement.Sounds.Place, blockSel.Position, 0,
+                            byPlayer);
       if (_tickDelay >= 0 && api.Side == EnumAppSide.Server) {
         BlockPos positionCopy = blockSel.Position.Copy();
         api.Event.RegisterCallback(

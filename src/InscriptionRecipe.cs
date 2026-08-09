@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -27,8 +28,7 @@ public class PuzzleCheck : IByteSerializable {
   }
 }
 
-public class InscriptionRecipe : RecipeBase<InscriptionRecipe>,
-                                 IByteSerializable {
+public class InscriptionRecipe : RecipeBase, IByteSerializable {
   public AssetLocation Description;
   public string[] PuzzleImports = Array.Empty<string>();
   public string PuzzleType;
@@ -38,6 +38,14 @@ public class InscriptionRecipe : RecipeBase<InscriptionRecipe>,
   public string[] Parameters;
   public PuzzleCheck[] PuzzleChecks;
   public float ProcessTime = 1;
+  public CraftingRecipeIngredient Ingredient;
+
+  public override IEnumerable<IRecipeIngredient>
+      RecipeIngredients => [Ingredient];
+
+  public JsonItemStack Output;
+
+  public override IRecipeOutput RecipeOutput => Output;
 
   public InscriptionRecipe() {}
 
@@ -83,10 +91,10 @@ public class InscriptionRecipe : RecipeBase<InscriptionRecipe>,
     return result;
   }
 
-  public override Dictionary<string, string[]>
+  protected override Dictionary<string, HashSet<string>>
   GetNameToCodeMapping(IWorldAccessor world) {
-    Dictionary<string, string[]> result = new();
-    if (!Ingredient.IsWildCard) {
+    Dictionary<string, HashSet<string>> result = new();
+    if (Ingredient.MatchingType == EnumRecipeMatchType.Exact) {
       return result;
     }
     List<string> values =
@@ -95,28 +103,23 @@ public class InscriptionRecipe : RecipeBase<InscriptionRecipe>,
                                 Ingredient.SkipVariants, world.Blocks)
             : GetWildcardValues(Ingredient.Code, Ingredient.AllowedVariants,
                                 Ingredient.SkipVariants, world.Items);
-    result[Ingredient.Name ?? "input"] = values.ToArray();
+    result[Ingredient.Name ?? "input"] = values.ToHashSet();
     return result;
   }
 
   public override bool Resolve(IWorldAccessor world,
                                string sourceForErrorLogging) {
-    if (Ingredients.Length != 1) {
-      world.Logger.Warning(
-          "Inscription recipe {0} must have exactly 1 ingredient but has {1}.",
-          sourceForErrorLogging, Ingredients.Length);
-      return false;
-    }
     Description ??= new AssetLocation(Name.Domain, $"recipe-{Name.Path}-desc");
     return Ingredient.Resolve(world, sourceForErrorLogging) &&
            Output.Resolve(world, sourceForErrorLogging);
   }
 
-  public void ToBytes(BinaryWriter writer) {
+  public override void ToBytes(BinaryWriter writer) {
+    base.ToBytes(writer);
+
     writer.Write(RecipeId);
     Ingredient.ToBytes(writer);
     Output.ToBytes(writer);
-    writer.Write(Name.ToShortString());
     writer.Write(Description.ToShortString());
     writer.WriteArray(PuzzleImports);
     writer.Write(PuzzleType);
@@ -127,14 +130,15 @@ public class InscriptionRecipe : RecipeBase<InscriptionRecipe>,
     }
   }
 
-  public void FromBytes(BinaryReader reader, IWorldAccessor resolver) {
+  public override void FromBytes(BinaryReader reader, IWorldAccessor resolver) {
+    base.FromBytes(reader, resolver);
+
     RecipeId = reader.ReadInt32();
     Ingredient = new();
     Ingredient.FromBytes(reader, resolver);
     Output = new();
     Output.FromBytes(reader, resolver.ClassRegistry);
     Output.Resolve(resolver, "FromBytes");
-    Name = new AssetLocation(reader.ReadString());
     Description = new AssetLocation(reader.ReadString());
     PuzzleImports = reader.ReadStringArray();
     PuzzleType = reader.ReadString();

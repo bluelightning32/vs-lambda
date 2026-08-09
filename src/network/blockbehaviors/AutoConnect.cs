@@ -64,8 +64,10 @@ public class AutoConnect : BlockBehavior {
 
   public override void OnBlockBroken(IWorldAccessor world, BlockPos pos,
                                      IPlayer byPlayer,
+                                     float dropQuantityMultiplier,
                                      ref EnumHandling handling) {
-    base.OnBlockBroken(world, pos, byPlayer, ref handling);
+    base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier,
+                       ref handling);
     foreach (BlockFacing face in BlockFacing.ALLFACES) {
       BlockPos neighborPos = pos.AddCopy(face);
       IConnectable connectable =

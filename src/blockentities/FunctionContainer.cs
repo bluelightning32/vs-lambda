@@ -116,8 +116,8 @@ public class FunctionContainer : SingleTermContainer {
               GetBehavior<Network.BlockEntityBehaviors.TokenEmitter>().Emit();
           _running = true;
           InscriptionRecipe recipe = _currentRecipe;
-          TyronThreadPool.QueueLongDurationTask(
-              () => Compile(player, emitter, recipe), "lambda");
+          TyronThreadPool.QueueTask(() => Compile(player, emitter, recipe),
+                                    "lambda");
         } catch (InvalidFormatException e) {
           CompilationDone(player, CoqResult.Error(e));
         } catch (Exception e) {
@@ -274,7 +274,7 @@ public class FunctionContainer : SingleTermContainer {
     foreach (List<InscriptionRecipe> group in recipes.Values) {
       foreach (InscriptionRecipe recipe in group) {
         maxStack =
-            Math.Max(maxStack, recipe.Ingredient.ResolvedItemstack.StackSize);
+            Math.Max(maxStack, recipe.Ingredient.ResolvedItemStack.StackSize);
       }
     }
     return maxStack;

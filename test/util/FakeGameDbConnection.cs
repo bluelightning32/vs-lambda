@@ -1,3 +1,4 @@
+using Vintagestory.API.MathTools;
 using Vintagestory.Common.Database;
 
 namespace Lambda.Test;
@@ -9,6 +10,11 @@ public class FakeGameDbConnection : IGameDbConnection {
   private byte[] _gameData = null;
 
   public bool IsReadOnly => false;
+
+  public void BackupPartial(string backupFileName, Vec2i start, Vec2i end,
+                            int mapSizeYinChunks) {
+    throw new NotImplementedException();
+  }
 
   public bool ChunkExists(ulong position) {
     return _chunks.ContainsKey(position);

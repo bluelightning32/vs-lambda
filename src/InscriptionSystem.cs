@@ -36,15 +36,19 @@ public class InscriptionSystem : ModSystem {
 
   public override void AssetsLoaded(ICoreAPI api) {
     base.AssetsLoaded(api);
-    if (api is not ICoreServerAPI) {
+    if (api is not ICoreServerAPI sapi) {
       return;
     }
-    RecipeLoader loader = api.ModLoader.GetModSystem<RecipeLoader>();
-    loader.LoadRecipes<InscriptionRecipe>(
-        "inscription recipe", "recipes/inscription", RegisterInscriptionRecipe);
+    RecipeLoader.LoadRecipes<InscriptionRecipe>(sapi, "inscription recipe",
+                                                "recipes/inscription", false,
+                                                RegisterInscriptionRecipe);
   }
 
-  private void RegisterInscriptionRecipe(InscriptionRecipe recipe) {
+  private void RegisterInscriptionRecipe(IRecipeBase recipeBase) {
+    if (recipeBase is not InscriptionRecipe recipe) {
+      throw new InvalidOperationException(
+          "RegisterInscriptionRecipe only accepts inscription recipes.");
+    }
     if (!RecipeRegistrySystem.canRegister) {
       throw new InvalidOperationException(
           "Too late to register new inscription recipes.");
@@ -86,7 +90,7 @@ public class InscriptionSystem : ModSystem {
       }
       first = false;
       SlideshowItemstackTextComponent ingredient =
-          new(capi, group.Select(r => r.Ingredient.ResolvedItemstack).ToArray(),
+          new(capi, group.Select(r => r.Ingredient.ResolvedItemStack).ToArray(),
               GuiStyle.LargeFontSize, EnumFloat.Inline,
               (ingredient) =>
                   openDetailPageFor(GuiHandbookItemStackPage.PageCodeForStack(
@@ -99,7 +103,7 @@ public class InscriptionSystem : ModSystem {
                                             EnumVerticalAlign.Middle };
       components.Add(text);
       SlideshowItemstackTextComponent output =
-          new(capi, group.Select(r => r.Output.ResolvedItemstack).ToArray(),
+          new(capi, group.Select(r => r.Output.ResolvedItemStack).ToArray(),
               GuiStyle.LargeFontSize, EnumFloat.Inline,
               (output) =>
                   openDetailPageFor(GuiHandbookItemStackPage.PageCodeForStack(
@@ -115,7 +119,7 @@ public class InscriptionSystem : ModSystem {
     List<RichTextComponentBase> components = new();
 
     SlideshowItemstackTextComponent ingredient =
-        new(capi, new[] { recipe.Ingredient.ResolvedItemstack },
+        new(capi, new[] { recipe.Ingredient.ResolvedItemStack },
             GuiStyle.LargeFontSize, EnumFloat.Inline,
             OpenHandbookForItemStack) { ShowStackSize = true };
     components.Add(ingredient);
@@ -126,7 +130,7 @@ public class InscriptionSystem : ModSystem {
     components.Add(text);
 
     SlideshowItemstackTextComponent output = new(
-        capi, new[] { recipe.Output.ResolvedItemstack }, GuiStyle.LargeFontSize,
+        capi, new[] { recipe.Output.ResolvedItemStack }, GuiStyle.LargeFontSize,
         EnumFloat.Inline, OpenHandbookForItemStack) { ShowStackSize = true };
     components.Add(output);
 
@@ -204,7 +208,7 @@ public class InscriptionSystem : ModSystem {
   GetRecipesForIngredient(ItemStack input) {
     Dictionary<AssetLocation, List<InscriptionRecipe>> result = new();
     foreach (InscriptionRecipe recipe in _inscriptionRegistry.Recipes) {
-      if (recipe.Ingredient.ResolvedItemstack.Equals(
+      if (recipe.Ingredient.ResolvedItemStack.Equals(
               _api.World, input, GlobalConstants.IgnoredStackAttributes)) {
         if (!result.TryGetValue(recipe.Name,
                                 out List<InscriptionRecipe> resultList)) {
@@ -226,7 +230,7 @@ public class InscriptionSystem : ModSystem {
         GetRecipesForIngredient(input);
     foreach (var group in recipes.Values) {
       foreach (InscriptionRecipe recipe in group) {
-        if (recipe.Ingredient.ResolvedItemstack.StackSize == input.StackSize) {
+        if (recipe.Ingredient.ResolvedItemStack.StackSize == input.StackSize) {
           return recipe;
         }
       }

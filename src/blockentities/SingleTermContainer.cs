@@ -172,7 +172,7 @@ public class SingleTermContainer : BlockEntityOpenableContainer {
     }
   }
 
-  public override void Dispose() {
+  protected override void Dispose() {
     base.Dispose();
     _labelRenderer?.Dispose();
     _labelRenderer = null;

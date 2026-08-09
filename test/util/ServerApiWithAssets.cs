@@ -78,7 +78,7 @@ class ServerApiWithAssets {
     ServerProgramArgs programArgs = new();
     ServerMain server = new(serverArgs, rawArgs, programArgs, false);
     // This would normally be set by ServerProgram.Main.
-    server.exit = new GameExit();
+    server.exitState = new GameExitState();
 
     // This creates a ServerCoreAPI and sets server.api.
     _ = new ServerSystemModHandler(server);

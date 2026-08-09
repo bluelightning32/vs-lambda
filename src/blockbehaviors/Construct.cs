@@ -62,7 +62,7 @@ public class Construct : BlockBehavior {
       if (!_ingredient.SatisfiesAsIngredient(hotbarSlot.Itemstack, false)) {
         return false;
       }
-      if (_ingredient.IsWildCard) {
+      if (_ingredient.MatchingType != EnumRecipeMatchType.Exact) {
         string codepart = WildcardUtil.GetWildcardValue(
             _ingredient.Code, hotbarSlot.Itemstack.Collectible.Code);
         construct = RegistryObject.FillPlaceHolder(
@@ -101,8 +101,7 @@ public class Construct : BlockBehavior {
     world.BlockAccessor.SetBlock(constructBlock.Id, constructPos);
     world.PlaySoundAt(
         constructBlock.GetSounds(world.BlockAccessor, blockSel).Place,
-        constructPos.X + 0.5, constructPos.Y + 0.5, constructPos.Z + 0.5,
-        byPlayer, true, 12);
+        constructPos, 0, byPlayer);
 
     world.BlockAccessor.TriggerNeighbourBlockUpdate(constructPos);
     return true;

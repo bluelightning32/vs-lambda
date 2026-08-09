@@ -91,7 +91,7 @@ abstract public class Jig : BlockEntityDisplay,
                                             ItemSlot slot) {
     MeshData mesh = null;
     if (!slot.Empty) {
-      mesh = getMesh(slot.Itemstack);
+      mesh = getMesh(slot);
     }
     // GetMeshBounds handles nulls.
     Cuboidf bounds = MeshUtil.GetMeshBounds(mesh);
@@ -162,22 +162,22 @@ abstract public class Jig : BlockEntityDisplay,
 
   protected virtual MeshData GetOrCreateErrorMesh() { return null; }
 
-  protected override MeshData getOrCreateMesh(ItemStack stack, int index) {
-    if (stack?.Item.MatterState == EnumMatterState.Liquid) {
-      string cacheKey = getMeshCacheKey(stack);
+  protected override MeshData getOrCreateMesh(ItemSlot slot, int index) {
+    if (slot?.Itemstack?.Item.MatterState == EnumMatterState.Liquid) {
+      string cacheKey = getMeshCacheKey(slot);
       if (MeshCache.TryGetValue(cacheKey, out MeshData result)) {
         return result;
       }
 
       ICoreClientAPI capi = Api as ICoreClientAPI;
       ITexPositionSource contentSource = BlockBarrel.getContentTexture(
-          capi, stack, out float unusedFillHeight);
+          capi, slot.Itemstack, out float unusedFillHeight);
       MeshData contentMesh = CreateLiquidMesh(capi, contentSource);
 
       MeshCache[cacheKey] = contentMesh;
       return contentMesh;
     } else {
-      return base.getOrCreateMesh(stack, index);
+      return base.getOrCreateMesh(slot, index);
     }
   }
 
@@ -270,8 +270,7 @@ abstract public class Jig : BlockEntityDisplay,
       _compilationRunning = true;
       Api.Logger.Notification("Starting compilation for jig {0}. Terms='{1}'",
                               Pos, string.Join(' ', terms));
-      TyronThreadPool.QueueLongDurationTask(() => Compile(imports, terms),
-                                            "lambda");
+      TyronThreadPool.QueueTask(() => Compile(imports, terms), "lambda");
     }
   }
 
@@ -381,8 +380,8 @@ abstract public class Jig : BlockEntityDisplay,
     return true;
   }
 
-  protected virtual MeshData GetMesh(int slot, ItemStack stack) {
-    return getMesh(stack);
+  protected virtual MeshData GetMesh(int slotIndex, ItemSlot slot) {
+    return getMesh(slot);
   }
 
   // Override BlockEntityDisplay.OnTesselation so that the error mesh is shown
@@ -390,9 +389,8 @@ abstract public class Jig : BlockEntityDisplay,
   public override bool OnTesselation(ITerrainMeshPool mesher,
                                      ITesselatorAPI tessThreadTesselator) {
     for (int i = 0; i < Inventory.Count; i++) {
-      ItemStack stack = Inventory[i].Itemstack;
-      if (stack != null) {
-        mesher.AddMeshData(GetMesh(i, stack), tfMatrices[i]);
+      if (!Inventory[i].Empty) {
+        mesher.AddMeshData(GetMesh(i, Inventory[i]), tfMatrices[i]);
       }
     }
 

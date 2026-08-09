@@ -226,22 +226,22 @@ public class DestructionJig : Jig {
     }
   }
 
-  protected override MeshData GetMesh(int slot, ItemStack stack) {
-    if (slot == 0) {
+  protected override MeshData GetMesh(int slotIndex, ItemSlot slot) {
+    if (slotIndex == 0) {
       // This is the liquid slot
-      if (stack != null) {
+      if (slot != null) {
         string key;
         if (_termState == TermState.CompilationDone &&
             _destructInfo.ErrorMessage != null) {
           key = "error";
         } else {
-          key = getMeshCacheKey(stack);
+          key = getMeshCacheKey(slot);
         }
         MeshCache.TryGetValue(key, out MeshData mesh);
         return mesh;
       }
     }
-    return base.GetMesh(slot, stack);
+    return base.GetMesh(slotIndex, slot);
   }
 
   protected override bool CanCraftItems() {

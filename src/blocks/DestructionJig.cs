@@ -18,8 +18,7 @@ public class DestructionJig : BlockLiquidContainerBase {
     world.SpawnItemEntity(
         container, new Vec3d(pos.X + 0.5, pos.Y + 0.5, pos.Z + 0.5), null);
 
-    world.PlaySoundAt(Sounds.GetBreakSound(player), pos.X, pos.Y, pos.Z,
-                      player);
+    world.PlaySoundAt(Sounds.GetBreakSound(player), pos, 0, player);
   }
 
   // BlockLiquidContainerBase inheris from BlockContainer, and
@@ -40,7 +39,8 @@ public class DestructionJig : BlockLiquidContainerBase {
     ForwardToBlock.WalkBlockBehaviors(
         world.BlockAccessor, this, pos,
         (BlockBehavior behavior, ref EnumHandling handled) =>
-            behavior.OnBlockBroken(world, pos, player, ref handled),
+            behavior.OnBlockBroken(world, pos, player, dropQuantityMultiplier,
+                                   ref handled),
         (Block block, ref EnumHandling handled) => {
           if (world.Side == EnumAppSide.Server &&
               (player?.WorldData.CurrentGameMode != EnumGameMode.Creative)) {

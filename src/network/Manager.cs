@@ -332,7 +332,7 @@ public class Manager {
     }
 
     if (sourceQueue.Ejections.Count > 0) {
-      NodePos first = sourceQueue.Ejections.PopOne();
+      NodePos first = sourceQueue.Ejections.PopFirst();
       NodeTemplate template =
           _accessor.GetNode(first.Block, first.NodeId, out Node node);
       System.Diagnostics.Debug.Assert(template != null);
