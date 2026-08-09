@@ -45,7 +45,7 @@
       ]
     }
   ],
-  skipVariants: ["*-obsidian-*", "*-halite-*", "*-scoria-*", "*-tuff-*", "*-up-snow"],
+  skipVariants: ["*-obsidian-*", "*-halite-*", "*-scoria-*", "*-travertine-*","*-tuff-*", "*-up-snow"],
   creativeinventory: {
     "construction": [
       "*"

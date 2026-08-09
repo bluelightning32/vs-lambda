@@ -19,7 +19,7 @@
   },
   {
     side: "server",
-    file: "game:entities/land/drifter", op: "addmerge", path: "/server/behaviors/9/dropsByType/*-normal/-",
+    file: "game:entities/lore/drifter", op: "addmerge", path: "/server/behaviors/9/dropsByType/*-normal/-",
     value: {
       type: "item", code: "lambda:term-snd",
       quantity: { avg: 0.1, var: 0 }
@@ -75,7 +75,7 @@
   },
   {
     side: "server",
-    file: "game:entities/land/wolf-male", op: "addmerge", path: "/server/behaviors/6/drops/-",
+    file: "game:entities/animal/mammal/wolf-adult", op: "addmerge", path: "/server/behaviors/6/drops/-",
     value: {
       type: "item", code: "lambda:term-list40053",
       quantity: { avg: 0.1, var: 0 }
@@ -83,15 +83,7 @@
   },
   {
     side: "server",
-    file: "game:entities/land/wolf-female", op: "addmerge", path: "/server/behaviors/6/drops/-",
-    value: {
-      type: "item", code: "lambda:term-list40053",
-      quantity: { avg: 0.1, var: 0 }
-    },
-  },
-  {
-    side: "server",
-    file: "game:entities/land/hare-female", op: "addeach", path: "/server/behaviors/6/drops/-",
+    file: "game:entities/animal/mammal/hare-adult", op: "addeach", path: "/server/behaviors/7/drops/-",
     value: [
       {
         type: "item", code: "lambda:term-hd",
@@ -105,31 +97,7 @@
   },
   {
     side: "server",
-    file: "game:entities/land/hare-male", op: "addeach", path: "/server/behaviors/6/drops/-",
-    value: [
-      {
-        type: "item", code: "lambda:term-hd",
-        quantity: { avg: 0.10, var: 0 }
-      },
-      {
-        type: "item", code: "lambda:term-nth",
-        quantity: { avg: 0.10, var: 0 }
-      },
-    ]
-  },
-  {
-    side: "server",
-    file: "game:entities/land/hyena-male", op: "addeach", path: "/server/behaviors/6/drops/-",
-    value: [
-      {
-        type: "item", code: "lambda:term-fstpair",
-        quantity: { avg: 0.1, var: 0 }
-      },
-    ]
-  },
-  {
-    side: "server",
-    file: "game:entities/land/hyena-female", op: "addeach", path: "/server/behaviors/6/drops/-",
+    file: "game:entities/animal/mammal/hyena-adult", op: "addeach", path: "/server/behaviors/7/drops/-",
     value: [
       {
         type: "item", code: "lambda:term-fstpair",
@@ -153,7 +121,7 @@
   },
   {
     side: "server",
-    file: "game:blocktypes/plant/seaweed", op: "addeach", path: "/drops/-",
+    file: "game:blocktypes/plant/aquatic/seaweed", op: "addeach", path: "/drops/-",
     value: [
       {
         type: "item", code: "lambda:term-listinrttinl",

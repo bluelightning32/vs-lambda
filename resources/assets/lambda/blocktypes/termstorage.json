@@ -21,7 +21,7 @@
       reed: "lambda:termstorage-primitive-contents",
     },
     shape: {
-      reed: "game:block/reed/basket-normal",
+      reed: "game:block/reed/basket-reed",
     }
   },
   behaviors: [{name: "Lockable" }, {name: "Container"}],
@@ -36,8 +36,8 @@
     }
   ],
   heldTpIdleAnimation: "holdunderarm",
-  shapeInventory: { base: "game:block/reed/basket-normal", rotateY: 270 },
-  shape: { base: "game:block/reed/basket-normal", rotateY: 270 },
+  shapeInventory: { base: "game:block/reed/basket-reed", rotateY: 270 },
+  shape: { base: "game:block/reed/basket-reed", rotateY: 270 },
 
   textures: {
     // In the shape file the textures do not have the "reed-" prefix. The prefix is added by the block entity.
