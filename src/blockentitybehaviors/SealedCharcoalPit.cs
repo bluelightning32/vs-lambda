@@ -43,6 +43,9 @@ public class SealedCharcoalPit : BlockEntityBehavior, ICharcoalConverter {
   }
 
   public bool ConvertPit() {
+// TODO: have the seal decor set the efficiency attribute. See
+// BlockCharcoalPit.cs:GetFirewoodQuantity.
+#if false
     Dictionary<BlockPos, int> logsPerLocation = new();
     Queue<BlockPos> queue = new();
     queue.Enqueue(Blockentity.Pos);
@@ -97,6 +100,8 @@ public class SealedCharcoalPit : BlockEntityBehavior, ICharcoalConverter {
       ConvertColumn(pos, logsPerLocation, charcoalPerLogBase,
                     charcoalPerLogVariable);
     }
+    return true;
+#endif
     return true;
   }
 
