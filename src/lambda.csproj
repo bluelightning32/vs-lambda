@@ -31,7 +31,6 @@
             https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#targetframework
         -->
         <TargetFramework>net10.0</TargetFramework>
-        <DefaultItemExcludes>$(DefaultItemExcludes);test/**</DefaultItemExcludes>
     </PropertyGroup>
     
     <!-- The ItemGroup element is required to set any item (a kind of
@@ -110,13 +109,13 @@
           Mark all files in the resources directory for packaging into the zip
           file, except for .svg files, because Vintage Story would ignore them
           and use the pngs even if they were copied. -->
-        <Package Include="resources/**" Exclude="**/*.svg">
+        <Package Include="../resources/**" Exclude="**/*.svg">
             <!--
                 The metadata expression is evaluated for each file matched
                 above. The %(RecursiveDir) holds the directory matched by "**"
                 above. The %(filename) and %(extension) hold the suffix of the
                 matched path. The entire expression ends up creating the matched
-                path, minus the resources/ prefix.
+                path, minus the ../resources/ prefix.
 
                 The RecursiveDir and the other item metadata is documented at:
                 https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-well-known-item-metadata?view=vs-2022
@@ -130,7 +129,7 @@
             "dotnet build -c Release" would not delete them.
 
             The files must also be registered so that if a file is removed from
-            resources, the build system automatically removes it from the zip
+            ../resources, the build system automatically removes it from the zip
             temporary folder. Otherwise, if a resource was removed, it would
             keep getting packaged into the zip file on every subsequent build.
 
@@ -164,13 +163,13 @@
 
             Instead of copying the assets, Vintage Story should access them
             directly from the source directory by adding the -"-addOrigin
-            resources/assets" option. That way the assets can be edited directly
+            ../resources/assets" option. That way the assets can be edited directly
             in the source directory while Vintage Story is running, then
             reloaded with the ".reload textures", ".reload shapes", etc..
             commands in the game.
             -->
         <ItemGroup>
-            <ModInfo Include="resources/mod*" Exclude="resources/*.svg"/>
+            <ModInfo Include="../resources/mod*" Exclude="../resources/*.svg"/>
         </ItemGroup>
         <Copy
             SourceFiles="@(Modinfo)"
@@ -207,7 +206,7 @@
         <ZipDirectory DestinationFile="$(OutputPath)$(TargetName).zip"
             SourceDirectory="$(IntermediateOutputPath)zip"
             Overwrite="true" />
-        <JsonPeek ContentPath="resources/modinfo.json" Query="$.version">
+        <JsonPeek ContentPath="../resources/modinfo.json" Query="$.version">
             <Output TaskParameter="Result" PropertyName="Version" />
         </JsonPeek>
         <Message Importance="high" Text="Creating $(TargetName)_$(Version).zip" />
