@@ -10,6 +10,14 @@
     <RootNamespace>Lambda.Test</RootNamespace>
   </PropertyGroup>
 
+  <!-- Replace TestClass with PrefixTestClass, only when the tests are run from
+  the command line. Use regular TestClass when they are run through VS Code,
+  because PrefixTestClass confuses C# Dev Tools. -->
+  <ItemGroup Condition="'$(VSCODE_PID)' == ''">
+    <Using Include="PrefixClassName.MsTest.PrefixTestClassAttribute"
+      Alias="TestClassAttribute" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Mono.Cecil" version="0.11.6.0" />
     <PackageReference Include="coverlet.collector" Version="8.0.0" />

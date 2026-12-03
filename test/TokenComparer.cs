@@ -1,13 +1,11 @@
 using Lambda.Network;
 using Lambda.Token;
 
-using PrefixClassName.MsTest;
-
 using Vintagestory.API.MathTools;
 
 namespace Lambda.Test;
 
-[PrefixTestClass]
+[TestClass]
 public class TokenComparerTest {
 
   public static Parameter MakeParameter(int x, int y, int z, int node) {

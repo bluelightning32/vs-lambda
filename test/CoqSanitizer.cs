@@ -1,10 +1,8 @@
-using PrefixClassName.MsTest;
-
 namespace Lambda.Test;
 
 using Lambda.Token;
 
-[PrefixTestClass]
+[TestClass]
 public class CoqSanitizerTest {
   [TestMethod]
   public void DisallowDrop() {

@@ -1,7 +1,5 @@
 using Lambda.Network;
 
-using PrefixClassName.MsTest;
-
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -9,7 +7,7 @@ namespace Lambda.Test;
 
 using Lambda.Token;
 
-[PrefixTestClass]
+[TestClass]
 public class AppTemplateTest {
   private Manager _manager;
   private MemoryNodeAccessor _accessor;

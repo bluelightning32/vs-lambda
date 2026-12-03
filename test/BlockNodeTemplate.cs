@@ -1,7 +1,5 @@
 using Lambda.Network;
 
-using PrefixClassName.MsTest;
-
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
@@ -9,7 +7,7 @@ using Vintagestory.API.Util;
 
 namespace Lambda.Test;
 
-[PrefixTestClass]
+[TestClass]
 public class BlockNodeTemplateTest {
   private Manager _manager;
   private MemoryNodeAccessor _accessor;
