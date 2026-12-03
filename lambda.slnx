@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="src/lambda.csproj" />
   <Project Path="test/test.csproj" />
+  <Project Path="zip/zip.csproj" />
 </Solution>
