@@ -59,7 +59,7 @@ except the zip, use:
 
         <!-- Import the JsonPeek Nuget package, because it provides the JsonPeek
         build task that is used later. -->
-        <PackageReference Include="JsonPeek" Version="1.2.0" />
+        <PackageReference Include="JsonPeek" />
 
         <!-- Generate a list of files that are currently in the zip output
         folder. Some of these may be stale files that should be deleted, some are still
@@ -68,8 +68,7 @@ except the zip, use:
         runs, so it can see them. Targets can list these files as inputs, so that the
         IncrementalClean target runs first deletes the stale files.
         -->
-        <ExistingFiles Include="$(IntermediateOutputPath)/zip/**"
-            Exclude="@(Package->'$(IntermediateOutputPath)/zip/%(Dest)')" />
+        <ExistingFiles Include="$(IntermediateOutputPath)/zip/**" Exclude="@(Package-&gt;'$(IntermediateOutputPath)/zip/%(Dest)')" />
 
         <!-- Store the list of files to package in a zip file in the @(Package)
         item. "Package" is a custom item (not a standard item name). The item value
@@ -128,8 +127,7 @@ except the zip, use:
 
             <!-- Skip copying the pdb debug info files. Also skip copying any
             svg files, because Vintage Story will not render them. -->
-            <FilteredPackage Include="@(Package)"
-                Condition="'%(Extension)' != '.pdb' and '%(Extension)' != '.svg'" />
+            <FilteredPackage Include="@(Package)" Condition="'%(Extension)' != '.pdb' and '%(Extension)' != '.svg'" />
 
             <!-- Register all the files that will be created by the later
             Package task. The build system will add these filenames to
@@ -140,11 +138,9 @@ except the zip, use:
             The @(property->'transform) syntax is a transform modifier.
             https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-transforms?view=vs-2022
             -->
-            <FileWrites
-                Include="@(FilteredPackage->'$(IntermediateOutputPath)/zip/%(Dest)')" />
+            <FileWrites Include="@(FilteredPackage-&gt;'$(IntermediateOutputPath)/zip/%(Dest)')" />
 
-            <FileWrites
-                Include="$(OutputPath)$(ModId)_$(Version).zip" />
+            <FileWrites Include="$(OutputPath)$(ModId)_$(Version).zip" />
         </ItemGroup>
     </Target>
 
@@ -159,22 +155,13 @@ except the zip, use:
     zip folder contains stale files that the IncrementalClean step will delete
     (and thus the zip file needs to be regenerated without the stale files).
     -->
-    <Target Name="Package"
-        DependsOnTargets="Build"
-        Condition="'$(SkipPackage)' != 'true'"
-        Inputs="@(Package);@(ExistingFiles)"
-        Outputs="$(OutputPath)$(ModId)_$(Version).zip">
+    <Target Name="Package" DependsOnTargets="Build" Condition="'$(SkipPackage)' != 'true'" Inputs="@(Package);@(ExistingFiles)" Outputs="$(OutputPath)$(ModId)_$(Version).zip">
 
         <!-- Copy the files to zip into a temporary directory. Use the %(Dest)
         metadata property on each file as the path inside of the temporary
         directory. Skip copying unchanged files to speed up the build. -->
-        <Copy
-            SourceFiles="@(FilteredPackage)"
-            DestinationFiles="@(FilteredPackage->'$(IntermediateOutputPath)zip/%(Dest)')"
-            SkipUnchangedFiles="true" />
+        <Copy SourceFiles="@(FilteredPackage)" DestinationFiles="@(FilteredPackage-&gt;'$(IntermediateOutputPath)zip/%(Dest)')" SkipUnchangedFiles="true" />
         <Message Importance="high" Text="Creating $(ModId)_$(Version).zip" />
-        <ZipDirectory DestinationFile="$(OutputPath)$(ModId)_$(Version).zip"
-            SourceDirectory="$(IntermediateOutputPath)zip"
-            Overwrite="true" />
+        <ZipDirectory DestinationFile="$(OutputPath)$(ModId)_$(Version).zip" SourceDirectory="$(IntermediateOutputPath)zip" Overwrite="true" />
     </Target>
 </Project>

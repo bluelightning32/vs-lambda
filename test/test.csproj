@@ -43,8 +43,7 @@
   the command line. Use regular TestClass when they are run through VS Code,
   because PrefixTestClass confuses C# Dev Tools. -->
   <ItemGroup Condition="'$(VSCODE_PID)' == ''">
-    <Using Include="PrefixClassName.MsTest.PrefixTestClassAttribute"
-      Alias="TestClassAttribute" />
+    <Using Include="PrefixClassName.MsTest.PrefixTestClassAttribute" Alias="TestClassAttribute" />
   </ItemGroup>
 
   <ItemGroup>
@@ -52,10 +51,10 @@
     unit tests. -->
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
 
-    <PackageReference Include="Mono.Cecil" version="0.11.6.0" />
-    <PackageReference Include="coverlet.collector" Version="10.1.1" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="PrefixClassName.MsTest" Version="2.0.0" />
+    <PackageReference Include="Mono.Cecil" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="PrefixClassName.MsTest" />
 
     <!-- All of the VintageStory references should be CopyLocal=true (no
     private=false) in case the project dll also depends on them. Otherwise RAR
@@ -79,7 +78,7 @@
     <ProjectReference Include="../src/lambda.csproj">
       <Targets>Build</Targets>
     </ProjectReference>
-    <ResourcesPath Include="../resources"/>
+    <ResourcesPath Include="../resources" />
   </ItemGroup>
 
   <!--
@@ -88,20 +87,13 @@
   directory.
   -->
   <Target Name="resourcespath" BeforeTargets="VSTest" Inputs="../resources/" Outputs="$(OutputPath)resourcespath.txt">
-    <WriteLinesToFile
-        File="$(OutputPath)resourcespath.txt"
-        Lines="&quot;%(ResourcesPath.FullPath)&quot;"
-        Overwrite="true"
-        Encoding="Unicode"/>
+    <WriteLinesToFile File="$(OutputPath)resourcespath.txt" Lines="&quot;%(ResourcesPath.FullPath)&quot;" Overwrite="true" Encoding="Unicode" />
   </Target>
 
   <!-- Copy the modinfo.json file to the output directory so that the lambda
        mod can be loaded from the test output directory. -->
   <Target Name="modinfo" BeforeTargets="VSTest" Inputs="../resources/modinfo.json" Outputs="$(OutputPath)modinfo.json">
-    <Copy
-      SourceFiles="../resources/modinfo.json"
-      DestinationFiles="$(OutputPath)modinfo.json"
-      SkipUnchangedFiles="true"/>
+    <Copy SourceFiles="../resources/modinfo.json" DestinationFiles="$(OutputPath)modinfo.json" SkipUnchangedFiles="true" />
   </Target>
 
 </Project>
