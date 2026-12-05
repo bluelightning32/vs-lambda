@@ -3,12 +3,12 @@ using Lambda.Network;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Util;
 
-namespace Lambda.Test;
+namespace Lambda.Test.Util;
 
 public class BlockNodeInfo {
   public BlockNodeTemplate Template;
   public Node[] Nodes;
-  public string[] InventoryImports = Array.Empty<string>();
+  public string[] InventoryImports = [];
   public string InventoryTerm;
 
   public BlockNodeInfo() {}
@@ -22,8 +22,7 @@ public class BlockNodeInfo {
 }
 
 public class MemoryNodeAccessor : NodeAccessor {
-  private readonly Dictionary<BlockPos, BlockNodeInfo> _nodes =
-      new Dictionary<BlockPos, BlockNodeInfo>();
+  private readonly Dictionary<BlockPos, BlockNodeInfo> _nodes = [];
 
   public IReadOnlyCollection<BlockPos> GetNonemptyBlocks() {
     return _nodes.Keys;
@@ -32,10 +31,9 @@ public class MemoryNodeAccessor : NodeAccessor {
   public override BlockNodeTemplate GetBlock(BlockPos pos, out Node[] nodes,
                                              out string[] inventoryImports,
                                              out string inventoryTerm) {
-    BlockNodeInfo value;
-    if (!_nodes.TryGetValue(pos, out value)) {
+    if (!_nodes.TryGetValue(pos, out BlockNodeInfo value)) {
       nodes = null;
-      inventoryImports = Array.Empty<string>();
+      inventoryImports = [];
       inventoryTerm = null;
       return null;
     }

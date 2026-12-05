@@ -5,6 +5,7 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Test;
 
+using Lambda.Test.Util;
 using Lambda.Token;
 
 [TestClass]
@@ -46,17 +47,14 @@ public class ForallTemplateTest {
         r, TestContext.FullyQualifiedTestClassName,
                      TestContext.TestName);
     if (start is Forall f) {
-      CollectionAssert.AreEqual(new Token[] { start },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual([start], state.UnreferencedRoots.ToList());
 
-      Assert.IsTrue(
-          f.ScopeMatchConnectors.Contains(new NodePos(0, 0, 3, 0, 0)));
+      Assert.Contains(new NodePos(0, 0, 3, 0, 0), f.ScopeMatchConnectors);
       Assert.AreEqual(
           new NodePos(startBlock, _accessor.FindNodeId(startBlock, "scope")),
           f.ScopePos);
       Assert.AreEqual("parameter", f.Children[0].Name);
-      Assert.IsTrue(
-          f.Children[0].TermConnectors.Contains(new NodePos(3, 0, 1, 0, 0)));
+      Assert.Contains(new NodePos(3, 0, 1, 0, 0), f.Children[0].TermConnectors);
       Assert.AreEqual("result", f.Children[0].Children[0].Name);
       Assert.AreEqual(f.Children[0], f.Children[0].Children[0].Children[0]);
 
@@ -96,11 +94,9 @@ forall parameter_3_0_0_0_2, parameter_3_0_0_0_2.
         r, TestContext.FullyQualifiedTestClassName,
                      TestContext.TestName);
     if (start is Forall f) {
-      CollectionAssert.AreEqual(new Token[] { start },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual([start], state.UnreferencedRoots.ToList());
 
-      Assert.IsTrue(
-          f.ScopeMatchConnectors.Contains(new NodePos(0, 0, 3, 0, 0)));
+      Assert.Contains(new NodePos(0, 0, 3, 0, 0), f.ScopeMatchConnectors);
       Assert.AreEqual(
           new NodePos(startBlock, _accessor.FindNodeId(startBlock, "scope")),
           f.ScopePos);

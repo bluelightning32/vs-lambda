@@ -1,7 +1,7 @@
 using Vintagestory.API.MathTools;
 using Vintagestory.Common.Database;
 
-namespace Lambda.Test;
+namespace Lambda.Test.Util;
 
 public class FakeGameDbConnection : IGameDbConnection {
   private readonly Dictionary<ulong, byte[]> _chunks = [];
@@ -46,6 +46,7 @@ public class FakeGameDbConnection : IGameDbConnection {
     _chunks.Clear();
     _mapChunks.Clear();
     _mapRegions.Clear();
+    GC.SuppressFinalize(this);
   }
 
   public void ForAllChunks(Action<DbChunk> action) {

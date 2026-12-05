@@ -16,12 +16,12 @@ public class TokenComparerTest {
   public static void AssertSorted(Parameter[] parameters,
                                   TokenComparer comparer) {
     for (int i = 0; i < parameters.Length; ++i) {
-      Assert.IsTrue(comparer.Compare(parameters[i], parameters[i]) == 0);
+      Assert.AreEqual(0, comparer.Compare(parameters[i], parameters[i]));
       for (int j = i + 1; j < parameters.Length; ++j) {
-        Assert.IsTrue(comparer.Compare(parameters[i], parameters[j]) < 0,
-                      $"Index {i} is not less than index {j}.");
-        Assert.IsTrue(comparer.Compare(parameters[j], parameters[i]) > 0,
-                      $"Index {i} is not greater than index {j}.");
+        Assert.IsLessThan(0, comparer.Compare(parameters[i], parameters[j]),
+                          $"Index {i} is not less than index {j}.");
+        Assert.IsGreaterThan(0, comparer.Compare(parameters[j], parameters[i]),
+                             $"Index {i} is not greater than index {j}.");
       }
     }
   }
@@ -35,13 +35,17 @@ public class TokenComparerTest {
     6    _4
     #2#0#B#
     */
-    Parameter[] parameters = new Parameter[] {
-      MakeParameter(3, 1, 2, 0), MakeParameter(3, 0, 2, 0),
-      MakeParameter(1, 1, 2, 0), MakeParameter(1, 0, 2, 0),
-      MakeParameter(6, 1, 1, 0), MakeParameter(6, 0, 1, 0),
-      MakeParameter(0, 1, 1, 0), MakeParameter(0, 0, 1, 0),
-    };
-    TokenComparer comparer = new TokenComparer(BlockFacing.NORTH);
+    Parameter[] parameters = [
+      MakeParameter(3, 1, 2, 0),
+      MakeParameter(3, 0, 2, 0),
+      MakeParameter(1, 1, 2, 0),
+      MakeParameter(1, 0, 2, 0),
+      MakeParameter(6, 1, 1, 0),
+      MakeParameter(6, 0, 1, 0),
+      MakeParameter(0, 1, 1, 0),
+      MakeParameter(0, 0, 1, 0),
+    ];
+    TokenComparer comparer = new(BlockFacing.NORTH);
     AssertSorted(parameters, comparer);
   }
 
@@ -55,13 +59,17 @@ public class TokenComparerTest {
     B|  #
     #4###
     */
-    Parameter[] parameters = new Parameter[] {
-      MakeParameter(0, 1, 2, 0), MakeParameter(0, 0, 2, 0),
-      MakeParameter(0, 1, 1, 0), MakeParameter(0, 0, 1, 0),
-      MakeParameter(1, 1, 4, 0), MakeParameter(1, 0, 4, 0),
-      MakeParameter(1, 1, 0, 0), MakeParameter(1, 0, 0, 0),
-    };
-    TokenComparer comparer = new TokenComparer(BlockFacing.EAST);
+    Parameter[] parameters = [
+      MakeParameter(0, 1, 2, 0),
+      MakeParameter(0, 0, 2, 0),
+      MakeParameter(0, 1, 1, 0),
+      MakeParameter(0, 0, 1, 0),
+      MakeParameter(1, 1, 4, 0),
+      MakeParameter(1, 0, 4, 0),
+      MakeParameter(1, 1, 0, 0),
+      MakeParameter(1, 0, 0, 0),
+    ];
+    TokenComparer comparer = new(BlockFacing.EAST);
     AssertSorted(parameters, comparer);
   }
 
@@ -73,13 +81,17 @@ public class TokenComparerTest {
     4-    6
     #######
     */
-    Parameter[] parameters = new Parameter[] {
-      MakeParameter(3, 1, 0, 0), MakeParameter(3, 0, 0, 0),
-      MakeParameter(5, 1, 0, 0), MakeParameter(5, 0, 0, 0),
-      MakeParameter(0, 1, 1, 0), MakeParameter(0, 0, 1, 0),
-      MakeParameter(6, 1, 1, 0), MakeParameter(6, 0, 1, 0),
-    };
-    TokenComparer comparer = new TokenComparer(BlockFacing.SOUTH);
+    Parameter[] parameters = [
+      MakeParameter(3, 1, 0, 0),
+      MakeParameter(3, 0, 0, 0),
+      MakeParameter(5, 1, 0, 0),
+      MakeParameter(5, 0, 0, 0),
+      MakeParameter(0, 1, 1, 0),
+      MakeParameter(0, 0, 1, 0),
+      MakeParameter(6, 1, 1, 0),
+      MakeParameter(6, 0, 1, 0),
+    ];
+    TokenComparer comparer = new(BlockFacing.SOUTH);
     AssertSorted(parameters, comparer);
   }
 
@@ -92,13 +104,17 @@ public class TokenComparerTest {
     #   2
     ###6#
     */
-    Parameter[] parameters = new Parameter[] {
-      MakeParameter(4, 1, 2, 0), MakeParameter(4, 0, 2, 0),
-      MakeParameter(4, 1, 3, 0), MakeParameter(4, 0, 3, 0),
-      MakeParameter(3, 1, 0, 0), MakeParameter(3, 0, 0, 0),
-      MakeParameter(3, 1, 4, 0), MakeParameter(3, 0, 4, 0),
-    };
-    TokenComparer comparer = new TokenComparer(BlockFacing.WEST);
+    Parameter[] parameters = [
+      MakeParameter(4, 1, 2, 0),
+      MakeParameter(4, 0, 2, 0),
+      MakeParameter(4, 1, 3, 0),
+      MakeParameter(4, 0, 3, 0),
+      MakeParameter(3, 1, 0, 0),
+      MakeParameter(3, 0, 0, 0),
+      MakeParameter(3, 1, 4, 0),
+      MakeParameter(3, 0, 4, 0),
+    ];
+    TokenComparer comparer = new(BlockFacing.WEST);
     AssertSorted(parameters, comparer);
   }
 }

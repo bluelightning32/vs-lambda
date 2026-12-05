@@ -3,14 +3,11 @@ using Lambda.Network;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 
-namespace Lambda.Test;
+namespace Lambda.Test.Util;
 
-public class Legend {
-  public readonly Dictionary<char, Tuple<BlockNodeTemplate, string>> Dict =
-      new();
-  private readonly Manager _manager;
-
-  public Legend(Manager manager) { _manager = manager; }
+public class Legend(Manager manager) {
+  public readonly Dictionary<char, Tuple<BlockNodeTemplate, string>> Dict = [];
+  private readonly Manager _manager = manager;
 
   public void AddPuzzle(char key, string puzzleType) {
     BlockNodeTemplate template =

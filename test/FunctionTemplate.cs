@@ -5,6 +5,7 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Test;
 
+using Lambda.Test.Util;
 using Lambda.Token;
 
 [TestClass]
@@ -47,11 +48,9 @@ public class FunctionTemplateTest {
           r, i == 0 ? TestContext.FullyQualifiedTestClassName : null,
           TestContext.TestName);
       if (puzzle is Function f) {
-        CollectionAssert.AreEqual(new Token[] { puzzle },
-                                  state.UnreferencedRoots.ToList());
+        Assert.AreSequenceEqual([puzzle], state.UnreferencedRoots.ToList());
 
-        Assert.IsTrue(
-            f.ScopeMatchConnectors.Contains(new NodePos(0, 0, 3, 0, 0)));
+        Assert.Contains(new NodePos(0, 0, 3, 0, 0), f.ScopeMatchConnectors);
         Assert.AreEqual(new NodePos(puzzleBlock,
                                     _accessor.FindNodeId(puzzleBlock, "scope")),
                         f.ScopePos);
@@ -59,8 +58,8 @@ public class FunctionTemplateTest {
         Assert.AreEqual("nat -> nat",
                         ((Constant)f.Children[0].Children[0]).Term);
         Assert.AreEqual("parameter", f.Children[1].Name);
-        Assert.IsTrue(
-            f.Children[1].TermConnectors.Contains(new NodePos(3, 0, 1, 0, 0)));
+        Assert.Contains(new NodePos(3, 0, 1, 0, 0),
+                        f.Children[1].TermConnectors);
         Assert.AreEqual("result", f.Children[1].Children[0].Name);
         Assert.AreEqual(f.Children[1], f.Children[1].Children[0].Children[0]);
 
@@ -106,11 +105,9 @@ fun parameter_3_0_0_0_2 =>
           r, i == 0 ? TestContext.FullyQualifiedTestClassName : null,
           TestContext.TestName);
       if (puzzle is Function f) {
-        CollectionAssert.AreEqual(new Token[] { puzzle },
-                                  state.UnreferencedRoots.ToList());
+        Assert.AreSequenceEqual([puzzle], state.UnreferencedRoots.ToList());
 
-        Assert.IsTrue(
-            f.ScopeMatchConnectors.Contains(new NodePos(0, 0, 3, 0, 0)));
+        Assert.Contains(new NodePos(0, 0, 3, 0, 0), f.ScopeMatchConnectors);
         Assert.AreEqual(new NodePos(puzzleBlock,
                                     _accessor.FindNodeId(puzzleBlock, "scope")),
                         f.ScopePos);
@@ -119,7 +116,7 @@ fun parameter_3_0_0_0_2 =>
                         ((Constant)f.Children[0].Children[0]).Term);
 
         Assert.AreEqual("parameter", f.Children[1].Name);
-        Assert.AreEqual(0, f.Children[1].TermConnectors.Count);
+        Assert.IsEmpty(f.Children[1].TermConnectors);
         Assert.AreEqual("result", f.Children[1].Children[0].Name);
         if (f.Children[1].Children[0].Children[0] is Function f2) {
           Assert.AreEqual("result", f2.Children[0].Children[0].Name);
@@ -173,11 +170,9 @@ fun parameter_3_0_0_0_2 =>
           r, i == 0 ? TestContext.FullyQualifiedTestClassName : null,
           TestContext.TestName);
       if (puzzle is Function f) {
-        CollectionAssert.AreEqual(new Token[] { puzzle },
-                                  state.UnreferencedRoots.ToList());
+        Assert.AreSequenceEqual([puzzle], state.UnreferencedRoots.ToList());
 
-        Assert.IsTrue(
-            f.ScopeMatchConnectors.Contains(new NodePos(0, 0, 3, 0, 0)));
+        Assert.Contains(new NodePos(0, 0, 3, 0, 0), f.ScopeMatchConnectors);
         Assert.AreEqual(new NodePos(puzzleBlock,
                                     _accessor.FindNodeId(puzzleBlock, "scope")),
                         f.ScopePos);
@@ -186,7 +181,7 @@ fun parameter_3_0_0_0_2 =>
                         ((Constant)f.Children[0].Children[0]).Term);
 
         Assert.AreEqual("parameter", f.Children[1].Name);
-        Assert.AreEqual(3, f.Children[1].TermConnectors.Count);
+        Assert.HasCount(3, f.Children[1].TermConnectors);
         Assert.AreEqual("result", f.Children[1].Children[0].Name);
         if (f.Children[1].Children[0].Children[0] is Function f2) {
           Assert.AreEqual("result", f2.Children[0].Children[0].Name);
@@ -238,12 +233,10 @@ fun parameter_5_0_0_0_2 =>
           new NodePos(puzzleBlock, _accessor.FindNodeId(puzzleBlock, "scope")),
           r, i == 0 ? TestContext.FullyQualifiedTestClassName : null,
           TestContext.TestName);
-      state.SetPuzzleParameters(new string[] { "n" });
+      state.SetPuzzleParameters(["n"]);
       if (puzzle is Function f) {
-        CollectionAssert.AreEqual(new Token[] { puzzle },
-                                  state.UnreferencedRoots.ToList());
-        Assert.IsTrue(
-            f.ScopeMatchConnectors.Contains(new NodePos(0, 0, 3, 0, 0)));
+        Assert.AreSequenceEqual([puzzle], state.UnreferencedRoots.ToList());
+        Assert.Contains(new NodePos(0, 0, 3, 0, 0), f.ScopeMatchConnectors);
         Assert.AreEqual(new NodePos(puzzleBlock,
                                     _accessor.FindNodeId(puzzleBlock, "scope")),
                         f.ScopePos);
@@ -252,9 +245,8 @@ fun parameter_5_0_0_0_2 =>
                         ((Constant)f.Children[0].Children[0]).Term);
 
         Assert.AreEqual("n", f.Children[1].Name);
-        Assert.AreEqual(1,
-                        ((TermInput)f.Children[1].Children[0]).Anchored.Count);
-        Assert.AreEqual(5, f.Children[1].TermConnectors.Count);
+        Assert.HasCount(1, ((TermInput)f.Children[1].Children[0]).Anchored);
+        Assert.HasCount(5, f.Children[1].TermConnectors);
         Assert.AreEqual("result", f.Children[1].Children[0].Name);
         Assert.AreEqual(f.Children[1], f.Children[1].Children[0].Children[0]);
 
@@ -310,12 +302,10 @@ fun n =>
         r, TestContext.FullyQualifiedTestClassName,
                        TestContext.TestName);
     if (start is Function f) {
-      CollectionAssert.AreEqual(new Token[] { start },
-                                state.UnreferencedRoots.ToList());
-      Assert.IsTrue(
-          f.ScopeMatchConnectors.Contains(new NodePos(0, 0, 0, 0, 0)));
+      Assert.AreSequenceEqual([start], state.UnreferencedRoots.ToList());
+      Assert.Contains(new NodePos(0, 0, 0, 0, 0), f.ScopeMatchConnectors);
       Assert.AreEqual("parameter", f.Children[0].Name);
-      Assert.AreEqual(3, f.Children[0].TermConnectors.Count);
+      Assert.HasCount(3, f.Children[0].TermConnectors);
       Assert.AreEqual("result", f.Children[0].Children[0].Name);
       Assert.AreEqual(f.Children[0], f.Children[0].Children[0].Children[0]);
     } else {
@@ -410,14 +400,13 @@ fun parameter_10_0_0_0_2 =>
         r, TestContext.FullyQualifiedTestClassName,
                      TestContext.TestName);
     if (puzzle is Function f) {
-      CollectionAssert.AreEqual(new Token[] { puzzle },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual([puzzle], state.UnreferencedRoots.ToList());
       TermInput result = (TermInput)f.Children[1]
                              .Children[0]
                              .Children[0]
                              .Children[0]
                              .Children[0];
-      Assert.AreEqual(1, result.Anchored.Count);
+      Assert.HasCount(1, result.Anchored);
 
       Assert.AreEqual(
 """
@@ -463,10 +452,9 @@ fun parameter_3_0_1_0_2 parameter_5_0_1_0_2 parameter_7_0_1_0_2 parameter_9_0_1_
         r, TestContext.FullyQualifiedTestClassName,
                      TestContext.TestName);
     if (puzzle is Function f) {
-      CollectionAssert.AreEqual(new Token[] { puzzle },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual([puzzle], state.UnreferencedRoots.ToList());
       TermInput t1 = (TermInput)f.Children[1].Children[0].Children[0];
-      Assert.AreEqual(2, t1.Anchored.Count);
+      Assert.HasCount(2, t1.Anchored);
       Assert.AreEqual("pair", t1.Anchored[0].Name);
 
       Assert.AreEqual(

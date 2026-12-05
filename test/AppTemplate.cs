@@ -5,6 +5,7 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Test;
 
+using Lambda.Test.Util;
 using Lambda.Token;
 
 [TestClass]
@@ -43,12 +44,12 @@ O++
         r, TestContext.FullyQualifiedTestClassName,
                    TestContext.TestName);
     if (result is Constant c) {
-      CollectionAssert.AreEqual(new Token[] { c },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual(new Token[] { c },
+                              state.UnreferencedRoots.ToList());
 
       Assert.AreEqual("O", c.Term);
-      Assert.IsTrue(c.TermConnectors.Contains(new NodePos(1, 0, 0, 0, 0)));
-      Assert.AreEqual(0, c.Children.Count);
+      Assert.Contains(new NodePos(1, 0, 0, 0, 0), c.TermConnectors);
+      Assert.IsEmpty(c.Children);
 
       Assert.AreEqual(
   """
@@ -85,17 +86,17 @@ S+A+
         r, TestContext.FullyQualifiedTestClassName,
                    TestContext.TestName);
     if (result is App a) {
-      CollectionAssert.AreEqual(new Token[] { a },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual(new Token[] { a },
+                              state.UnreferencedRoots.ToList());
 
-      Assert.AreEqual(2, a.Children.Count);
+      Assert.HasCount(2, a.Children);
 
       Assert.AreEqual("applicand", a.Children[0].Name);
-      Assert.AreEqual(1, a.Children[0].Children.Count);
+      Assert.HasCount(1, a.Children[0].Children);
       Assert.IsTrue(a.Children[0].Children[0] is Constant);
 
       Assert.AreEqual("argument", a.Children[1].Name);
-      Assert.AreEqual(1, a.Children[1].Children.Count);
+      Assert.HasCount(1, a.Children[1].Children);
       Assert.IsTrue(a.Children[1].Children[0] is Constant);
 
       Assert.AreEqual(
@@ -142,8 +143,7 @@ S O.
           TestContext.TestName);
       first = false;
       if (puzzle is Function f) {
-        CollectionAssert.AreEqual(new Token[] { puzzle },
-                                  state.UnreferencedRoots.ToList());
+        Assert.AreSequenceEqual([puzzle], state.UnreferencedRoots.ToList());
 
         Assert.AreEqual("result", f.Children[1].Children[0].Name);
         Assert.AreEqual("app", f.Children[1].Children[0].Children[0].Name);

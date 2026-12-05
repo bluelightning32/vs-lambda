@@ -5,6 +5,7 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Test;
 
+using Lambda.Test.Util;
 using Lambda.Token;
 
 [TestClass]
@@ -43,11 +44,11 @@ public class MatchTemplateTest {
         r, TestContext.FullyQualifiedTestClassName,
                        TestContext.TestName);
     if (result is Match m) {
-      CollectionAssert.AreEqual(new Token[] { m },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual(new Token[] { m },
+                              state.UnreferencedRoots.ToList());
 
-      Assert.IsTrue(m.TermConnectors.Contains(new NodePos(3, 0, 0, 0, 0)));
-      Assert.AreEqual(1, m.Children.Count);
+      Assert.Contains(new NodePos(3, 0, 0, 0, 0), m.TermConnectors);
+      Assert.HasCount(1, m.Children);
       Assert.AreEqual("input", m.Children[0].Name);
       Assert.AreEqual("false_axiom", m.Children[0].Children[0].Name);
     } else {
@@ -81,26 +82,26 @@ b+M+
         r, TestContext.FullyQualifiedTestClassName,
                        TestContext.TestName);
     if (result is Match m) {
-      CollectionAssert.AreEqual(new Token[] { m },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual(new Token[] { m },
+                              state.UnreferencedRoots.ToList());
 
-      Assert.IsTrue(m.TermConnectors.Contains(new NodePos(3, 0, 0, 0, 0)));
-      Assert.AreEqual(2, m.Children.Count);
+      Assert.Contains(new NodePos(3, 0, 0, 0, 0), m.TermConnectors);
+      Assert.HasCount(2, m.Children);
       Assert.AreEqual("input", m.Children[0].Name);
       Assert.AreEqual("pair_const", m.Children[0].Children[0].Name);
 
       Assert.AreEqual("pair", m.Children[1].Name);
-      Assert.IsTrue(m.Children[1].ScopeMatchConnectors.Contains(
-          new NodePos(3, 0, 1, 0, 0)));
-      Assert.AreEqual(1, m.Children[1].Children.Count);
+      Assert.Contains(new NodePos(3, 0, 1, 0, 0),
+                      m.Children[1].ScopeMatchConnectors);
+      Assert.HasCount(1, m.Children[1].Children);
       Assert.AreEqual("parameter", m.Children[1].Children[0].Name);
-      Assert.AreEqual(1, m.Children[1].Children[0].Children.Count);
+      Assert.HasCount(1, m.Children[1].Children[0].Children);
       Assert.AreEqual("parameter", m.Children[1].Children[0].Children[0].Name);
-      Assert.AreEqual(1, m.Children[1].Children[0].Children[0].Children.Count);
+      Assert.HasCount(1, m.Children[1].Children[0].Children[0].Children);
       Assert.AreEqual("result",
                       m.Children[1].Children[0].Children[0].Children[0].Name);
-      Assert.AreEqual(
-          1, m.Children[1].Children[0].Children[0].Children[0].Children.Count);
+      Assert.HasCount(
+          1, m.Children[1].Children[0].Children[0].Children[0].Children);
       Assert.AreEqual(
           m.Children[1].Children[0],
           m.Children[1].Children[0].Children[0].Children[0].Children[0]);
@@ -136,26 +137,26 @@ b+M+
         r, TestContext.FullyQualifiedTestClassName,
                        TestContext.TestName);
     if (result is Match m) {
-      CollectionAssert.AreEqual(new Token[] { m },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual(new Token[] { m },
+                              state.UnreferencedRoots.ToList());
 
-      Assert.IsTrue(m.TermConnectors.Contains(new NodePos(3, 0, 0, 0, 0)));
-      Assert.AreEqual(2, m.Children.Count);
+      Assert.Contains(new NodePos(3, 0, 0, 0, 0), m.TermConnectors);
+      Assert.HasCount(2, m.Children);
       Assert.AreEqual("input", m.Children[0].Name);
       Assert.AreEqual("pair_const", m.Children[0].Children[0].Name);
 
       Assert.AreEqual("pair", m.Children[1].Name);
-      Assert.IsTrue(m.Children[1].ScopeMatchConnectors.Contains(
-          new NodePos(3, 0, 2, 0, 0)));
-      Assert.AreEqual(1, m.Children[1].Children.Count);
+      Assert.Contains(new NodePos(3, 0, 2, 0, 0),
+                      m.Children[1].ScopeMatchConnectors);
+      Assert.HasCount(1, m.Children[1].Children);
       Assert.AreEqual("parameter", m.Children[1].Children[0].Name);
-      Assert.AreEqual(1, m.Children[1].Children[0].Children.Count);
+      Assert.HasCount(1, m.Children[1].Children[0].Children);
       Assert.AreEqual("parameter", m.Children[1].Children[0].Children[0].Name);
-      Assert.AreEqual(1, m.Children[1].Children[0].Children[0].Children.Count);
+      Assert.HasCount(1, m.Children[1].Children[0].Children[0].Children);
       Assert.AreEqual("result",
                       m.Children[1].Children[0].Children[0].Children[0].Name);
-      Assert.AreEqual(
-          1, m.Children[1].Children[0].Children[0].Children[0].Children.Count);
+      Assert.HasCount(
+          1, m.Children[1].Children[0].Children[0].Children[0].Children);
       Assert.AreEqual(
           m.Children[1].Children[0],
           m.Children[1].Children[0].Children[0].Children[0].Children[0]);
@@ -194,33 +195,33 @@ c+M+
         r, TestContext.FullyQualifiedTestClassName,
                        TestContext.TestName);
     if (result is Match m) {
-      CollectionAssert.AreEqual(new Token[] { m },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual(new Token[] { m },
+                              state.UnreferencedRoots.ToList());
 
-      Assert.IsTrue(m.TermConnectors.Contains(new NodePos(3, 0, 0, 0, 0)));
-      Assert.AreEqual(3, m.Children.Count);
+      Assert.Contains(new NodePos(3, 0, 0, 0, 0), m.TermConnectors);
+      Assert.HasCount(3, m.Children);
       Assert.AreEqual("input", m.Children[0].Name);
       Assert.AreEqual("sum_const", m.Children[0].Children[0].Name);
 
       Assert.AreEqual("inl", m.Children[1].Name);
-      Assert.IsTrue(m.Children[1].ScopeMatchConnectors.Contains(
-          new NodePos(3, 0, 1, 0, 0)));
-      Assert.AreEqual(1, m.Children[1].Children.Count);
+      Assert.Contains(new NodePos(3, 0, 1, 0, 0),
+                      m.Children[1].ScopeMatchConnectors);
+      Assert.HasCount(1, m.Children[1].Children);
       Assert.AreEqual("parameter", m.Children[1].Children[0].Name);
-      Assert.AreEqual(1, m.Children[1].Children[0].Children.Count);
+      Assert.HasCount(1, m.Children[1].Children[0].Children);
       Assert.AreEqual("result", m.Children[1].Children[0].Children[0].Name);
-      Assert.AreEqual(1, m.Children[1].Children[0].Children[0].Children.Count);
+      Assert.HasCount(1, m.Children[1].Children[0].Children[0].Children);
       Assert.AreEqual(m.Children[1].Children[0],
                       m.Children[1].Children[0].Children[0].Children[0]);
 
       Assert.AreEqual("inr", m.Children[2].Name);
-      Assert.IsTrue(m.Children[2].ScopeMatchConnectors.Contains(
-          new NodePos(3, 0, 5, 0, 0)));
-      Assert.AreEqual(1, m.Children[2].Children.Count);
+      Assert.Contains(new NodePos(3, 0, 5, 0, 0),
+                      m.Children[2].ScopeMatchConnectors);
+      Assert.HasCount(1, m.Children[2].Children);
       Assert.AreEqual("parameter", m.Children[2].Children[0].Name);
-      Assert.AreEqual(1, m.Children[2].Children[0].Children.Count);
+      Assert.HasCount(1, m.Children[2].Children[0].Children);
       Assert.AreEqual("result", m.Children[2].Children[0].Children[0].Name);
-      Assert.AreEqual(1, m.Children[2].Children[0].Children[0].Children.Count);
+      Assert.HasCount(1, m.Children[2].Children[0].Children[0].Children);
       Assert.AreEqual(m.Children[2].Children[0],
                       m.Children[2].Children[0].Children[0].Children[0]);
     } else {
@@ -283,17 +284,17 @@ h+M+
         r, TestContext.FullyQualifiedTestClassName,
                        TestContext.TestName);
     if (result is Match m) {
-      CollectionAssert.AreEqual(new Token[] { m },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual(new Token[] { m },
+                              state.UnreferencedRoots.ToList());
 
-      Assert.AreEqual(4, m.Children.Count);
+      Assert.HasCount(4, m.Children);
       Assert.AreEqual("input", m.Children[0].Name);
       Assert.AreEqual("boolspec_const", m.Children[0].Children[0].Name);
 
       Assert.AreEqual("BoolSpec", m.Children[1].Name);
       Assert.IsTrue(m.Children[1] is MatchIn);
 
-      Assert.AreEqual(1, m.Children[1].Children.Count);
+      Assert.HasCount(1, m.Children[1].Children);
 
       Assert.AreEqual("BoolSpecT", m.Children[2].Name);
       Assert.IsTrue(m.Children[2] is Case);
@@ -340,8 +341,8 @@ h+M+
         r, TestContext.FullyQualifiedTestClassName,
                      TestContext.TestName);
     if (puzzle is Function f) {
-      CollectionAssert.AreEqual(new Token[] { f },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual(new Token[] { f },
+                              state.UnreferencedRoots.ToList());
     } else {
       Assert.Fail();
     }
@@ -382,8 +383,8 @@ h+M+
         r, TestContext.FullyQualifiedTestClassName,
                      TestContext.TestName);
     if (puzzle is Function f) {
-      CollectionAssert.AreEqual(new Token[] { f },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual(new Token[] { f },
+                              state.UnreferencedRoots.ToList());
     } else {
       Assert.Fail();
     }
@@ -445,8 +446,7 @@ h+M+
         r, TestContext.FullyQualifiedTestClassName,
                      TestContext.TestName);
     if (puzzle is Function f) {
-      CollectionAssert.AreEqual(new Token[] { puzzle },
-                                state.UnreferencedRoots.ToList());
+      Assert.AreSequenceEqual([puzzle], state.UnreferencedRoots.ToList());
 
       Assert.AreEqual(
 """
@@ -505,14 +505,13 @@ fun parameter_3_0_1_0_2 parameter_5_0_1_0_2 parameter_7_0_1_0_2 parameter_9_0_1_
         r, TestContext.FullyQualifiedTestClassName,
                      TestContext.TestName);
     Function f = (Function)puzzle;
-    CollectionAssert.AreEqual(new Token[] { puzzle },
-                              state.UnreferencedRoots.ToList());
+    Assert.AreSequenceEqual([puzzle], state.UnreferencedRoots.ToList());
     TermInput t1 = (TermInput)f.Children[1].Children[0].Children[0].Children[0].Children[0];
-    Assert.AreEqual(1, t1.Anchored.Count);
+    Assert.HasCount(1, t1.Anchored);
     TermInput t2 = (TermInput)t1.Anchored[0].Children[1].Children[0].Children[0].Children[0];
-    Assert.AreEqual(1, t2.Anchored.Count);
+    Assert.HasCount(1, t2.Anchored);
     TermInput t3 = (TermInput)t2.Anchored[0].Children[1].Children[0].Children[0].Children[0];
-    Assert.AreEqual(1, t3.Anchored.Count);
+    Assert.HasCount(1, t3.Anchored);
 
     Assert.AreEqual(
 """
@@ -576,8 +575,7 @@ fun parameter_3_0_1_0_2 parameter_5_0_1_0_2 parameter_7_0_1_0_2 parameter_10_0_1
         r, TestContext.FullyQualifiedTestClassName,
                      TestContext.TestName);
     Function f = (Function)puzzle;
-    CollectionAssert.AreEqual(new Token[] { puzzle },
-                              state.UnreferencedRoots.ToList());
+    Assert.AreSequenceEqual([puzzle], state.UnreferencedRoots.ToList());
     Assert.AreEqual(
 """
 Definition d: (forall A B, A*B -> A*B*A*B):=

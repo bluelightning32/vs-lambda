@@ -1,4 +1,5 @@
 using Lambda.Network;
+using Lambda.Test.Util;
 
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
@@ -18,7 +19,7 @@ public class BlockNodeTemplateTest {
       BlockNodeTemplate template = _accessor.GetBlock(pos, out Node[] nodes);
       Assert.AreEqual(_templates.FourWay, template);
       Assert.IsTrue(nodes[0].IsEjected());
-      Assert.IsTrue(!nodes[0].Source.IsSet());
+      Assert.IsFalse(nodes[0].Source.IsSet());
       Assert.IsTrue(nodes[0].HasInfDistance);
       Assert.AreEqual(Edge.Unknown, nodes[0].Parent);
     }
@@ -54,18 +55,16 @@ public class BlockNodeTemplateTest {
   [TestMethod]
   public void CanPlaceNextToSource() {
     _accessor.SetBlock(0, 0, 0, 0, _templates.FourWaySource);
-    string failureCode = null;
-    Assert.IsTrue(
-        _templates.FourWay.CanPlace(new BlockPos(1, 0, 0, 0), out failureCode));
+    Assert.IsTrue(_templates.FourWay.CanPlace(new BlockPos(1, 0, 0, 0),
+                                              out string failureCode));
   }
 
   [TestMethod]
   public void CantPlaceSourceBySource() {
     _accessor.SetBlock(0, 0, 0, 0, _templates.FourWaySource);
 
-    string failureCode = null;
     Assert.IsFalse(_templates.FourWaySource.CanPlace(new BlockPos(1, 0, 0, 0),
-                                                     out failureCode));
+                                                     out string failureCode));
     Assert.AreEqual("conflictingsources", failureCode);
   }
 
@@ -73,9 +72,8 @@ public class BlockNodeTemplateTest {
   public void CanPlaceSourceByEjectedBlock() {
     _accessor.SetBlock(0, 0, 0, 0, _templates.FourWay);
 
-    string failureCode = null;
     Assert.IsTrue(_templates.FourWaySource.CanPlace(new BlockPos(1, 0, 0, 0),
-                                                    out failureCode));
+                                                    out string failureCode));
   }
 
   [TestMethod]
@@ -83,9 +81,8 @@ public class BlockNodeTemplateTest {
     _accessor.SetBlock(0, 0, 0, 0, _templates.FourWaySource);
     _accessor.SetBlock(2, 0, 0, 0, _templates.FourWaySource);
 
-    string failureCode = null;
-    Assert.IsFalse(
-        _templates.FourWay.CanPlace(new BlockPos(1, 0, 0, 0), out failureCode));
+    Assert.IsFalse(_templates.FourWay.CanPlace(new BlockPos(1, 0, 0, 0),
+                                               out string failureCode));
     Assert.AreEqual("conflictingsources", failureCode);
   }
 
@@ -139,7 +136,7 @@ public class BlockNodeTemplateTest {
   [TestMethod]
   public void PlacedSourcePropagates2Nodes() {
     // Place a connector block first.
-    BlockPos[] connectors = { new(0, 0, 0, 0), new(1, 0, 0, 0) };
+    BlockPos[] connectors = [new(0, 0, 0, 0), new(1, 0, 0, 0)];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
     }
@@ -311,10 +308,13 @@ public class BlockNodeTemplateTest {
     Assert.AreEqual(0 * _manager.DefaultDistanceIncrement,
                     _accessor.GetDistance(sourceBlock, 0));
 
-    BlockPos[] connectors = {
-      new(0, 0, 2, 0), new(1, 0, 2, 0), new(0, 0, 0, 0),
-      new(1, 0, 0, 0), new(1, 0, 1, 0),
-    };
+    BlockPos[] connectors = [
+      new(0, 0, 2, 0),
+      new(1, 0, 2, 0),
+      new(0, 0, 0, 0),
+      new(1, 0, 0, 0),
+      new(1, 0, 1, 0),
+    ];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -349,7 +349,7 @@ public class BlockNodeTemplateTest {
     BlockPos sourceBlock = new(0, 0, 0, 0);
     _accessor.SetBlock(sourceBlock, _templates.FourWaySource);
 
-    BlockPos[] connectors = { new(1, 0, 0, 0) };
+    BlockPos[] connectors = [new(1, 0, 0, 0)];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -381,8 +381,7 @@ public class BlockNodeTemplateTest {
     BlockPos sourceBlock = new(0, 0, 0, 0);
     _accessor.SetBlock(sourceBlock, _templates.FourWaySource);
 
-    BlockPos[] connectors = { new(1, 0, 0, 0), new(2, 0, 0, 0),
-                              new(3, 0, 0, 0) };
+    BlockPos[] connectors = [new(1, 0, 0, 0), new(2, 0, 0, 0), new(3, 0, 0, 0)];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -426,8 +425,7 @@ public class BlockNodeTemplateTest {
     BlockPos sourceBlock = new(0, 0, 1, 0);
     _accessor.SetBlock(sourceBlock, _templates.FourWaySource);
 
-    BlockPos[] connectors = { new(1, 0, 1, 0), new(2, 0, 2, 0),
-                              new(3, 0, 0, 0) };
+    BlockPos[] connectors = [new(1, 0, 1, 0), new(2, 0, 2, 0), new(3, 0, 0, 0)];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -468,8 +466,7 @@ public class BlockNodeTemplateTest {
     BlockPos sourceBlock = new(0, 0, 0, 0);
     _accessor.SetBlock(sourceBlock, _templates.FourWaySource);
 
-    BlockPos[] connectors = { new(1, 0, 0, 0), new(1, 0, 1, 0),
-                              new(0, 0, 1, 0) };
+    BlockPos[] connectors = [new(1, 0, 0, 0), new(1, 0, 1, 0), new(0, 0, 1, 0)];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -510,12 +507,12 @@ public class BlockNodeTemplateTest {
     BlockPos sourceBlock = new(0, 0, 0, 0);
     _accessor.SetBlock(sourceBlock, _templates.FourWaySource);
 
-    BlockPos[] connectors = {
+    BlockPos[] connectors = [
       new(1, 0, 0, 0),
       new(2, 0, 0, 0),
       new(2, 0, 1, 0),
       new(1, 0, 1, 0),
-    };
+    ];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -556,12 +553,12 @@ public class BlockNodeTemplateTest {
     BlockPos sourceBlock = new(0, 0, 0, 0);
     _accessor.SetBlock(sourceBlock, _templates.FourWaySource);
 
-    BlockPos[] connectors = {
+    BlockPos[] connectors = [
       new(1, 0, 0, 0),
       new(2, 0, 0, 0),
       new(2, 0, 1, 0),
       new(1, 0, 1, 0),
-    };
+    ];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -610,10 +607,15 @@ public class BlockNodeTemplateTest {
     BlockPos sourceBlock = new(0, 0, 1, 0);
     _accessor.SetBlock(sourceBlock, _templates.FourWaySource);
 
-    BlockPos[] connectors = {
-      new(0, 0, 0, 0), new(1, 0, 0, 0), new(0, 0, 2, 0), new(1, 0, 2, 0),
-      new(2, 0, 2, 0), new(2, 0, 1, 0), new(2, 0, 0, 0),
-    };
+    BlockPos[] connectors = [
+      new(0, 0, 0, 0),
+      new(1, 0, 0, 0),
+      new(0, 0, 2, 0),
+      new(1, 0, 2, 0),
+      new(2, 0, 2, 0),
+      new(2, 0, 1, 0),
+      new(2, 0, 0, 0),
+    ];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -666,12 +668,12 @@ public class BlockNodeTemplateTest {
     BlockPos sourceBlock = new(0, 0, 0, 0);
     _accessor.SetBlock(sourceBlock, _templates.FourWaySource);
 
-    BlockPos[] connectors = {
+    BlockPos[] connectors = [
       new(1, 0, 0, 0),
       new(2, 0, 0, 0),
       new(2, 0, 1, 0),
       new(1, 0, 1, 0),
-    };
+    ];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -724,12 +726,12 @@ public class BlockNodeTemplateTest {
     BlockPos sourceBlock = new(0, 0, 0, 0);
     _accessor.SetBlock(sourceBlock, _templates.FourWaySource);
 
-    BlockPos[] connectors = {
+    BlockPos[] connectors = [
       new(1, 0, 0, 0),
       new(1, 0, 1, 0),
       new(2, 0, 1, 0),
       new(2, 0, 0, 0),
-    };
+    ];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -800,7 +802,7 @@ public class BlockNodeTemplateTest {
     BlockPos sourceBlock = new(0, 0, 0, 0);
     _accessor.SetBlock(sourceBlock, _templates.FourWaySource);
 
-    BlockPos[] connectors = {
+    BlockPos[] connectors = [
       /*connectors[0]=*/new(1, 0, 0, 0),
       /*connectors[1]=*/new(2, 0, 0, 0),
       /*connectors[2]=*/new(2, 0, 1, 0),
@@ -809,7 +811,7 @@ public class BlockNodeTemplateTest {
       /*connectors[5]=*/new(0, 0, 2, 0),
       /*connectors[6]=*/new(0, 0, 3, 0),
       /*connectors[7]=*/new(0, 0, 1, 0),
-    };
+    ];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -817,8 +819,8 @@ public class BlockNodeTemplateTest {
     // Verify that connector 7 has a lower distance than connector 5, meaning
     // that it connected directly to the source. This test relies on the edge
     // preference of the algorithm.
-    Assert.IsTrue(_accessor.GetDistance(connectors[7], 0) <
-                  _accessor.GetDistance(connectors[5], 0));
+    Assert.IsLessThan(_accessor.GetDistance(connectors[5], 0),
+                      _accessor.GetDistance(connectors[7], 0));
 
     // Verify that with the current distances, connector 6 cannot go through
     // connector 5 and connector 7.
@@ -885,7 +887,7 @@ public class BlockNodeTemplateTest {
     BlockPos sourceBlock = new(0, 0, 0, 0);
     _accessor.SetBlock(sourceBlock, _templates.FourWaySource);
 
-    BlockPos[] connectors = {
+    BlockPos[] connectors = [
       /*connectors[0]=*/new(1, 0, 0, 0),
       /*connectors[1]=*/new(2, 0, 0, 0),
       /*connectors[2]=*/new(2, 0, 1, 0),
@@ -894,7 +896,7 @@ public class BlockNodeTemplateTest {
       /*connectors[5]=*/new(0, 0, 2, 0),
       /*connectors[6]=*/new(0, 0, 3, 0),
       /*connectors[7]=*/new(0, 0, 1, 0),
-    };
+    ];
     foreach (BlockPos pos in connectors) {
       _accessor.SetBlock(pos, _templates.FourWay);
       _manager.FinishPendingWork();
@@ -902,8 +904,8 @@ public class BlockNodeTemplateTest {
     // Verify that connector 7 has a lower distance than connector 5, meaning
     // that it connected directly to the source. This test relies on the edge
     // preference of the algorithm.
-    Assert.IsTrue(_accessor.GetDistance(connectors[7], 0) <
-                  _accessor.GetDistance(connectors[5], 0));
+    Assert.IsLessThan(_accessor.GetDistance(connectors[5], 0),
+                      _accessor.GetDistance(connectors[7], 0));
 
     _accessor.RemoveBlock(connectors[0]);
     _manager.FinishPendingWork();
@@ -962,8 +964,7 @@ public class BlockNodeTemplateTest {
 
     Assert.AreEqual(_templates.ScopeMatchConnector,
                     _accessor.GetBlock(0, 0, 0, 0, out Node[] nodes));
-    Assert.AreEqual(null,
-                    _accessor.GetBlock(5, 0, 0, 0, out nodes));
+    Assert.IsNull(_accessor.GetBlock(5, 0, 0, 0, out nodes));
   }
 
   [TestMethod]
@@ -979,8 +980,7 @@ public class BlockNodeTemplateTest {
 
     _accessor.SetSchematic(new BlockPos(0, 0, 0, 0), legend, schematic);
 
-    Assert.AreEqual(null,
-                    _accessor.GetBlock(4, 0, 0, 0, out Node[] nodes));
+    Assert.IsNull(_accessor.GetBlock(4, 0, 0, 0, out Node[] nodes));
     Assert.AreEqual(_templates.ScopeMatchConnector,
                     _accessor.GetBlock(8, 0, 0, 0, out nodes));
   }
@@ -1029,18 +1029,15 @@ public class BlockNodeTemplateTest {
                                         0, 0);
     Assert.AreEqual("child1", block.GetNodeTemplate(0).Name);
     Assert.AreEqual(1, block.GetNodeTemplate(0).ParentId);
-    CollectionAssert.AreEqual(Array.Empty<int>(),
-                              block.GetNodeTemplate(0).ChildIds);
+    Assert.AreSequenceEqual([], block.GetNodeTemplate(0).ChildIds);
 
     Assert.AreEqual("parent", block.GetNodeTemplate(1).Name);
     Assert.AreEqual(-1, block.GetNodeTemplate(1).ParentId);
-    CollectionAssert.AreEqual(new int[] { 0, 2 },
-                              block.GetNodeTemplate(1).ChildIds);
+    Assert.AreSequenceEqual([0, 2], block.GetNodeTemplate(1).ChildIds);
 
     Assert.AreEqual("child2", block.GetNodeTemplate(2).Name);
     Assert.AreEqual(1, block.GetNodeTemplate(2).ParentId);
-    CollectionAssert.AreEqual(Array.Empty<int>(),
-                              block.GetNodeTemplate(2).ChildIds);
+    Assert.AreSequenceEqual([], block.GetNodeTemplate(2).ChildIds);
   }
 
   [TestMethod]
@@ -1070,13 +1067,11 @@ public class BlockNodeTemplateTest {
             << (BlockFacing.WEST.Index * Manager.OccupiedPortsBitsPerFace),
         0);
     Assert.AreEqual("parent", block.GetNodeTemplate(0).Name);
-    CollectionAssert.AreEqual(new int[] { 1 },
-                              block.GetNodeTemplate(0).ChildIds);
+    Assert.AreSequenceEqual([1], block.GetNodeTemplate(0).ChildIds);
 
     Assert.AreEqual("child", block.GetNodeTemplate(1).Name);
     Assert.AreEqual(0, block.GetNodeTemplate(1).ParentId);
-    CollectionAssert.AreEqual(Array.Empty<int>(),
-                              block.GetNodeTemplate(1).ChildIds);
+    Assert.AreSequenceEqual([], block.GetNodeTemplate(1).ChildIds);
   }
 
   [TestMethod]

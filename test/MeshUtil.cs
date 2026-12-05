@@ -14,23 +14,23 @@ public class MeshUtilTest {
 
   [TestMethod]
   public void GetFaceBoundsSingle() {
-    Cuboidf bounds = new Cuboidf();
+    Cuboidf bounds = new();
     float[] xyz = new float[3 * 15];
     xyz[4 * 3 + 0] = 5;
     xyz[4 * 3 + 1] = 6;
     xyz[4 * 3 + 2] = 7;
     MeshUtil.GetFaceBounds(bounds, xyz, 4, 5);
-    Assert.AreEqual(bounds.X1, 5);
-    Assert.AreEqual(bounds.Y1, 6);
-    Assert.AreEqual(bounds.Z1, 7);
-    Assert.AreEqual(bounds.X2, 5);
-    Assert.AreEqual(bounds.Y2, 6);
-    Assert.AreEqual(bounds.Z2, 7);
+    Assert.AreEqual(5, bounds.X1);
+    Assert.AreEqual(6, bounds.Y1);
+    Assert.AreEqual(7, bounds.Z1);
+    Assert.AreEqual(5, bounds.X2);
+    Assert.AreEqual(6, bounds.Y2);
+    Assert.AreEqual(7, bounds.Z2);
   }
 
   [TestMethod]
   public void GetFaceBounds3() {
-    Cuboidf bounds = new Cuboidf();
+    Cuboidf bounds = new();
     float[] xyz = new float[3 * 15];
     xyz[4 * 3 + 0] = 5;
     xyz[4 * 3 + 1] = 6;
@@ -42,23 +42,23 @@ public class MeshUtilTest {
     xyz[6 * 3 + 1] = 9;
     xyz[6 * 3 + 2] = 10;
     MeshUtil.GetFaceBounds(bounds, xyz, 4, 7);
-    Assert.AreEqual(bounds.X1, 2);
-    Assert.AreEqual(bounds.Y1, 3);
-    Assert.AreEqual(bounds.Z1, 4);
-    Assert.AreEqual(bounds.X2, 8);
-    Assert.AreEqual(bounds.Y2, 9);
-    Assert.AreEqual(bounds.Z2, 10);
+    Assert.AreEqual(2, bounds.X1);
+    Assert.AreEqual(3, bounds.Y1);
+    Assert.AreEqual(4, bounds.Z1);
+    Assert.AreEqual(8, bounds.X2);
+    Assert.AreEqual(9, bounds.Y2);
+    Assert.AreEqual(10, bounds.Z2);
   }
 
   [TestMethod]
   public void GetTriangleProjectionHalfHorizontal() {
-    float offsetX = 23;
-    float offsetY = 36;
-    float offsetZ = 57;
-    FastVec3f input = new FastVec3f(5 + offsetX, 0 + offsetY, 0 + offsetZ);
-    FastVec3f corner = new FastVec3f(0 + offsetX, 0 + offsetY, 0 + offsetZ);
-    FastVec3f neighbor1 = new FastVec3f(10 + offsetX, 0 + offsetY, 0 + offsetZ);
-    FastVec3f neighbor2 = new FastVec3f(0 + offsetX, 10 + offsetY, 0 + offsetZ);
+    const float offsetX = 23;
+    const float offsetY = 36;
+    const float offsetZ = 57;
+    FastVec3f input = new(5 + offsetX, 0 + offsetY, 0 + offsetZ);
+    FastVec3f corner = new(0 + offsetX, 0 + offsetY, 0 + offsetZ);
+    FastVec3f neighbor1 = new(10 + offsetX, 0 + offsetY, 0 + offsetZ);
+    FastVec3f neighbor2 = new(0 + offsetX, 10 + offsetY, 0 + offsetZ);
     MeshUtil.GetTriangleProjection(EnumAxis.Z, input, corner, neighbor1,
                                    neighbor2, out float t, out float u);
     Assert.AreEqual(0.5, t, 0.001);
@@ -67,14 +67,13 @@ public class MeshUtilTest {
 
   [TestMethod]
   public void GetTriangleProjectionDiagonal1() {
-    float offsetX = 23;
-    float offsetY = 36;
-    float offsetZ = 57;
-    FastVec3f input = new FastVec3f(5 + offsetX, 5 + offsetY, 0 + offsetZ);
-    FastVec3f corner = new FastVec3f(0 + offsetX, 0 + offsetY, 0 + offsetZ);
-    FastVec3f neighbor1 =
-        new FastVec3f(10 + offsetX, 10 + offsetY, 0 + offsetZ);
-    FastVec3f neighbor2 = new FastVec3f(0 + offsetX, 10 + offsetY, 0 + offsetZ);
+    const float offsetX = 23;
+    const float offsetY = 36;
+    const float offsetZ = 57;
+    FastVec3f input = new(5 + offsetX, 5 + offsetY, 0 + offsetZ);
+    FastVec3f corner = new(0 + offsetX, 0 + offsetY, 0 + offsetZ);
+    FastVec3f neighbor1 = new(10 + offsetX, 10 + offsetY, 0 + offsetZ);
+    FastVec3f neighbor2 = new(0 + offsetX, 10 + offsetY, 0 + offsetZ);
     MeshUtil.GetTriangleProjection(EnumAxis.Z, input, corner, neighbor1,
                                    neighbor2, out float t, out float u);
     Assert.AreEqual(5 + offsetX,
@@ -89,14 +88,13 @@ public class MeshUtilTest {
 
   [TestMethod]
   public void GetTriangleProjectionDiagonal2() {
-    float offsetX = 23;
-    float offsetY = 36;
-    float offsetZ = 57;
-    FastVec3f input = new FastVec3f(5 + offsetX, 5 + offsetY, 0 + offsetZ);
-    FastVec3f corner = new FastVec3f(0 + offsetX, 0 + offsetY, 0 + offsetZ);
-    FastVec3f neighbor1 = new FastVec3f(0 + offsetX, 10 + offsetY, 0 + offsetZ);
-    FastVec3f neighbor2 =
-        new FastVec3f(10 + offsetX, 10 + offsetY, 0 + offsetZ);
+    const float offsetX = 23;
+    const float offsetY = 36;
+    const float offsetZ = 57;
+    FastVec3f input = new(5 + offsetX, 5 + offsetY, 0 + offsetZ);
+    FastVec3f corner = new(0 + offsetX, 0 + offsetY, 0 + offsetZ);
+    FastVec3f neighbor1 = new(0 + offsetX, 10 + offsetY, 0 + offsetZ);
+    FastVec3f neighbor2 = new(10 + offsetX, 10 + offsetY, 0 + offsetZ);
     MeshUtil.GetTriangleProjection(EnumAxis.Z, input, corner, neighbor1,
                                    neighbor2, out float t, out float u);
     Assert.AreEqual(0, t, 0.001);
@@ -111,14 +109,13 @@ public class MeshUtilTest {
                     0.001);
   }
 
-  public MeshData MakeUpFaceMesh() {
-    MeshData mesh = new MeshData(4, 6, false, true, true, true);
-    mesh.VerticesPerFace = 4;
-    mesh.IndicesPerFace = 6;
-    int[] vertexFlags = { BlockFacing.UP.NormalPackedFlags,
-                          BlockFacing.UP.NormalPackedFlags,
-                          BlockFacing.UP.NormalPackedFlags,
-                          BlockFacing.UP.NormalPackedFlags };
+  static public MeshData MakeUpFaceMesh() {
+    MeshData mesh = new(4, 6, false, true, true, true) { VerticesPerFace = 4,
+                                                         IndicesPerFace = 6 };
+    int[] vertexFlags = [
+      BlockFacing.UP.NormalPackedFlags, BlockFacing.UP.NormalPackedFlags,
+      BlockFacing.UP.NormalPackedFlags, BlockFacing.UP.NormalPackedFlags
+    ];
     ModelCubeUtilExt.AddFace(mesh, BlockFacing.UP, BlockFacing.UP.PlaneCenter,
                              Vec3f.One, Vec2f.Zero, new Vec2f(1, 1), 0, 0,
                              ModelCubeUtilExt.EnumShadeMode.On, vertexFlags);
@@ -128,7 +125,7 @@ public class MeshUtilTest {
   [TestMethod]
   public void CopyFaceWithHoleAllHole() {
     MeshData mesh = MakeUpFaceMesh();
-    Cuboidf bounds = new Cuboidf(0, 0, 0, 1, 1, 1);
+    Cuboidf bounds = new(0, 0, 0, 1, 1, 1);
     int hole = MeshUtil.CopyFaceWithHole(mesh, BlockFacing.UP.Axis, 0,
                                          BlockFacing.UP, bounds);
     Assert.AreEqual(4, mesh.VerticesCount);
@@ -137,7 +134,7 @@ public class MeshUtilTest {
   [TestMethod]
   public void CopyFaceWithHoleBottomHalf() {
     MeshData mesh = MakeUpFaceMesh();
-    Cuboidf bounds = new Cuboidf(0, 0, 0, 1.1f, 1f, 0.5f);
+    Cuboidf bounds = new(0, 0, 0, 1.1f, 1f, 0.5f);
     int hole = MeshUtil.CopyFaceWithHole(mesh, BlockFacing.UP.Axis, 0,
                                          BlockFacing.UP, bounds);
     Assert.AreEqual(8, mesh.VerticesCount);

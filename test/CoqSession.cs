@@ -5,6 +5,7 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Test;
 
+using Lambda.Test.Util;
 using Lambda.Token;
 
 [TestClass]
@@ -80,17 +81,16 @@ public class CoqSessionTest {
 
     CoqResult result = _session.ValidateCoq(state);
     Assert.IsFalse(result.Successful);
-    Assert.IsTrue(result.ErrorMessage.Contains("Cannot infer the type of a parameter."));
-    Assert.AreEqual(1, result.ErrorLocations.Count);
+    Assert.Contains("Cannot infer the type of a parameter.", result.ErrorMessage);
+    Assert.HasCount(1, result.ErrorLocations);
     Assert.AreEqual(new BlockPos(3, 0, 2, 0), result.ErrorLocations.First().Block);
-    Assert.IsFalse(result.ErrorMessage.Contains("line"));
+    Assert.DoesNotContain("line", result.ErrorMessage);
   }
 
   [TestMethod]
   public void SInfo() {
-    TermInfo info = _session.GetTermInfo(new BlockPos(0, 0, 0, 0),
-                                         Array.Empty<string>(), "S");
-    Assert.AreEqual(null, info.ErrorMessage);
+    TermInfo info = _session.GetTermInfo(new BlockPos(0, 0, 0, 0), [], "S");
+    Assert.IsNull(info.ErrorMessage);
     Assert.AreEqual("S", info.Term);
     Assert.AreEqual("nat -> nat", info.Type);
     Assert.AreEqual("nat", info.Constructs);
@@ -100,11 +100,11 @@ public class CoqSessionTest {
 
   [TestMethod]
   public void Pair1() {
-    TermInfo info = _session.GetTermInfo(new BlockPos(0, 0, 0, 0),
-                                         Array.Empty<string>(), "pair 1");
-    Assert.AreEqual(null, info.ErrorMessage);
+    TermInfo info =
+        _session.GetTermInfo(new BlockPos(0, 0, 0, 0), [], "pair 1");
+    Assert.IsNull(info.ErrorMessage);
     Assert.AreEqual("pair 1", info.Term);
-    Assert.AreEqual(null, info.Constructs);
+    Assert.IsNull(info.Constructs);
     Assert.AreEqual("?B -> nat * ?B", info.Type);
     Assert.IsFalse(info.IsType);
     Assert.IsFalse(info.IsTypeFamily);
@@ -112,11 +112,11 @@ public class CoqSessionTest {
 
   [TestMethod]
   public void ZInfo() {
-    TermInfo info = _session.GetTermInfo(
-        new BlockPos(0, 0, 0, 0), new string[] { "Coq.ZArith.ZArith" }, "Z");
-    Assert.AreEqual(null, info.ErrorMessage);
+    TermInfo info = _session.GetTermInfo(new BlockPos(0, 0, 0, 0),
+                                         ["Coq.ZArith.ZArith"], "Z");
+    Assert.IsNull(info.ErrorMessage);
     Assert.AreEqual("Z", info.Term);
-    Assert.AreEqual(null, info.Constructs);
+    Assert.IsNull(info.Constructs);
     Assert.AreEqual("Set", info.Type);
     Assert.IsTrue(info.IsType);
     Assert.IsFalse(info.IsTypeFamily);
@@ -124,11 +124,11 @@ public class CoqSessionTest {
 
   [TestMethod]
   public void PairPairS() {
-    TermInfo info = _session.GetTermInfo(new BlockPos(0, 0, 0, 0),
-                                         Array.Empty<string>(), "(pair, S)");
-    Assert.AreEqual(null, info.ErrorMessage);
+    TermInfo info =
+        _session.GetTermInfo(new BlockPos(0, 0, 0, 0), [], "(pair, S)");
+    Assert.IsNull(info.ErrorMessage);
     Assert.AreEqual("(pair, S)", info.Term);
-    Assert.AreEqual(null, info.Constructs);
+    Assert.IsNull(info.Constructs);
     Assert.AreEqual("(?A -> ?B -> ?A * ?B) * (nat -> nat)", info.Type);
     Assert.IsFalse(info.IsType);
     Assert.IsFalse(info.IsTypeFamily);
@@ -136,9 +136,9 @@ public class CoqSessionTest {
 
   [TestMethod]
   public void Destruct5() {
-    DestructInfo info = _session.GetDestructInfo(new BlockPos(0, 0, 0, 0),
-                                                 Array.Empty<string>(), "5");
-    Assert.AreEqual(null, info.ErrorMessage);
+    DestructInfo info =
+        _session.GetDestructInfo(new BlockPos(0, 0, 0, 0), [], "5");
+    Assert.IsNull(info.ErrorMessage);
     Assert.AreEqual("S", info.Terms[0].Term);
     Assert.AreEqual("nat -> nat", info.Terms[0].Type);
     Assert.AreEqual("nat", info.Terms[0].Constructs);
@@ -148,26 +148,26 @@ public class CoqSessionTest {
 
   [TestMethod]
   public void DestructProdHasError() {
-    DestructInfo info = _session.GetDestructInfo(
-        new BlockPos(0, 0, 0, 0), Array.Empty<string>(), "nat -> nat");
+    DestructInfo info =
+        _session.GetDestructInfo(new BlockPos(0, 0, 0, 0), [], "nat -> nat");
     Assert.AreEqual("The term does not reduce to a constructed inductive type.",
                     info.ErrorMessage);
-    Assert.AreEqual(null, info.Terms);
+    Assert.IsNull(info.Terms);
   }
 
   [TestMethod]
   public void PartiallyAppliedHasError() {
-    DestructInfo info = _session.GetDestructInfo(new BlockPos(0, 0, 0, 0),
-                                                 Array.Empty<string>(), "S");
+    DestructInfo info =
+        _session.GetDestructInfo(new BlockPos(0, 0, 0, 0), [], "S");
     Assert.AreEqual("The term is not fully applied.", info.ErrorMessage);
-    Assert.AreEqual(null, info.Terms);
+    Assert.IsNull(info.Terms);
   }
 
   [TestMethod]
   public void DestructOpenTerm() {
-    DestructInfo info = _session.GetDestructInfo(
-        new BlockPos(0, 0, 0, 0), Array.Empty<string>(), "( pair, pair )");
-    Assert.AreEqual(null, info.ErrorMessage);
+    DestructInfo info = _session.GetDestructInfo(new BlockPos(0, 0, 0, 0), [],
+                                                 "( pair, pair )");
+    Assert.IsNull(info.ErrorMessage);
     Assert.AreEqual("@pair", info.Terms[0].Term);
     Assert.IsTrue(info.Terms[1].IsType);
     Assert.IsTrue(info.Terms[2].IsType);
@@ -178,6 +178,6 @@ public class CoqSessionTest {
   [TestMethod]
   public void CheckVersion() {
     Version v = _session.GetCoqcVersion();
-    Assert.IsTrue(v.Major >= 8);
+    Assert.IsGreaterThanOrEqualTo(8, v.Major);
   }
 }
