@@ -6,25 +6,25 @@ using Lambda.Network;
 
 namespace Lambda.Token;
 
-public class TermInput : Token {
-  NodePos _pos;
-  public override IReadOnlyList<NodePos> Blocks => new NodePos[] { _pos };
+public class TermInput(string name, NodePos pos, ConstructRoot construct) : Token {
+  NodePos _pos = pos;
+  public override IReadOnlyList<NodePos> Blocks => [_pos];
 
   public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
-      Array.Empty<NodePos>();
+      [];
   public override IReadOnlyList<NodePos> TermConnectors =>
-      Array.Empty<NodePos>();
+      [];
 
-  private ConstructRoot _construct;
+  private ConstructRoot _construct = construct;
   public override ConstructRoot Construct => _construct;
 
   public Token Value { get; protected set; }
   public override IReadOnlyList<Token> Children {
     get {
       if (_anchored == null && Value == null) {
-        return Array.Empty<Token>();
+        return [];
       }
-      List<Token> result = new();
+      List<Token> result = [];
       if (Value != null) {
         result.Add(Value);
       }
@@ -47,16 +47,10 @@ public class TermInput : Token {
 
   public IReadOnlyList<ConstructRoot> Anchored {
     get =>
-        (IReadOnlyList<ConstructRoot>)_anchored ?? Array.Empty<ConstructRoot>();
+        (IReadOnlyList<ConstructRoot>)_anchored ?? [];
   }
 
-  public override string Name { get; }
-
-  public TermInput(string name, NodePos pos, ConstructRoot construct) {
-    Name = name;
-    _pos = pos;
-    _construct = construct;
-  }
+  public override string Name { get; } = name;
 
   public virtual void SetSource(Token source) { Value = source; }
 
@@ -71,6 +65,7 @@ public class TermInput : Token {
       }
     }
     base.Dispose();
+    GC.SuppressFinalize(this);
   }
 
   public override void WriteOutsideEdges(GraphvizEmitter state) {
@@ -100,7 +95,7 @@ public class TermInput : Token {
       c.ScopeMultiuseReady(myTracker);
     }
     if (myTracker.ReadyCount > 0) {
-      _anchored ??= new();
+      _anchored ??= [];
       _anchored.AddRange(myTracker.Ready);
       _anchored.Reverse(_anchored.Count - myTracker.Ready.Count,
                         myTracker.Ready.Count);
@@ -109,7 +104,7 @@ public class TermInput : Token {
   }
 
   public void AddUnused(ConstructRoot constructRoot) {
-    _anchored ??= new List<ConstructRoot>();
+    _anchored ??= [];
     Debug.Assert(!_anchored.Contains(constructRoot));
     _anchored.Add(constructRoot);
   }

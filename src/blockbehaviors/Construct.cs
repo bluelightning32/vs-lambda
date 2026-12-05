@@ -9,13 +9,11 @@ namespace Lambda.BlockBehaviors;
 
 // Rightclicking on the source block with the correct ingredient constructs a
 // new block.
-public class Construct : BlockBehavior {
+public class Construct(Block block) : BlockBehavior(block) {
   // Indexed by face
   private readonly AssetLocation[] _construct = new AssetLocation[6];
   CraftingRecipeIngredient _ingredient = null;
   bool _adjacent = true;
-
-  public Construct(Block block) : base(block) {}
 
   public override void Initialize(JsonObject properties) {
     base.Initialize(properties);

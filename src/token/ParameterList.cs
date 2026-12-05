@@ -5,13 +5,9 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Token;
 
-public class ParameterList : IDisposable {
-  public SortedSet<Parameter> Parameters;
+public class ParameterList(BlockFacing constructFace) : IDisposable {
+  public SortedSet<Parameter> Parameters = new(new TokenComparer(constructFace));
   public TermInput Result = null;
-
-  public ParameterList(BlockFacing constructFace) {
-    Parameters = new SortedSet<Parameter>(new TokenComparer(constructFace));
-  }
 
   public Parameter GetNext(Parameter after) {
     int index = 0;
@@ -27,14 +23,14 @@ public class ParameterList : IDisposable {
   public Token[] GetChildrenAtLevel(Parameter p) {
     if (p == null) {
       if (Result == null) {
-        return Array.Empty<Token>();
+        return [];
       }
-      return new Token[] { Result };
+      return [Result];
     }
     if (p.Type != null) {
-      return new Token[] { p.Type, p };
+      return [p.Type, p];
     }
-    return new Token[] { p };
+    return [p];
   }
 
   public void Dispose() {

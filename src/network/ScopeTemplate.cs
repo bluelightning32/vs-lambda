@@ -10,10 +10,8 @@ using Lambda.Token;
 
 using Vintagestory.API.MathTools;
 
-public class ScopeTemplate : BlockNodeTemplate {
-  public ScopeTemplate(NodeAccessor accessor, Manager manager, string face,
-                       NodeTemplate[] nodeTemplates)
-      : base(accessor, manager, face, nodeTemplates) {}
+public class ScopeTemplate(NodeAccessor accessor, Manager manager, string face,
+                     NodeTemplate[] nodeTemplates) : BlockNodeTemplate(accessor, manager, face, nodeTemplates) {
 
   // Creates all of the port tokens. The port tokens are addref'd for the parent
   // node and all other ports, minus the parent node if it matches `forPos`. If
@@ -27,7 +25,7 @@ public class ScopeTemplate : BlockNodeTemplate {
     Node parentNode = nodes[parentPos.NodeId];
     NodeTemplate parentTemplate = _nodeTemplates[parentPos.NodeId];
     if (!parentNode.IsConnected()) {
-      throw new InvalidFormatException(new NodePos[] { parentPos },
+      throw new InvalidFormatException([parentPos],
                                        "parent-disconnected");
     }
     Token ret = null;
@@ -102,7 +100,7 @@ public class ScopeTemplate : BlockNodeTemplate {
 
     bool anyFound = false;
     foreach (int childId in nodeTemplate.ChildIds) {
-      NodePos portPos = new NodePos(pos.Block, childId);
+      NodePos portPos = new(pos.Block, childId);
       NodeTemplate paired = _nodeTemplates[childId];
       if (state.Prepared.TryGetValue(portPos, out Token port)) {
         // The port was already emitted.

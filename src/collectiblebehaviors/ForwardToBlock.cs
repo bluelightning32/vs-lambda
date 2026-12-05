@@ -32,10 +32,8 @@ public interface ICollectibleTarget {
 }
 
 // Forwards the attack events to the block that the player is targeting.
-public class ForwardToBlock : CollectibleBehavior {
+public class ForwardToBlock(CollectibleObject collObj) : CollectibleBehavior(collObj) {
   protected ICoreAPI _api;
-
-  public ForwardToBlock(CollectibleObject collObj) : base(collObj) {}
 
   public override void OnLoaded(ICoreAPI api) {
     base.OnLoaded(api);
@@ -56,10 +54,8 @@ public class ForwardToBlock : CollectibleBehavior {
       EnumHandHandling localHandHandling = EnumHandHandling.NotHandled;
       WalkBlockBehaviors(
           _api.World.BlockAccessor, targetBlock, blockSel.Position,
-          (ICollectibleTarget forward, ref EnumHandling handled) => {
-            forward.OnHeldAttackStart(slot, byEntity, blockSel, entitySel,
-                                      ref localHandHandling, ref handled);
-          },
+          (ICollectibleTarget forward, ref EnumHandling handled) => forward.OnHeldAttackStart(slot, byEntity, blockSel, entitySel,
+                                      ref localHandHandling, ref handled),
           ref handled);
       if (handled != EnumHandling.PassThrough) {
         handHandling = localHandHandling;

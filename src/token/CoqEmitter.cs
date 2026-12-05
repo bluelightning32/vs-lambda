@@ -11,16 +11,16 @@ public struct Range {
 }
 
 public class CoqEmitter {
-  private readonly Dictionary<Token, string> _tokenNames = new();
-  private readonly Dictionary<string, Token> _nameToToken = new();
+  private readonly Dictionary<Token, string> _tokenNames = [];
+  private readonly Dictionary<string, Token> _nameToToken = [];
   private int _indent = 0;
   // The byte offset of each line.
-  private readonly List<long> _lineOffsets = new();
-  private readonly List<Range> _ranges = new();
+  private readonly List<long> _lineOffsets = [];
+  private readonly List<Range> _ranges = [];
 
   private readonly StreamWriter _writer;
 
-  private readonly Dictionary<string, Token> _imports = new();
+  private readonly Dictionary<string, Token> _imports = [];
 
   public IReadOnlyDictionary<string, Token> Imports { get => _imports; }
 
@@ -158,7 +158,7 @@ public class CoqEmitter {
       }
     }
 
-    HashSet<Token> result = new();
+    HashSet<Token> result = [];
     for (int i = startLower; i < endUpper; ++i) {
       if (_ranges[i].Token != null) {
         Debug.Assert(_ranges[i].Start >= start && _ranges[i].Start < end);

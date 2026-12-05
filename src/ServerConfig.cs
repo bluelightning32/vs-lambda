@@ -24,7 +24,7 @@ public class ServerConfig {
   public void ResolveCoqcPath() {
     if (CoqcPath == null) {
       string var = Environment.GetEnvironmentVariable("COQC");
-      if (var != null && var != "") {
+      if (!string.IsNullOrEmpty(var)) {
         CoqcPath = var;
       }
     }
@@ -39,15 +39,11 @@ public class ServerConfig {
               .Split(Path.PathSeparator)
               .SelectMany(s => new string[] { Path.Combine(s, "coqc"),
                                               Path.Combine(s, "coqc.exe") })
-              .Where(File.Exists)
-              .FirstOrDefault();
-      if (CoqcPath == null) {
-        throw new FileNotFoundException(
+              .FirstOrDefault(File.Exists) ?? throw new FileNotFoundException(
             "The coqc program is required on the server side. First verify " +
             "that Coq is installed. If Coq is installed, then either add " +
             "coqc's path to the PATH environment variable, or set the " +
             "CoqcPath config option to the location of the file.");
-      }
     }
   }
 }

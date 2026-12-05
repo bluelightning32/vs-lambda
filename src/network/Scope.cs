@@ -3,12 +3,12 @@ using System;
 namespace Lambda.Network;
 
 public enum Scope {
-  None = 0,
+  Min = 0,
+  None = Min,
   Function = 1,
   Case = 2,
   Forall = 3,
   Matchin = 4,
-  Min = None,
   Max = Matchin
 }
 
@@ -17,8 +17,7 @@ public static class ScopeExtension {
     return scope.ToString().ToLower();
   }
   public static Scope FromCode(string code, Scope def = Scope.Function) {
-    Scope result;
-    if (!Enum.TryParse<Scope>(code, true, out result)) {
+    if (!Enum.TryParse<Scope>(code, true, out Scope result)) {
       result = def;
     }
     return result;

@@ -16,7 +16,7 @@ public struct Node {
   public Edge Parent;
   public static readonly int InfDistance = Int32.MaxValue;
   public int PropagationDistance = InfDistance;
-  public bool HasInfDistance {
+  public readonly bool HasInfDistance {
     get { return PropagationDistance == InfDistance; }
   }
 
@@ -32,16 +32,16 @@ public struct Node {
     }
   }
 
-  public bool IsConnected() { return Source.IsSet() && !HasInfDistance; }
+  public readonly bool IsConnected() { return Source.IsSet() && !HasInfDistance; }
 
-  public bool IsDisconnected() { return Source.IsSet() && HasInfDistance; }
+  public readonly bool IsDisconnected() { return Source.IsSet() && HasInfDistance; }
 
-  public bool IsEjected() { return !Source.IsSet(); }
+  public readonly bool IsEjected() { return !Source.IsSet(); }
 
-  public bool IsSource() { return PropagationDistance == 0; }
+  public readonly bool IsSource() { return PropagationDistance == 0; }
 
-  public TreeAttribute ToTreeAttributes() {
-    TreeAttribute tree = new TreeAttribute();
+  public readonly TreeAttribute ToTreeAttributes() {
+    TreeAttribute tree = new();
     if (Source.IsSet()) {
       tree.SetBlockPos("SourceBlock", Source.Block);
       tree.SetInt("SourceNodeId", Source.NodeId);

@@ -8,16 +8,11 @@ using Vintagestory.API.Util;
 
 namespace Lambda.Network;
 
-public abstract class AutoStepManager : Manager {
+public abstract class AutoStepManager(IWorldAccessor world, NodeAccessor accessor) : Manager(world.Api.Side, world.Logger, accessor) {
   public bool SingleStep = false;
 
-  protected readonly IWorldAccessor _world;
+  protected readonly IWorldAccessor _world = world;
   private bool _stepEnqueued = false;
-
-  public AutoStepManager(IWorldAccessor world, NodeAccessor accessor)
-      : base(world.Api.Side, world.Logger, accessor) {
-    _world = world;
-  }
 
   private void MaybeEnqueueStep() {
     if (!_stepEnqueued && !SingleStep) {
@@ -53,7 +48,7 @@ public abstract class AutoStepManager : Manager {
       JsonObject properties, int occupiedPorts, int connectFaces) {
     Dictionary<Tuple<JsonObject, int, int>, BlockNodeTemplate> cache =
         ObjectCacheUtil.GetOrCreate(
-            _world.Api, $"lambda-properties",
+            _world.Api, "lambda-properties",
             () => new Dictionary<Tuple<JsonObject, int, int>,
                                  BlockNodeTemplate>());
     Tuple<JsonObject, int, int> key =

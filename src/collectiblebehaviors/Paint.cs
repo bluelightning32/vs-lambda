@@ -12,9 +12,7 @@ public class PaintProperties {
 }
 
 // Forwards the attack events to the block that the player is targeting.
-public class Paint : CollectibleBehavior {
-  public Paint(CollectibleObject collObj) : base(collObj) {}
-
+public class Paint(CollectibleObject collObj) : CollectibleBehavior(collObj) {
   private static PaintProperties GetHoldingPaint(EntityAgent byEntity) {
     ItemStack bucketStack = byEntity.LeftHandItemSlot?.Itemstack;
     if (bucketStack?.Collectible is not ILiquidSource liquid) {

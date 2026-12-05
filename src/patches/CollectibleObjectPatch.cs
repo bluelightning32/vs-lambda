@@ -2,7 +2,7 @@ using HarmonyLib;
 
 using Vintagestory.API.Common;
 
-namespace Lambda;
+namespace Lambda.Patches;
 
 interface ICraftingBehavior {
   bool SatisfiesAsIngredient(ItemStack inputStack, IRecipeBase gridRecipe,
@@ -15,7 +15,7 @@ interface ICraftingBehavior {
 [HarmonyPatch(typeof(CollectibleObject))]
 // Changes CollectibleObject to call its behaviors in MatchesForCrafting. This
 // is used for a behavior that verifies an attribute is not present.
-class CollectibleObjectPatch {
+static class CollectibleObjectPatch {
   [HarmonyPrefix]
   [HarmonyPatch("MatchesForCrafting")]
   public static bool SatisfiesAsIngredientPrefix(ref bool __result,

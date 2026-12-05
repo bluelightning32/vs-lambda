@@ -85,7 +85,7 @@ public class ApplicationJig : Jig {
     using CoqSession session = new(config);
 
     TermInfo info =
-        session.GetTermInfo(Pos, emitter.Imports.Keys.ToArray(), term);
+        session.GetTermInfo(Pos, [.. emitter.Imports.Keys], term);
 
     Api.Event.EnqueueMainThreadTask(() => CompilationDone(info), "lambda");
   }
@@ -167,7 +167,7 @@ public class ApplicationJig : Jig {
 
     Cuboidf bounds = GetItemBounds(0, used);
     if (bounds.Y2 > 1) {
-      _inventoryBounds = new Cuboidf[1] { bounds };
+      _inventoryBounds = [bounds];
     } else {
       _inventoryBounds = null;
     }

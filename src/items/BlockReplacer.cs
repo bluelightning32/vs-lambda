@@ -19,7 +19,7 @@ public class BlockReplacer : Item {
         Attributes["replacements"]
             .AsObject<Dictionary<AssetLocation, AssetLocation>>(null,
                                                                 Code.Domain);
-    _replacements = new();
+    _replacements = [];
     foreach (KeyValuePair<AssetLocation, AssetLocation> replacement in
                  unresolvedReplacements) {
       Block source = api.World.GetBlock(replacement.Key);

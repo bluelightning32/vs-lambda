@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,16 +9,16 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Token;
 
-public class Function : ConstructRoot {
-  public readonly NodePos ScopePos;
-  public readonly int OutputNodeId;
+public class Function(NodePos pos, int outputNodeId, BlockFacing face) : ConstructRoot {
+  public readonly NodePos ScopePos = pos;
+  public readonly int OutputNodeId = outputNodeId;
   public override IReadOnlyList<NodePos> Blocks {
     get {
       if (OutputNodeId == -1) {
-        return new NodePos[] { ScopePos };
+        return [ScopePos];
       } else {
-        return new NodePos[] { ScopePos,
-                               new NodePos(ScopePos.Block, OutputNodeId) };
+        return [ ScopePos,
+                               new NodePos(ScopePos.Block, OutputNodeId) ];
       }
     }
   }
@@ -31,19 +32,13 @@ public class Function : ConstructRoot {
     }
   }
 
-  private readonly List<NodePos> _scopeConnectors = new();
+  private readonly List<NodePos> _scopeConnectors = [];
   public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
       _scopeConnectors;
 
   public override string Name => "function";
 
-  protected readonly ParameterList _parameters;
-
-  public Function(NodePos pos, int outputNodeId, BlockFacing face) {
-    ScopePos = pos;
-    OutputNodeId = outputNodeId;
-    _parameters = new ParameterList(face);
-  }
+  protected readonly ParameterList _parameters = new(face);
 
   public override void AddConnector(TokenEmitter state, NetworkType network,
                                     NodePos pos) {
@@ -74,8 +69,8 @@ public class Function : ConstructRoot {
       added = newParam;
     } else {
       if (_parameters.Result != null) {
-        List<NodePos> blocks = new(_parameters.Result.Blocks) { pos };
-        throw new InvalidFormatException(blocks.ToArray(),
+        List<NodePos> blocks = [.. _parameters.Result.Blocks, pos];
+        throw new InvalidFormatException([.. blocks],
                                          "already-has-result");
       }
       _parameters.Result = new TermInput("result", pos, this);
@@ -87,6 +82,7 @@ public class Function : ConstructRoot {
   public override void Dispose() {
     _parameters.Dispose();
     base.Dispose();
+    GC.SuppressFinalize(this);
   }
 
   protected virtual void WriteSubgraphNodes(GraphvizEmitter state) {

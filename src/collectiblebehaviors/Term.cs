@@ -12,7 +12,7 @@ using Vintagestory.API.Util;
 namespace Lambda.CollectibleBehaviors;
 
 // Identifies the item as a Coq term and provides introspection of the term.
-public class Term : CollectibleBehavior {
+public class Term(CollectibleObject collObj) : CollectibleBehavior(collObj) {
   private string _term;
   private string _type;
   private string _constructs;
@@ -21,14 +21,12 @@ public class Term : CollectibleBehavior {
   private string[] _imports;
   private int[] _implicitArguments;
 
-  public Term(CollectibleObject collObj) : base(collObj) {}
-
   public override void Initialize(JsonObject properties) {
     base.Initialize(properties);
     // `AsObject` converts the token into a string without the quotes, and
     // Newtonsoft fails to parse that back as an enum. So instead use the Token
     // directly.
-    _imports = properties["imports"].AsArray<string>(Array.Empty<string>());
+    _imports = properties["imports"].AsArray<string>([]);
     _term = properties["term"].AsString();
     _type = properties["type"].AsString();
     _constructs = properties["constructs"].AsString();
@@ -38,7 +36,7 @@ public class Term : CollectibleBehavior {
                         ? properties["isTypeFamily"].AsBool()
                         : null;
     _implicitArguments =
-        properties["implicitArguments"].AsArray<int>(Array.Empty<int>());
+        properties["implicitArguments"].AsArray<int>([]);
   }
 
   public override void OnLoaded(ICoreAPI api) {
@@ -82,11 +80,8 @@ public class Term : CollectibleBehavior {
   }
 
   public string[] GetImports(ItemStack stack) {
-    if (_imports != null) {
-      return _imports;
-    }
-    return (stack.Attributes["imports"] as StringArrayAttribute)?.value ??
-           Array.Empty<string>();
+    return _imports ?? (stack.Attributes["imports"] as StringArrayAttribute)?.value ??
+           [];
   }
 
   public static string Escape(string s) {
@@ -121,7 +116,7 @@ public class Term : CollectibleBehavior {
   static private Dictionary<string, CollectibleObject>
   GetTermDict(ICoreAPI api) {
     return ObjectCacheUtil.GetOrCreate(
-        api, $"lambda-terms",
+        api, "lambda-terms",
         () => new Dictionary<string, CollectibleObject>());
   }
 

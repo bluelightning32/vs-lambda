@@ -35,7 +35,7 @@ public abstract class Token : IDisposable {
   // parents, excluding the anchor edge.
   protected int _multiUseVisited = 0;
 
-  private readonly HashSet<NodePos> _pendingRefLocations = new();
+  private readonly HashSet<NodePos> _pendingRefLocations = [];
 
   public IReadOnlySet<NodePos> PendingRefLocations {
     get => _pendingRefLocations;
@@ -91,12 +91,11 @@ public abstract class Token : IDisposable {
     }
   }
 
-  public Token() { PendingRef = 0; }
+  protected Token() { PendingRef = 0; }
 
   public void AddRef(TokenEmitter state, NodePos pos) {
     if (Blocks[0] == new NodePos(0, 0, 2, 0, 2) &&
         pos == new NodePos(2, 0, 2, 0, 0)) {
-      PendingRef = PendingRef;
     }
     ++PendingRef;
     if (!_pendingRefLocations.Add(pos)) {
@@ -107,7 +106,7 @@ public abstract class Token : IDisposable {
 
   public void ReleaseRef(TokenEmitter state, NodePos child) {
     if (!_pendingRefLocations.Remove(child)) {
-      Debug.Assert(false);
+      Debug.Fail("");
     }
     if (--PendingRef == 0) {
       state.FinishPrepared(this);

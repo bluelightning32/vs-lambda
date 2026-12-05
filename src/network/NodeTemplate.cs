@@ -24,17 +24,17 @@ public class NodeTemplate {
   public int ParentId;
   // Ids of all nodes that declared this one as a parent. This is set by the
   // `BlockNodeTemplate` constructor.
-  public int[] ChildIds = Array.Empty<int>();
+  public int[] ChildIds = [];
   public bool IsSource = false;
   [JsonProperty]
   public Scope SourceScope = Scope.Function;
   [JsonProperty]
-  public Edge[] Edges = Array.Empty<Edge>();
+  public Edge[] Edges = [];
   [JsonProperty]
-  public HashSet<string> Textures = new();
+  public HashSet<string> Textures = [];
   [JsonProperty]
   public Dictionary<Scope, Dictionary<string, CompositeTexture>>
-      ReplacementTextures = new();
+      ReplacementTextures = [];
   // Set to non-null if all of the edges share the same face (excluding source
   // edges).
   public BlockFacing Face { get; private set; } = null;
@@ -83,7 +83,7 @@ public class NodeTemplate {
 
   public void OnRemoved(NodeAccessor accessor, Manager manager, BlockPos pos,
                         BlockNodeTemplate[] neighborTemplates,
-                        Node[][] neighbors, in Node node) {
+                        Node[][] neighbors, Node node) {
     if (!node.Source.IsSet()) {
       return;
     }
@@ -119,7 +119,7 @@ public class NodeTemplate {
   public bool CanPlace(Manager manager, BlockPos pos,
                        BlockNodeTemplate[] neighborTemplates,
                        Node[][] neighbors, out string failureCode) {
-    NodePos source = new NodePos();
+    NodePos source = new();
     if (IsSource) {
       source.Block = pos;
       source.NodeId = Id;

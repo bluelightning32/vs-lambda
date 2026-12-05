@@ -91,7 +91,7 @@ public static class MeshUtil {
   }
 
   static public bool IsEmptyFace(float[] xyz, int beginVertex, int endVertex) {
-    Cuboidf bounds = new Cuboidf();
+    Cuboidf bounds = new();
     GetFaceBounds(bounds, xyz, beginVertex, endVertex);
     int zerodims = 0;
     for (int i = 0; i < 3; ++i) {
@@ -132,12 +132,12 @@ public static class MeshUtil {
     Subtract(ref neighbor1, corner);
     Subtract(ref neighbor2, corner);
     // A 2x2 matrix in column major order. Drop the project axis.
-    float[] matrix = {
+    float[] matrix = [
       neighbor1[((int)project + 1) % 3],
       neighbor1[((int)project + 2) % 3],
       neighbor2[((int)project + 1) % 3],
       neighbor2[((int)project + 2) % 3],
-    };
+    ];
     Mat22.Invert(matrix, matrix);
 
     Subtract(ref input, corner);
@@ -163,7 +163,7 @@ public static class MeshUtil {
                                  int modifyVertex, bool skipOutOfBounds) {
     bool clamped;
     FastVec3f oldVertex =
-        new FastVec3f(mesh.xyz[origVertex * 3], mesh.xyz[origVertex * 3 + 1],
+        new(mesh.xyz[origVertex * 3], mesh.xyz[origVertex * 3 + 1],
                       mesh.xyz[origVertex * 3 + 2]);
     FastVec3f newVertex = oldVertex;
     clamped = Clamp(ref newVertex.X, clamp.X1, clamp.X2);
@@ -172,10 +172,10 @@ public static class MeshUtil {
     if (!clamped)
       return true;
     FastVec3f n1V =
-        new FastVec3f(mesh.xyz[neighbor1 * 3], mesh.xyz[neighbor1 * 3 + 1],
+        new(mesh.xyz[neighbor1 * 3], mesh.xyz[neighbor1 * 3 + 1],
                       mesh.xyz[neighbor1 * 3 + 2]);
     FastVec3f n2V =
-        new FastVec3f(mesh.xyz[neighbor2 * 3], mesh.xyz[neighbor2 * 3 + 1],
+        new(mesh.xyz[neighbor2 * 3], mesh.xyz[neighbor2 * 3 + 1],
                       mesh.xyz[neighbor2 * 3 + 2]);
     GetTriangleProjection(project, newVertex, oldVertex, n1V, n2V, out float t,
                           out float u);
@@ -396,7 +396,7 @@ public static class MeshUtil {
     if (sides == 0) {
       return mesh;
     }
-    Cuboidf faceBounds = new Cuboidf();
+    Cuboidf faceBounds = new();
     int origFaceCount = mesh.VerticesCount / mesh.VerticesPerFace;
     MeshData copy = mesh.Clone();
     for (int face = 0; face < origFaceCount; face++) {

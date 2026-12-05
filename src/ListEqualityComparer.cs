@@ -18,7 +18,7 @@ class ListEqualityComparer<T> : IEqualityComparer<List<T>> {
   }
 
   public int GetHashCode([DisallowNull] List<T> list) {
-    HashCode code = new HashCode();
+    HashCode code = new();
     foreach (T t in list) {
       code.Add(t);
     }
@@ -26,7 +26,7 @@ class ListEqualityComparer<T> : IEqualityComparer<List<T>> {
   }
 
   public static string GetString(List<T> list) {
-    StringBuilder result = new StringBuilder();
+    StringBuilder result = new();
     foreach (T t in list) {
       result.Append(t.ToString());
       result.Append(", ");

@@ -27,7 +27,7 @@ public class SingleTermContainer : BlockEntityOpenableContainer {
   // values will be passed by `BlockEntityOpenableContainer` when it calls
   // LateInitialize from inside of `BlockEntityOpenableContainer.Initialize`.
   private readonly InventoryGeneric _inventory =
-      new InventoryGeneric(1, null, null);
+      new(1, null, null);
   public override InventoryBase Inventory => _inventory;
 
   protected string _inventoryClassName = "term";
@@ -71,7 +71,7 @@ public class SingleTermContainer : BlockEntityOpenableContainer {
       imports = term.GetImports(item);
       return term.GetTerm(item);
     } else {
-      imports = Array.Empty<string>();
+      imports = [];
       return null;
     }
   }
@@ -133,11 +133,9 @@ public class SingleTermContainer : BlockEntityOpenableContainer {
 
   protected void SetLabel(string text) {
     if (Api is ICoreClientAPI capi) {
-      if (text == null || text.Length == 0) {
-        if (_labelRenderer != null) {
-          _labelRenderer.Dispose();
-          _labelRenderer = null;
-        }
+      if (string.IsNullOrEmpty(text)) {
+        _labelRenderer?.Dispose();
+        _labelRenderer = null;
       } else {
         if (_labelRenderer == null) {
           string facingCode = Block.Attributes["facingCode"].AsString("side");

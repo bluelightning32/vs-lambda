@@ -9,13 +9,13 @@ namespace Lambda.Token;
 public class App : ConstructRoot {
   public readonly NodePos Pos;
   public override IReadOnlyList<NodePos> Blocks {
-    get { return new NodePos[] { Pos }; }
+    get { return [Pos]; }
   }
 
   public override ConstructRoot Construct => this;
 
   public override IReadOnlyList<Token> Children =>
-      new List<Token>() { Applicand, Argument };
+      [Applicand, Argument];
 
   public TermInput Applicand { get; private set; }
   public TermInput Argument { get; private set; }
@@ -23,7 +23,7 @@ public class App : ConstructRoot {
   public override string Name => "app";
 
   public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
-      Array.Empty<NodePos>();
+      [];
 
   public App(NodePos pos, NodePos applicandPos, NodePos argumentPos) {
     Pos = pos;
@@ -39,6 +39,7 @@ public class App : ConstructRoot {
     applicand?.Dispose();
     argument?.Dispose();
     base.Dispose();
+    GC.SuppressFinalize(this);
   }
 
   public override void WriteConstruct(GraphvizEmitter state) {

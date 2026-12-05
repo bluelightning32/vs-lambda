@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
+using Lambda.Patches;
+
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
@@ -9,6 +11,9 @@ using Vintagestory.API.Util;
 using Vintagestory.GameContent;
 
 namespace Lambda.BlockEntityBehaviors;
+
+// TODO
+#pragma warning disable RCS1213
 
 public class SortBlockPosByY : IComparer<BlockPos> {
   public int Compare(BlockPos a, BlockPos b) {
@@ -25,12 +30,10 @@ public class SortBlockPosByY : IComparer<BlockPos> {
 }
 
 // Monitors for block replacement.
-public class SealedCharcoalPit : BlockEntityBehavior, ICharcoalConverter {
+public class SealedCharcoalPit(BlockEntity blockentity) : BlockEntityBehavior(blockentity), ICharcoalConverter {
   private float _minCharcoalPerLog = 0.125f;
   private float _maxCharcoalPerLog = 0.25f;
-  private AssetLocation[] _sealedDecors = Array.Empty<AssetLocation>();
-
-  public SealedCharcoalPit(BlockEntity blockentity) : base(blockentity) {}
+  private AssetLocation[] _sealedDecors = [];
 
   public override void Initialize(ICoreAPI api, JsonObject properties) {
     base.Initialize(api, properties);
@@ -39,7 +42,7 @@ public class SealedCharcoalPit : BlockEntityBehavior, ICharcoalConverter {
     _maxCharcoalPerLog =
         properties["maxCharcoalPerLog"].AsFloat(_maxCharcoalPerLog);
     _sealedDecors = properties["sealedDecors"].AsArray<AssetLocation>(
-        Array.Empty<AssetLocation>());
+        []);
   }
 
   public bool ConvertPit() {

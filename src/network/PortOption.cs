@@ -64,7 +64,7 @@ public class PortOption {
   public string Parent;
   public NetworkType Network;
   public PortDirection[] Directions;
-  public BlockFacing[] Faces = Array.Empty<BlockFacing>();
+  public BlockFacing[] Faces = [];
   public Dictionary<string, CompositeTexture> FullTextures;
 
   public InventoryOptions Inventory;
@@ -72,15 +72,12 @@ public class PortOption {
   public PortOption(string name, PortDirection[] directions, string[] faces,
                     Dictionary<string, CompositeTexture> fullTextures,
                     InventoryOptions inventory) {
-    faces ??= Array.Empty<string>();
+    faces ??= [];
     Name = name;
     Directions = directions;
     Faces = new BlockFacing[faces.Length];
     for (int i = 0; i < faces.Length; ++i) {
-      Faces[i] = BlockFacing.FromCode(faces[i]);
-      if (Faces[i] == null) {
-        throw new ArgumentException($"Bad facing code: {faces[i]}");
-      }
+      Faces[i] = BlockFacing.FromCode(faces[i]) ?? throw new ArgumentException($"Bad facing code: {faces[i]}");
     }
     FullTextures = fullTextures;
     Inventory = inventory;

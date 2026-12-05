@@ -11,17 +11,13 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Network.BlockEntityBehaviors;
 
-public class TokenEmitter : BlockEntityBehavior, IMeshGenerator {
+public class TokenEmitter(BlockEntity blockentity) : BlockEntityBehavior(blockentity), IMeshGenerator {
   protected BlockNodeTemplate _template;
   protected Node[] _nodes;
 
-  protected class NetworkNodeAccessor : NodeAccessor {
-    private readonly System.Func<BlockPos, TokenEmitter> _getBehavior;
-
-    public NetworkNodeAccessor(
-        System.Func<BlockPos, TokenEmitter> getBehavior) {
-      _getBehavior = getBehavior;
-    }
+  protected class NetworkNodeAccessor(
+      System.Func<BlockPos, TokenEmitter> getBehavior) : NodeAccessor {
+    private readonly System.Func<BlockPos, TokenEmitter> _getBehavior = getBehavior;
 
     public override BlockNodeTemplate GetBlock(BlockPos pos, out Node[] nodes) {
       TokenEmitter behavior = _getBehavior(pos);
@@ -58,8 +54,6 @@ public class TokenEmitter : BlockEntityBehavior, IMeshGenerator {
 
   private void MarkDirty(bool redraw) { Blockentity.MarkDirty(redraw); }
 
-  public TokenEmitter(BlockEntity blockentity) : base(blockentity) {}
-
   public override void ToTreeAttributes(ITreeAttribute tree) {
     base.ToTreeAttributes(tree);
     TreeArrayAttribute nodes = _template.ToTreeAttributes(_nodes);
@@ -81,7 +75,7 @@ public class TokenEmitter : BlockEntityBehavior, IMeshGenerator {
     // be called before accessing _template.
     _template = ParseBlockNodeTemplate(worldAccessForResolve, properties);
 
-    StringBuilder dsc = new StringBuilder();
+    StringBuilder dsc = new();
     for (int i = 0; i < (_nodes?.Length ?? 0); ++i) {
       dsc.AppendLine(
           $"old{_template.GetNetworkName()}[{i}] = {{ {_nodes[i].ToString()} }}");
@@ -145,7 +139,7 @@ public class TokenEmitter : BlockEntityBehavior, IMeshGenerator {
         int max = capi.Settings.Int[NetworkSystem.ShowMaxNodesName];
         for (int i = 0; i < _nodes.Length; ++i) {
           if (i == max) {
-            dsc.AppendLine($"...");
+            dsc.AppendLine("...");
             break;
           }
           dsc.AppendLine(
@@ -157,21 +151,18 @@ public class TokenEmitter : BlockEntityBehavior, IMeshGenerator {
 
   public virtual void EditMesh(MeshData mesh) {}
 
-  public class Manager : AutoStepManager {
-    public Manager(IWorldAccessor world)
-        : base(world, new NetworkNodeAccessor(
+  public class Manager(IWorldAccessor world) : AutoStepManager(world, new NetworkNodeAccessor(
                           (pos) => world.BlockAccessor.GetBlockEntity(pos)
-                                       ?.GetBehavior<TokenEmitter>())) {}
-
+                                       ?.GetBehavior<TokenEmitter>())) {
     public override string GetNetworkName() { return "token"; }
   }
 
-  protected AutoStepManager GetManager(ICoreAPI api) {
+  static protected AutoStepManager GetManager(ICoreAPI api) {
     return NetworkSystem.GetInstance(api).TokenEmitterManager;
   }
 
   public virtual string GetInventoryTerm(out string[] imports) {
-    imports = Array.Empty<string>();
+    imports = [];
     return null;
   }
 

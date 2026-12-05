@@ -41,7 +41,7 @@ public class DestructionJig : Jig {
     // Set CapacityLitres before calling the base, because the base calls back
     // into the DestructionJig to initialize the meshes, and the DestructionJig
     // mesh generator expects the capacity to be initialized.
-    if (Block.Attributes?["capacityLitres"].Exists == true) {
+    if (Block.Attributes?["capacityLitres"].Exists is true) {
       ((ItemSlotLiquidOnly)_inventory[0]).CapacityLitres =
           Block.Attributes["capacityLitres"].AsFloat();
     }
@@ -120,12 +120,12 @@ public class DestructionJig : Jig {
   protected override bool GetCompilationTerms(out string[] terms,
                                               out string[][] imports) {
     Term termBhv = _inventory[1].Itemstack?.Collectible.GetBehavior<Term>();
-    terms = new string[1] { termBhv?.GetTerm(_inventory[1].Itemstack) };
+    terms = [termBhv?.GetTerm(_inventory[1].Itemstack)];
     if (terms[0] == null) {
       imports = null;
       return false;
     }
-    imports = new string[1][] { termBhv?.GetImports(_inventory[1].Itemstack) };
+    imports = [termBhv?.GetImports(_inventory[1].Itemstack)];
 
     // Unless the state is in the done phase, check the liquid.
     //
@@ -212,7 +212,7 @@ public class DestructionJig : Jig {
 
   protected override void UpdateInventoryBounds() {
     if (!_inventory[1].Empty) {
-      _inventoryBounds = new Cuboidf[1] { GetItemBounds(1, 2) };
+      _inventoryBounds = [GetItemBounds(1, 2)];
     } else {
       _inventoryBounds = null;
     }
@@ -263,7 +263,7 @@ public class DestructionJig : Jig {
     for (int i = 0; i < _inventory.Count; ++i) {
       _inventory[i].TakeOutWhole();
     }
-    HashSet<int> skipTerms = new();
+    HashSet<int> skipTerms = [];
     if (destructInfo.Terms[0].Term[0] == '@') {
       ItemStack constructor =
           Term.FindStandard(Api, destructInfo.Terms[0].Term[1..]);

@@ -30,7 +30,7 @@ public class FunctionContainer : SingleTermContainer {
   bool _running = false;
   long _processedCallback = -1;
   InscriptionRecipe _currentRecipe;
-  readonly HashSet<IPlayer> _errorHighlights = new();
+  readonly HashSet<IPlayer> _errorHighlights = [];
 
   public FunctionContainer() {
     // This is just the default class name. `base.Initialize` may override it if
@@ -133,7 +133,7 @@ public class FunctionContainer : SingleTermContainer {
   private void Compile(IPlayer player, TokenEmitter emitter,
                        InscriptionRecipe recipe) {
     try {
-      emitter.SetPuzzleParameters(recipe.Parameters ?? Array.Empty<string>());
+      emitter.SetPuzzleParameters(recipe.Parameters ?? []);
       emitter.PostProcess();
       ServerConfig config = CoreSystem.GetInstance(Api).ServerConfig;
       using CoqSession session = new(config);
@@ -220,7 +220,7 @@ public class FunctionContainer : SingleTermContainer {
       HashSet<BlockPos> errorLocations =
           manager.ConvertErrorLocations(result.ErrorLocations);
       Api.World.HighlightBlocks(player, MultiblockStructure.HighlightSlotId,
-                                errorLocations.ToList());
+                                [.. errorLocations]);
       _errorHighlights.Add(player);
       if (errorLocations.Count < 5) {
         foreach (BlockPos pos in errorLocations) {
@@ -257,7 +257,7 @@ public class FunctionContainer : SingleTermContainer {
   private void ClearErrorHighlight() {
     foreach (IPlayer player in _errorHighlights) {
       Api.World.HighlightBlocks(player, MultiblockStructure.HighlightSlotId,
-                                new());
+                                []);
     }
     _errorHighlights.Clear();
   }
@@ -285,7 +285,7 @@ public class FunctionContainer : SingleTermContainer {
       imports = _currentRecipe.PuzzleImports;
       return _currentRecipe.PuzzleType;
     } else {
-      imports = Array.Empty<string>();
+      imports = [];
       return null;
     }
   }

@@ -15,7 +15,7 @@ public class NetworkSystem : ModSystem {
 
   // Indexed by behavior name
   private readonly Dictionary<string, Type> _networkBlockEntityBehaviors =
-      new();
+      [];
   // Indexed by behavior name
   public IReadOnlyDictionary<string, Type> NetworkBlockEntityBehaviors {
     get { return _networkBlockEntityBehaviors; }
@@ -74,9 +74,7 @@ public class NetworkSystem : ModSystem {
 
     network.BeginSubCommand("pending")
         .WithDescription("Prints out the next items in the queue.")
-        .HandleWith((args) => {
-          return TextCommandResult.Success(manager.QueueDebugString());
-        })
+        .HandleWith((args) => TextCommandResult.Success(manager.QueueDebugString()))
         .EndSubCommand();
 
     network.BeginSubCommand("step")
@@ -103,6 +101,4 @@ public class NetworkSystem : ModSystem {
                                  TokenEmitterManager.GetNetworkName(),
                                  TokenEmitterManager);
   }
-
-  public override void Dispose() { base.Dispose(); }
 }

@@ -16,9 +16,9 @@ using Lambda.Token;
 
 public class BlockNodeTemplate {
   protected readonly NodeTemplate[] _nodeTemplates;
-  private readonly Dictionary<(NetworkType, Edge), NodeTemplate> _index = new();
+  private readonly Dictionary<(NetworkType, Edge), NodeTemplate> _index = [];
 
-  private readonly Dictionary<string, NodeTemplate> _textures = new();
+  private readonly Dictionary<string, NodeTemplate> _textures = [];
 
   private readonly NodeAccessor _accessor;
   private readonly Manager _manager;
@@ -28,11 +28,11 @@ public class BlockNodeTemplate {
     _accessor = accessor;
     _manager = manager;
     _nodeTemplates = nodeTemplates;
-    Dictionary<string, int> nodesByname = new();
+    Dictionary<string, int> nodesByname = [];
     for (int i = 0; i < nodeTemplates.Length; ++i) {
       var nodeTemplate = nodeTemplates[i];
       nodeTemplate.Id = i;
-      if (nodeTemplate.Name != null && nodeTemplate.Name.Length != 0) {
+      if (!string.IsNullOrEmpty(nodeTemplate.Name)) {
         nodesByname.Add(nodeTemplate.Name, i);
       }
       foreach (var edge in nodeTemplate.Edges) {
@@ -64,7 +64,7 @@ public class BlockNodeTemplate {
     // HashSet is tolerant of adding the same key more than once, but _textures
     // is not. So add the new textures to a hashset first, then add the hashset
     // to the dictionary.
-    HashSet<string> newTextures = new(template.Textures);
+    HashSet<string> newTextures = [.. template.Textures];
     foreach (var scopeEntry in template.ReplacementTextures) {
       foreach (var entry in scopeEntry.Value) {
         newTextures.Add(entry.Key);
@@ -84,7 +84,7 @@ public class BlockNodeTemplate {
       return null;
     }
 
-    return new TreeArrayAttribute(info.ToArray());
+    return new TreeArrayAttribute([.. info]);
   }
 
   public int Count {
@@ -103,10 +103,10 @@ public class BlockNodeTemplate {
       return true;
     }
     int index = 0;
-    foreach (var _nodeTemplate in _nodeTemplates) {
+    foreach (var nodeTemplate in _nodeTemplates) {
       if (index < info.value.Length) {
         needRefresh |=
-            nodes[_nodeTemplate.Id].FromTreeAttributes(info.value[index++]);
+            nodes[nodeTemplate.Id].FromTreeAttributes(info.value[index++]);
       }
     }
     return needRefresh;
@@ -160,13 +160,14 @@ public class BlockNodeTemplate {
     }
     if (scope != Scope.None) {
       composite = composite.Clone();
-      BlendedOverlayTexture scopeBlend = new BlendedOverlayTexture();
-      scopeBlend.Base = new AssetLocation(
-          CoreSystem.Domain, $"scope/{ScopeExtension.GetCode(scope)}");
-      scopeBlend.BlendMode = EnumColorBlendMode.ColorBurn;
+      BlendedOverlayTexture scopeBlend = new() {
+        Base = new AssetLocation(
+            CoreSystem.Domain, $"scope/{scope.GetCode()}"),
+        BlendMode = EnumColorBlendMode.ColorBurn
+      };
       composite.BlendedOverlays =
           composite.BlendedOverlays?.Append(scopeBlend) ??
-          new BlendedOverlayTexture[] { scopeBlend };
+          [scopeBlend];
     }
     return BakeTexture(capi, composite, block);
   }
@@ -255,7 +256,7 @@ public class BlockNodeTemplate {
     BlockNodeTemplate[] neighborTemplates =
         GetNeighbors(pos, out Node[][] neighbors);
     _nodeTemplates[id].OnRemoved(_accessor, _manager, pos, neighborTemplates,
-                                 neighbors, in node);
+                                 neighbors, node);
     node = new Node();
     SetSourceScope(pos, _nodeTemplates[id], ref node);
 
@@ -268,7 +269,7 @@ public class BlockNodeTemplate {
         GetNeighbors(pos, out Node[][] neighbors);
     foreach (var template in _nodeTemplates) {
       template.OnRemoved(_accessor, _manager, pos, neighborTemplates, neighbors,
-                         in nodes[template.Id]);
+                         nodes[template.Id]);
     }
   }
 
@@ -289,7 +290,7 @@ public class BlockNodeTemplate {
     }
     if (bits > 64) {
       throw new Exception(
-          $"Block has more than the max supported networks with texture overrides.");
+          "Block has more than the max supported networks with texture overrides.");
     }
 
     return key;
@@ -346,7 +347,7 @@ public class BlockNodeTemplate {
   }
 
   public List<NodePos> GetDownstream(NodePos pos) {
-    List<NodePos> result = new();
+    List<NodePos> result = [];
     NodeTemplate nodeTemplate = _nodeTemplates[pos.NodeId];
     foreach (Edge edge in nodeTemplate.Edges) {
       if (edge == Edge.Source) {
@@ -371,7 +372,7 @@ public class BlockNodeTemplate {
 
   // Add's the node's source to the pending list, unless it is already there.
   // The node may be its own source.
-  protected void AddPendingNodeSource(TokenEmitter state, NodePos pos,
+  static protected void AddPendingNodeSource(TokenEmitter state, NodePos pos,
                                       Node[] nodes) {
     // The port should be properly emitted by a connector from its source.
     // If the port is disconnected, then treat the port itself as the

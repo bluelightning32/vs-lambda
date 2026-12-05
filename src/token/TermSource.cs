@@ -6,10 +6,10 @@ namespace Lambda.Token;
 
 public abstract class TermSource : Token {
   public bool HasSinks { get; private set; } = false;
-  private readonly List<NodePos> _termConnectors = new();
+  private readonly List<NodePos> _termConnectors = [];
   public override IReadOnlyList<NodePos> TermConnectors => _termConnectors;
 
-  public TermSource() {}
+  protected TermSource() {}
 
   public override void AddConnector(TokenEmitter state, NetworkType network,
                                     NodePos pos) {

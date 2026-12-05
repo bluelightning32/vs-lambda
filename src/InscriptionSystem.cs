@@ -62,7 +62,7 @@ public class InscriptionSystem : ModSystem {
                            ActionConsumable<string> openDetailPageFor,
                            ItemStack stack, float marginTop) {
     ICoreClientAPI capi = (ICoreClientAPI)_api;
-    List<RichTextComponentBase> components = new();
+    List<RichTextComponentBase> components = [];
     Dictionary<AssetLocation, List<InscriptionRecipe>> groupedRecipes =
         GetRecipesForOutput(stack);
     if (groupedRecipes.Count == 0) {
@@ -82,7 +82,7 @@ public class InscriptionSystem : ModSystem {
       Dictionary<AssetLocation, List<InscriptionRecipe>> groupedRecipes,
       ActionConsumable<string> openDetailPageFor) {
     ICoreClientAPI capi = (ICoreClientAPI)_api;
-    List<RichTextComponentBase> components = new();
+    List<RichTextComponentBase> components = [];
     bool first = true;
     foreach (List<InscriptionRecipe> group in groupedRecipes.Values) {
       if (!first) {
@@ -90,7 +90,7 @@ public class InscriptionSystem : ModSystem {
       }
       first = false;
       SlideshowItemstackTextComponent ingredient =
-          new(capi, group.Select(r => r.Ingredient.ResolvedItemStack).ToArray(),
+          new(capi, [.. group.Select(r => r.Ingredient.ResolvedItemStack)],
               GuiStyle.LargeFontSize, EnumFloat.Inline,
               (ingredient) =>
                   openDetailPageFor(GuiHandbookItemStackPage.PageCodeForStack(
@@ -98,12 +98,12 @@ public class InscriptionSystem : ModSystem {
       components.Add(ingredient);
       RichTextComponent text = new(
           capi,
-          " => (" + group.First().PuzzleType.ReplaceLineEndings(" ") + ") => ",
+          " => (" + group[0].PuzzleType.ReplaceLineEndings(" ") + ") => ",
           CairoFont.WhiteSmallText()) { VerticalAlign =
                                             EnumVerticalAlign.Middle };
       components.Add(text);
       SlideshowItemstackTextComponent output =
-          new(capi, group.Select(r => r.Output.ResolvedItemStack).ToArray(),
+          new(capi, [.. group.Select(r => r.Output.ResolvedItemStack)],
               GuiStyle.LargeFontSize, EnumFloat.Inline,
               (output) =>
                   openDetailPageFor(GuiHandbookItemStackPage.PageCodeForStack(
@@ -116,10 +116,10 @@ public class InscriptionSystem : ModSystem {
   public RichTextComponentBase[] GetRecipeDescription(
       InscriptionRecipe recipe) {
     ICoreClientAPI capi = (ICoreClientAPI)_api;
-    List<RichTextComponentBase> components = new();
+    List<RichTextComponentBase> components = [];
 
     SlideshowItemstackTextComponent ingredient =
-        new(capi, new[] { recipe.Ingredient.ResolvedItemStack },
+        new(capi, [recipe.Ingredient.ResolvedItemStack],
             GuiStyle.LargeFontSize, EnumFloat.Inline,
             OpenHandbookForItemStack) { ShowStackSize = true };
     components.Add(ingredient);
@@ -130,7 +130,7 @@ public class InscriptionSystem : ModSystem {
     components.Add(text);
 
     SlideshowItemstackTextComponent output = new(
-        capi, new[] { recipe.Output.ResolvedItemStack }, GuiStyle.LargeFontSize,
+        capi, [recipe.Output.ResolvedItemStack], GuiStyle.LargeFontSize,
         EnumFloat.Inline, OpenHandbookForItemStack) { ShowStackSize = true };
     components.Add(output);
 
@@ -146,7 +146,7 @@ public class InscriptionSystem : ModSystem {
     components.AddRange(
         VtmlUtil.Richtextify(capi, Lang.Get(recipe.Description.ToShortString()),
                              CairoFont.WhiteSmallText()));
-    return components.ToArray();
+    return [.. components];
   }
 
   public void OpenHandbookForItemStack(ItemStack stack) {
@@ -166,13 +166,13 @@ public class InscriptionSystem : ModSystem {
   // by their name.
   private Dictionary<AssetLocation, List<InscriptionRecipe>>
   GetRecipesForOutput(ItemStack output) {
-    Dictionary<AssetLocation, List<InscriptionRecipe>> result = new();
+    Dictionary<AssetLocation, List<InscriptionRecipe>> result = [];
     foreach (InscriptionRecipe recipe in _inscriptionRegistry.Recipes) {
       if (recipe.Output.ResolvedItemstack.Equals(
               _api.World, output, GlobalConstants.IgnoredStackAttributes)) {
         if (!result.TryGetValue(recipe.Name,
                                 out List<InscriptionRecipe> resultList)) {
-          resultList = new();
+          resultList = [];
           result.Add(recipe.Name, resultList);
         }
         resultList.Add(recipe);
@@ -206,13 +206,13 @@ public class InscriptionSystem : ModSystem {
   // attributes. The recipes are grouped by their name.
   public Dictionary<AssetLocation, List<InscriptionRecipe>>
   GetRecipesForIngredient(ItemStack input) {
-    Dictionary<AssetLocation, List<InscriptionRecipe>> result = new();
+    Dictionary<AssetLocation, List<InscriptionRecipe>> result = [];
     foreach (InscriptionRecipe recipe in _inscriptionRegistry.Recipes) {
       if (recipe.Ingredient.ResolvedItemStack.Equals(
               _api.World, input, GlobalConstants.IgnoredStackAttributes)) {
         if (!result.TryGetValue(recipe.Name,
                                 out List<InscriptionRecipe> resultList)) {
-          resultList = new();
+          resultList = [];
           result.Add(recipe.Name, resultList);
         }
         resultList.Add(recipe);

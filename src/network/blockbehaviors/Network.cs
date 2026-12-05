@@ -8,14 +8,8 @@ namespace Lambda.Network.BlockBehaviors;
 
 // Prevents the block from being placed if it would cause a network conflict by
 // connecting two sources in the same network.
-public class Network : BlockBehavior {
+public class Network(Block block) : BlockBehavior(block) {
   private BlockNodeTemplate _blockTemplate;
-
-  public Network(Block block) : base(block) {}
-
-  public override void Initialize(JsonObject properties) {
-    base.Initialize(properties);
-  }
 
   public override void OnLoaded(ICoreAPI api) {
     base.OnLoaded(api);

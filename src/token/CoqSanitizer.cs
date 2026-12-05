@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Lambda.Token;
 
-public class CoqSanitizer {
+static public class CoqSanitizer {
   enum SanitizeState {
     BeforeCommand,
     Command,
@@ -60,7 +60,7 @@ public class CoqSanitizer {
             command.Append(c);
             if (command.Length > 1000) {
               throw new ArgumentException(
-                  $"Command '{command.ToString()}' is too long.");
+                  $"Command '{command}' is too long.");
             }
           }
           break;
@@ -75,7 +75,7 @@ public class CoqSanitizer {
             command.Append(c);
             if (command.Length > 1000) {
               throw new ArgumentException(
-                  $"Import '{command.ToString()}' is too long.");
+                  $"Import '{command}' is too long.");
             }
           } else {
             throw new ArgumentException(
@@ -184,22 +184,22 @@ public class CoqSanitizer {
   }
 
   private static readonly HashSet<char> AllowedOperators =
-      new() { ':', '(', ')', ',', '*', '+', '-',
-              '>', '<', '=', '|', '[', ']', ';' };
+      [ ':', '(', ')', ',', '*', '+', '-',
+              '>', '<', '=', '|', '[', ']', ';' ];
 
   private static bool IsOperator(char c) {
     return AllowedOperators.Contains(c);
   }
 
-  private static readonly List<string> AllowedImports = new() {
+  private static readonly List<string> AllowedImports = [
     "Coq.Lists.List",    "Coq.Reals.Reals", "Coq.ZArith.ZArith",
 
     "Ltac2.Ltac2",       "Ltac2.Message",   "Ltac2.Constr",
     "Ltac2.Constructor", "Ltac2.Printf",
-  };
+  ];
 
   private static void SanitizeImport(string import) {
-    List<string> tokens = new(import.Split());
+    List<string> tokens = [.. import.Split()];
     if (tokens[^1][^1] != '.') {
       throw new ArgumentException("Import command does not end in period.");
     }

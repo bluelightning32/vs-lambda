@@ -4,14 +4,9 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Network;
 
-public struct NodePos : IEquatable<NodePos> {
-  public BlockPos Block;
-  public int NodeId;
-
-  public NodePos(BlockPos block, int nodeId) {
-    Block = block;
-    NodeId = nodeId;
-  }
+public struct NodePos(BlockPos block, int nodeId) : IEquatable<NodePos> {
+  public BlockPos Block = block;
+  public int NodeId = nodeId;
 
   public NodePos(int x, int y, int z, int dim, int nodeId)
       : this(new BlockPos(x, y, z, dim), nodeId) {}
@@ -40,7 +35,7 @@ public struct NodePos : IEquatable<NodePos> {
   }
 
   public override readonly bool Equals(object obj) {
-    return obj is NodePos && Equals((NodePos)obj);
+    return obj is NodePos nodePos && Equals(nodePos);
   }
 
   public override readonly int GetHashCode() {

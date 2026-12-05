@@ -1,11 +1,12 @@
 using System.IO;
 
+namespace Lambda.Token;
+
 // StreamWriter.Flush flushes both the encoder and the underlying stream. So
 // wrapping the underlying stream with this class allows one to flush
 // StreamWriter's encoder without flushing to the file.
-class BlockStreamFlush : Stream {
-  public Stream Underlying { get; }
-  public BlockStreamFlush(Stream underlying) { Underlying = underlying; }
+class BlockStreamFlush(Stream underlying) : Stream {
+  public Stream Underlying { get; } = underlying;
 
   public override bool CanRead => Underlying.CanRead;
 

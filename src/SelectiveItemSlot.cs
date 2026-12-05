@@ -4,15 +4,11 @@ using Vintagestory.API.Common;
 
 namespace Lambda;
 
-class SelectiveItemSlot : ItemSlot {
+class SelectiveItemSlot(InventoryBase inventory,
+SelectiveItemSlot.GetMaxStackForItemDelegate getMaxStackForItem) : ItemSlot(inventory) {
   public delegate int GetMaxStackForItemDelegate(ItemStack item);
 
-  public GetMaxStackForItemDelegate GetMaxStackForItem;
-  public SelectiveItemSlot(InventoryBase inventory,
-                           GetMaxStackForItemDelegate getMaxStackForItem)
-      : base(inventory) {
-    GetMaxStackForItem = getMaxStackForItem;
-  }
+  public GetMaxStackForItemDelegate GetMaxStackForItem = getMaxStackForItem;
 
   public override bool
   CanTakeFrom(ItemSlot sourceSlot,

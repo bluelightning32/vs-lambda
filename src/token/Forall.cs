@@ -4,11 +4,8 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Token;
 
-public class Forall : Function {
+public class Forall(NodePos pos, int outputNodeId, BlockFacing face) : Function(pos, outputNodeId, face) {
   public override string Name => "forall";
-
-  public Forall(NodePos pos, int outputNodeId, BlockFacing face)
-      : base(pos, outputNodeId, face) {}
 
   public override void EmitConstruct(CoqEmitter emitter,
                                      bool app_needs_parens) {

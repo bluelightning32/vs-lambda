@@ -6,36 +6,30 @@ using Lambda.Network;
 
 namespace Lambda.Token;
 
-public class Parameter : TermSource {
-  public readonly NodePos Pos;
+public class Parameter(NodePos pos, ConstructRoot construct,
+                 ParameterList parameters) : TermSource {
+  public readonly NodePos Pos = pos;
   public override NodePos FirstBlock => Pos;
 
-  public override IReadOnlyList<NodePos> Blocks => new NodePos[] { Pos };
+  public override IReadOnlyList<NodePos> Blocks => [Pos];
 
   public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
-      Array.Empty<NodePos>();
+      [];
 
-  private ConstructRoot _construct;
+  private ConstructRoot _construct = construct;
   public override ConstructRoot Construct => _construct;
 
-  readonly ParameterList _parameters;
+  readonly ParameterList _parameters = parameters;
   public TermInput Type;
 
   public override IReadOnlyList<Token> Children {
     get { return _parameters.GetChildrenAtLevel(_parameters.GetNext(this)); }
   }
 
-  public string _name;
+  private string _name;
   public override string Name => _name ?? "parameter";
 
   public void SetName(string name) { _name = name; }
-
-  public Parameter(NodePos pos, ConstructRoot construct,
-                   ParameterList parameters) {
-    Pos = pos;
-    _construct = construct;
-    _parameters = parameters;
-  }
 
   public override void Dispose() {
     _construct?.Dispose();
@@ -44,6 +38,7 @@ public class Parameter : TermSource {
     Type?.Dispose();
     Type = null;
     base.Dispose();
+    GC.SuppressFinalize(this);
   }
 
   public void AddUnused(ConstructRoot constructRoot) {

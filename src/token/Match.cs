@@ -16,10 +16,10 @@ public class Match : ConstructRoot {
   public override IReadOnlyList<NodePos> Blocks {
     get {
       if (OutputNodeId == -1) {
-        return new NodePos[] { MatchPos };
+        return [MatchPos];
       } else {
-        return new NodePos[] { MatchPos,
-                               new NodePos(MatchPos.Block, OutputNodeId) };
+        return [ MatchPos,
+                               new NodePos(MatchPos.Block, OutputNodeId) ];
       }
     }
   }
@@ -37,11 +37,11 @@ public class Match : ConstructRoot {
         e = e.Prepend(_matchIn);
       }
       e = e.Prepend(Input);
-      return e.ToList();
+      return [.. e];
     }
   }
 
-  private readonly List<NodePos> _matchConnectors = new();
+  private readonly List<NodePos> _matchConnectors = [];
   public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
       _matchConnectors;
 
@@ -99,6 +99,7 @@ public class Match : ConstructRoot {
     _matchIn = null;
     matchIn?.Dispose();
     base.Dispose();
+    GC.SuppressFinalize(this);
   }
 
   public override void WriteConstruct(GraphvizEmitter state) {

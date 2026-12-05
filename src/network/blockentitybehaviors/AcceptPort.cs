@@ -21,15 +21,13 @@ public class PortConfiguration {
   [JsonProperty]
   public readonly PortOption[] Ports;
   private readonly Dictionary<BlockFacing, PortOption> _faceIndex =
-      new Dictionary<BlockFacing, PortOption>();
+      [];
   public IReadOnlyDictionary<BlockFacing, PortOption> FaceIndex {
     get { return _faceIndex; }
   }
 
   public PortConfiguration(PortOption[] ports) {
-    if (ports == null) {
-      ports = Array.Empty<PortOption>();
-    }
+    ports ??= [];
     Ports = ports;
     foreach (PortOption port in ports) {
       foreach (BlockFacing face in port.Faces) {
@@ -39,31 +37,29 @@ public class PortConfiguration {
   }
 }
 
-public class AcceptPort : TokenEmitter, IAcceptPort, IInventoryControl {
+public class AcceptPort(BlockEntity blockentity) : TokenEmitter(blockentity), IAcceptPort, IInventoryControl {
   // Each face uses 1 bit to indicate whether a port is present.
   private int _portedSides = 0;
   // Each face uses 3 bits to indicate which kind of port is present.
   private int _occupiedPorts = 0;
   private PortConfiguration _configuration;
 
-  public AcceptPort(BlockEntity blockentity) : base(blockentity) {}
-
   private static PortConfiguration ParseConfiguration(ICoreAPI api,
                                                       JsonObject properties) {
     Dictionary<JsonObject, PortConfiguration> cache =
         ObjectCacheUtil.GetOrCreate(
-            api, $"lambda-accept-ports",
+            api, "lambda-accept-ports",
             () => new Dictionary<JsonObject, PortConfiguration>());
     if (cache.TryGetValue(properties, out PortConfiguration configuration)) {
       return configuration;
     }
     configuration = properties.AsObject<PortConfiguration>(
-        new PortConfiguration(Array.Empty<PortOption>()), CoreSystem.Domain);
+        new PortConfiguration([]), CoreSystem.Domain);
     cache.Add(properties, configuration);
     return configuration;
   }
 
-  private BlockNodeTemplate ParseBlockNodeTemplate(IWorldAccessor world,
+  static private BlockNodeTemplate ParseBlockNodeTemplate(IWorldAccessor world,
                                                    JsonObject properties,
                                                    int occupiedPorts) {
     return GetManager(world.Api).ParseBlockNodeTemplate(properties,
@@ -120,7 +116,7 @@ public class AcceptPort : TokenEmitter, IAcceptPort, IInventoryControl {
     if (sides == 0) {
       return;
     }
-    Cuboidf faceBounds = new Cuboidf();
+    Cuboidf faceBounds = new();
     int origFaceCount = mesh.VerticesCount / mesh.VerticesPerFace;
     for (int face = 0; face < origFaceCount; face++) {
       MeshUtil.GetFaceBounds(faceBounds, mesh.xyz, face * mesh.VerticesPerFace,
@@ -151,7 +147,7 @@ public class AcceptPort : TokenEmitter, IAcceptPort, IInventoryControl {
     ++bits;
     if (bits > 64) {
       throw new Exception(
-          $"Block has more than the max supported networks with texture overrides.");
+          "Block has more than the max supported networks with texture overrides.");
     }
     return key;
   }
@@ -330,7 +326,7 @@ public class AcceptPort : TokenEmitter, IAcceptPort, IInventoryControl {
     if (Blockentity is SingleTermContainer container) {
       return container.GetInventoryTerm(out imports);
     } else {
-      imports = Array.Empty<string>();
+      imports = [];
       return null;
     }
   }

@@ -11,16 +11,16 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Token;
 
-public class TokenEmitter : IDisposable {
-  private readonly NodeAccessor _accessor;
+public class TokenEmitter(NodeAccessor accessor) : IDisposable {
+  private readonly NodeAccessor _accessor = accessor;
   // Nodes that have already been created but whose references have not been
   // fully visited yet.
-  private readonly Dictionary<NodePos, Token> _prepared = new();
+  private readonly Dictionary<NodePos, Token> _prepared = [];
   public IReadOnlyDictionary<NodePos, Token> Prepared { get => _prepared; }
-  private readonly List<NodePos> _pending = new();
-  private readonly HashSet<NodePos> _pendingSources = new();
-  private readonly List<ConstructRoot> _unreferencedRoots = new();
-  private readonly List<ConstructRoot> _topLevelMultiuse = new();
+  private readonly List<NodePos> _pending = [];
+  private readonly HashSet<NodePos> _pendingSources = [];
+  private readonly List<ConstructRoot> _unreferencedRoots = [];
+  private readonly List<ConstructRoot> _topLevelMultiuse = [];
   public IReadOnlyList<ConstructRoot> UnreferencedRoots {
     get => _unreferencedRoots;
   }
@@ -43,8 +43,6 @@ public class TokenEmitter : IDisposable {
     }
   }
 
-  public TokenEmitter(NodeAccessor accessor) { _accessor = accessor; }
-
   private Token EmitPos(NodePos pos) {
     BlockNodeTemplate template = _accessor.GetBlock(
         pos.Block, out Node[] nodes, out string[] inventoryImports,
@@ -55,7 +53,7 @@ public class TokenEmitter : IDisposable {
   public void Process(NodePos start) {
     _main = EmitPos(start);
     while (_pending.Count != 0) {
-      NodePos popped = _pending[_pending.Count - 1];
+      NodePos popped = _pending[^1];
       _pending.RemoveAt(_pending.Count - 1);
       _pendingSources.Remove(popped);
       EmitPos(popped);
@@ -91,7 +89,7 @@ public class TokenEmitter : IDisposable {
     while (_pending.Count != 0) {
       ShufflePending(random);
       VerifyInvariants();
-      NodePos popped = _pending[_pending.Count - 1];
+      NodePos popped = _pending[^1];
       _pending.RemoveAt(_pending.Count - 1);
       _pendingSources.Remove(popped);
       EmitPos(popped);
@@ -140,14 +138,14 @@ public class TokenEmitter : IDisposable {
   ScopeUnused(Dictionary<Parameter, HashSet<ConstructRoot>> newEdgesBySource,
               Dictionary<ConstructRoot, HashSet<Parameter>> newEdgesByTarget) {
     Debug.Assert(AreEdgesPaired(newEdgesBySource, newEdgesByTarget));
-    HashSet<Token> ancestors = new();
+    HashSet<Token> ancestors = [];
     while (newEdgesBySource.Count != 0) {
       bool added = false;
       // Try the adding the new edges as deep as possible in all unreferenced
       // roots that would be referenced if the new edges were added.
       if (_main is ConstructRoot mainc) {
-        HashSet<Parameter> remaining = new();
-        Dictionary<ConstructRoot, HashSet<Parameter>> cache = new();
+        HashSet<Parameter> remaining = [];
+        Dictionary<ConstructRoot, HashSet<Parameter>> cache = [];
         added = ScopeUnusedVisit(newEdgesBySource, newEdgesByTarget, mainc,
                                  ancestors, false, cache, remaining);
         Debug.Assert(remaining.Count == 0);
@@ -163,8 +161,8 @@ public class TokenEmitter : IDisposable {
         if (c == _main) {
           continue;
         }
-        HashSet<Parameter> remaining = new();
-        Dictionary<ConstructRoot, HashSet<Parameter>> cache = new();
+        HashSet<Parameter> remaining = [];
+        Dictionary<ConstructRoot, HashSet<Parameter>> cache = [];
         added |= ScopeUnusedVisit(newEdgesBySource, newEdgesByTarget, c,
                                   ancestors, true, cache, remaining);
         InsertEdgesByTarget(c, remaining, newEdgesBySource, newEdgesByTarget);
@@ -175,8 +173,8 @@ public class TokenEmitter : IDisposable {
       // If none of the above worked, try adding the new edges somewhere inside
       // the main tree.
       if (_main is ConstructRoot mainc2) {
-        HashSet<Parameter> remaining = new();
-        Dictionary<ConstructRoot, HashSet<Parameter>> cache = new();
+        HashSet<Parameter> remaining = [];
+        Dictionary<ConstructRoot, HashSet<Parameter>> cache = [];
         added = ScopeUnusedVisit(newEdgesBySource, newEdgesByTarget, mainc2,
                                  ancestors, true, cache, remaining);
         InsertEdgesByTarget(mainc2, remaining, newEdgesBySource,
@@ -196,7 +194,7 @@ public class TokenEmitter : IDisposable {
       foreach (Parameter source in sources) {
         if (!edgesBySource.TryGetValue(source,
                                        out HashSet<ConstructRoot> targets)) {
-          targets = new();
+          targets = [];
           edgesBySource.Add(source, targets);
         }
         targets.Add(target);
@@ -217,7 +215,7 @@ public class TokenEmitter : IDisposable {
         remaining.UnionWith(cachedResult);
         return result;
       }
-      localRemaining = new();
+      localRemaining = [];
     }
     if (!ancestors.Add(t)) {
       throw new InvalidOperationException("The graph has a cycle.");
@@ -245,7 +243,7 @@ public class TokenEmitter : IDisposable {
                   ScopeUnusedVisit(newEdgesBySource, newEdgesByTarget, child,
                                    ancestors, true, cache, localRemaining);
             } else {
-              HashSet<Parameter> localRemaining2 = new();
+              HashSet<Parameter> localRemaining2 = [];
               result |=
                   ScopeUnusedVisit(newEdgesBySource, newEdgesByTarget, child,
                                    ancestors, true, cache, localRemaining2);
@@ -320,11 +318,11 @@ public class TokenEmitter : IDisposable {
 
   private static Dictionary<Parameter, HashSet<ConstructRoot>>
   ReverseEdges(Dictionary<ConstructRoot, HashSet<Parameter>> rev) {
-    Dictionary<Parameter, HashSet<ConstructRoot>> result = new();
+    Dictionary<Parameter, HashSet<ConstructRoot>> result = [];
     foreach (KeyValuePair<ConstructRoot, HashSet<Parameter>> pair in rev) {
       foreach (Parameter p in pair.Value) {
         if (!result.TryGetValue(p, out HashSet<ConstructRoot> list)) {
-          list = new();
+          list = [];
           result.Add(p, list);
         }
         list.Add(pair.Key);
@@ -378,7 +376,7 @@ public class TokenEmitter : IDisposable {
 
   public void AddPending(NodePos pos) {
     if (_pending.Contains(pos)) {
-      Debug.Assert(false);
+      Debug.Fail("");
     }
     _pending.Add(pos);
   }
@@ -410,6 +408,7 @@ public class TokenEmitter : IDisposable {
       r.Dispose();
     }
     _topLevelMultiuse.Clear();
+    GC.SuppressFinalize(this);
   }
 
   public void
@@ -507,8 +506,8 @@ public class TokenEmitter : IDisposable {
   }
 
   public void VerifyInvariants() {
-    HashSet<NodePos> sourceHasPending = new();
-    HashSet<NodePos> pendingSet = new();
+    HashSet<NodePos> sourceHasPending = [];
+    HashSet<NodePos> pendingSet = [];
     foreach (NodePos pos in _pending) {
       if (!pendingSet.Add(pos)) {
         throw new Exception(
@@ -574,18 +573,18 @@ public class TokenEmitter : IDisposable {
 
   public Dictionary<ConstructRoot, HashSet<Parameter>>
   CollectConstructParameterParents() {
-    Dictionary<ConstructRoot, HashSet<Parameter>> result = new();
-    Dictionary<ConstructRoot, HashSet<Parameter>> cache = new();
-    HashSet<Token> ancestors = new();
+    Dictionary<ConstructRoot, HashSet<Parameter>> result = [];
+    Dictionary<ConstructRoot, HashSet<Parameter>> cache = [];
+    HashSet<Token> ancestors = [];
     foreach (ConstructRoot c in _unreferencedRoots) {
-      HashSet<Parameter> hashset = new();
+      HashSet<Parameter> hashset = [];
       CollectConstructParameterParents(c, ancestors, cache, hashset);
       result[c] = hashset;
     }
     return result;
   }
 
-  private void CollectConstructParameterParents(
+  static private void CollectConstructParameterParents(
       Token t, HashSet<Token> ancestors,
       Dictionary<ConstructRoot, HashSet<Parameter>> cache,
       HashSet<Parameter> result) {
@@ -595,7 +594,7 @@ public class TokenEmitter : IDisposable {
         result.UnionWith(cachedResult);
         return;
       }
-      localResult = new();
+      localResult = [];
     }
     if (!ancestors.Add(t)) {
       throw new InvalidOperationException("The graph has a cycle.");

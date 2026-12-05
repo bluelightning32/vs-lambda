@@ -11,7 +11,7 @@ public class AnchorPoint {
   // at this layer.
   private List<ConstructRoot> _ready = null;
   public IReadOnlyList<ConstructRoot> Ready { get => _ready; }
-  public int ReadyCount { get => _ready != null ? _ready.Count : 0; }
+  public int ReadyCount { get => (_ready?.Count) ?? 0; }
 
   // If this is non-null, that indicates that ready constructs should be added
   // to the replacement's ready list instead of this tracker's ready list.
@@ -55,7 +55,7 @@ public class AnchorPoint {
       copy._replacement = final;
     }
     // Now mark the construct root as ready in the final tracker.
-    final._ready ??= new();
+    final._ready ??= [];
     final._ready.Add(c);
   }
 

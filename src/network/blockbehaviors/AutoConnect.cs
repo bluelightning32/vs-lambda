@@ -18,7 +18,7 @@ public interface IConnectable {
 // This is used by the wire blocks, where they actually add edges when placed.
 // For other blocks, the possible edges are static, and the edges are either
 // paired or unpaired depending on whether the neighboring block reciprocates.
-public class AutoConnect : BlockBehavior {
+public class AutoConnect(Block block) : BlockBehavior(block) {
   private bool _singleConnect = false;
   // Disconnect the edge on this block when a neighbor loses its corresponding
   // edge, even if the neighbor does not have the connect behavior.
@@ -26,7 +26,6 @@ public class AutoConnect : BlockBehavior {
   // When this block is broken, disconnect any auto connectible neighbors.
   private bool _disconnectOnBreak;
   private NetworkType[] _networks;
-  public AutoConnect(Block block) : base(block) {}
 
   public override void Initialize(JsonObject properties) {
     base.Initialize(properties);
@@ -35,7 +34,7 @@ public class AutoConnect : BlockBehavior {
         properties["disconnectOnNeighborChange"].AsBool();
     _disconnectOnBreak = properties["disconnectOnBreak"].AsBool(true);
     _networks =
-        properties["networks"].AsArray<NetworkType>(new[] { NetworkType.Term });
+        properties["networks"].AsArray<NetworkType>([NetworkType.Term]);
   }
 
   public override void OnNeighbourBlockChange(IWorldAccessor world,

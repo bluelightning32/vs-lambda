@@ -21,14 +21,9 @@ interface IMeshGenerator {
   public TextureAtlasPosition GetTexture(string textureCode) { return null; }
 }
 
-public class CacheMeshTextureSource : ITexPositionSource {
-  private readonly CacheMesh _cache;
-  private readonly ITexPositionSource _def;
-
-  public CacheMeshTextureSource(CacheMesh cache, ITexPositionSource def) {
-    _cache = cache;
-    _def = def;
-  }
+public class CacheMeshTextureSource(CacheMesh cache, ITexPositionSource def) : ITexPositionSource {
+  private readonly CacheMesh _cache = cache;
+  private readonly ITexPositionSource _def = def;
 
   public TextureAtlasPosition this[string textureCode] {
     get { return _cache.GetTexture(textureCode) ?? _def[textureCode]; }
@@ -37,10 +32,8 @@ public class CacheMeshTextureSource : ITexPositionSource {
   public Size2i AtlasSize => _def.AtlasSize;
 }
 
-public class CacheMesh : BlockEntityBehavior {
+public class CacheMesh(BlockEntity blockentity) : BlockEntityBehavior(blockentity) {
   private MeshData _mesh;
-
-  public CacheMesh(BlockEntity blockentity) : base(blockentity) {}
 
   public override void Initialize(ICoreAPI api, JsonObject properties) {
     base.Initialize(api, properties);
@@ -62,7 +55,7 @@ public class CacheMesh : BlockEntityBehavior {
   }
 
   private List<object> GetKey() {
-    List<object> result = new List<object>();
+    List<object> result = [];
     foreach (var behavior in Blockentity.Behaviors) {
       if (behavior is not IMeshGenerator generator) {
         continue;
@@ -73,7 +66,7 @@ public class CacheMesh : BlockEntityBehavior {
   }
 
   private List<object> GetClonedKey() {
-    List<object> result = new List<object>();
+    List<object> result = [];
     foreach (var behavior in Blockentity.Behaviors) {
       if (behavior is not IMeshGenerator generator) {
         continue;

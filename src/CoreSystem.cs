@@ -18,7 +18,7 @@ public static class ICoreAPIExtension {
       where T : ModSystem {
     Dictionary<Type, ModSystem> systemsCache =
         ObjectCacheUtil.GetOrCreate<Dictionary<Type, ModSystem>>(
-            api, "mods-by-type", () => new());
+            api, "mods-by-type", () => []);
     if (systemsCache.TryGetValue(typeof(T), out ModSystem system)) {
       return (T)system;
     }

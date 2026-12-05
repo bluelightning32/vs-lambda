@@ -53,7 +53,7 @@ public class TopLabelRenderer : BlockEntitySignRenderer {
     quadModelRef?.Dispose();
     MeshData modeldata = QuadMeshUtil.GetQuad();
     // bottom-left, bottom-right, top-right, top-left
-    modeldata.Uv = new float[] { 0, 1, 1, 1, 1, 0, 0, 0 };
+    modeldata.Uv = [0, 1, 1, 1, 1, 0, 0, 0];
     modeldata.Rgba = new byte[4 * 4];
     modeldata.Rgba.Fill((byte)255);
     quadModelRef = api.Render.UploadMesh(modeldata);

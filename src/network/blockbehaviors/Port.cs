@@ -11,10 +11,8 @@ public interface IAcceptPort {
 
 // Places the block as a decor. The decision of whether or not to accept the
 // port is forwarded to block entity behaviors that implement `IAcceptPort`.
-public class Port : Vintagestory.GameContent.BlockBehaviorDecor {
+public class Port(Block block) : Vintagestory.GameContent.BlockBehaviorDecor(block) {
   public PortDirection Direction { get; private set; }
-
-  public Port(Block block) : base(block) {}
 
   public override void Initialize(JsonObject properties) {
     base.Initialize(properties);

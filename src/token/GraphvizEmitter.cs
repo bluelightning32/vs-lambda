@@ -6,14 +6,12 @@ using Lambda.Network;
 
 namespace Lambda.Token;
 
-public class GraphvizEmitter {
-  private readonly Dictionary<Token, string> _tokenNames = new();
-  private readonly HashSet<string> _usedNames = new();
-  private readonly List<ConstructRoot> _pending = new();
+public class GraphvizEmitter(TextWriter writer) {
+  private readonly Dictionary<Token, string> _tokenNames = [];
+  private readonly HashSet<string> _usedNames = [];
+  private readonly List<ConstructRoot> _pending = [];
 
-  private readonly TextWriter _writer;
-
-  public GraphvizEmitter(TextWriter writer) { _writer = writer; }
+  private readonly TextWriter _writer = writer;
 
   public void Add(Token t) {
     GetName(t);
@@ -38,7 +36,7 @@ public class GraphvizEmitter {
   private string AddName(Token t) {
     StringBuilder sb = new();
     sb.Append(t.Name);
-    sb.Append("_");
+    sb.Append('_');
     // The foreach only looks at the first position, if there are 1 or more
     // positions.
     foreach (NodePos firstPos in t.Blocks) {
@@ -49,7 +47,7 @@ public class GraphvizEmitter {
     if (_usedNames.Add(attempt)) {
       return attempt;
     }
-    sb.Append("_");
+    sb.Append('_');
     int offsetStart = sb.Length;
     int offset = 0;
     do {

@@ -13,8 +13,8 @@ public class Case : Token {
   public readonly int ScopeNodeId;
   public override IReadOnlyList<NodePos> Blocks {
     get {
-      return new NodePos[] { MatchPos,
-                             new NodePos(MatchPos.Block, ScopeNodeId) };
+      return [ MatchPos,
+                             new NodePos(MatchPos.Block, ScopeNodeId) ];
     }
   }
 
@@ -25,12 +25,12 @@ public class Case : Token {
   public override IReadOnlyList<Token> Children =>
       _parameters.GetChildrenAtLevel(_parameters.Parameters.FirstOrDefault());
 
-  private readonly List<NodePos> _scopeConnectors = new();
+  private readonly List<NodePos> _scopeConnectors = [];
   public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
       _scopeConnectors;
 
   public override IReadOnlyList<NodePos> TermConnectors =>
-      Array.Empty<NodePos>();
+      [];
 
   public override string Name { get; }
 
@@ -78,8 +78,8 @@ public class Case : Token {
       added = newParam;
     } else {
       if (_parameters.Result != null) {
-        List<NodePos> blocks = new(_parameters.Result.Blocks) { pos };
-        throw new InvalidFormatException(blocks.ToArray(),
+        List<NodePos> blocks = [.. _parameters.Result.Blocks, pos];
+        throw new InvalidFormatException([.. blocks],
                                          "already-has-result");
       }
       _parameters.Result = new TermInput("result", pos, _match);
@@ -93,6 +93,7 @@ public class Case : Token {
     _parameters.Dispose();
     _scopeConnectors.Clear();
     base.Dispose();
+    GC.SuppressFinalize(this);
   }
 
   public void WriteSubgraphNode(GraphvizEmitter state) {

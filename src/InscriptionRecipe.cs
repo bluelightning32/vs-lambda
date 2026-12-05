@@ -30,7 +30,7 @@ public class PuzzleCheck : IByteSerializable {
 
 public class InscriptionRecipe : RecipeBase, IByteSerializable {
   public AssetLocation Description;
-  public string[] PuzzleImports = Array.Empty<string>();
+  public string[] PuzzleImports = [];
   public string PuzzleType;
   public AssetLocation Label;
   // The names of the parameters. If this is empty, then all of the parameters
@@ -74,16 +74,16 @@ public class InscriptionRecipe : RecipeBase, IByteSerializable {
                                                    IList<T> objects)
       where T : CollectibleObject {
     Debug.Assert(wildcard.IsWildCard);
-    List<string> result = new();
+    List<string> result = [];
     foreach (CollectibleObject o in objects) {
       if (!WildcardUtil.Match(wildcard, o.Code)) {
         continue;
       }
       string codepart = WildcardUtil.GetWildcardValue(wildcard, o.Code);
-      if (allowedVariants != null && !allowedVariants.Contains(codepart)) {
+      if (allowedVariants?.Contains(codepart) is false) {
         continue;
       }
-      if (skipVariants != null && skipVariants.Contains(codepart)) {
+      if (skipVariants?.Contains(codepart) is true) {
         continue;
       }
       result.Add(codepart);
@@ -93,7 +93,7 @@ public class InscriptionRecipe : RecipeBase, IByteSerializable {
 
   protected override Dictionary<string, HashSet<string>>
   GetNameToCodeMapping(IWorldAccessor world) {
-    Dictionary<string, HashSet<string>> result = new();
+    Dictionary<string, HashSet<string>> result = [];
     if (Ingredient.MatchingType == EnumRecipeMatchType.Exact) {
       return result;
     }
@@ -103,7 +103,7 @@ public class InscriptionRecipe : RecipeBase, IByteSerializable {
                                 Ingredient.SkipVariants, world.Blocks)
             : GetWildcardValues(Ingredient.Code, Ingredient.AllowedVariants,
                                 Ingredient.SkipVariants, world.Items);
-    result[Ingredient.Name ?? "input"] = values.ToHashSet();
+    result[Ingredient.Name ?? "input"] = [.. values];
     return result;
   }
 

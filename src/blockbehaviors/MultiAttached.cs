@@ -7,11 +7,9 @@ namespace Lambda.BlockBehaviors;
 
 // Rightclicking on the source block with the correct ingredient constructs a
 // new block.
-public class MultiAttached : BlockBehavior {
+public class MultiAttached(Block block) : BlockBehavior(block) {
   // Indexed by face
   private readonly AssetLocation[] _requiredSides = new AssetLocation[6];
-
-  public MultiAttached(Block block) : base(block) {}
 
   public override void Initialize(JsonObject properties) {
     base.Initialize(properties);

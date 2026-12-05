@@ -29,11 +29,11 @@ public class WireTemplate {
   public CompositeShape[] IndexedShapes = new CompositeShape[6];
   [JsonProperty]
   public ShapeOverride[] Overrides;
-  public Dictionary<int, ShapeOverride> IndexedOverrides = new();
+  public Dictionary<int, ShapeOverride> IndexedOverrides = [];
 
   public WireTemplate(Dictionary<string, CompositeShape> directionShapes,
                       ShapeOverride[] overrides) {
-    DirectionShapes = directionShapes ?? new();
+    DirectionShapes = directionShapes ?? [];
     foreach (var shape in DirectionShapes) {
       IndexedShapes[BlockFacing.FromCode(shape.Key).Index] = shape.Value;
     }
@@ -48,16 +48,14 @@ public class WireTemplate {
   }
 }
 
-public class Wire : TokenEmitter, IBlockEntityForward, IConnectable {
-  private WireTemplate _WireTemplate = null;
+public class Wire(BlockEntity blockentity) : TokenEmitter(blockentity), IBlockEntityForward, IConnectable {
+  private WireTemplate _wireTemplate = null;
   private int _directions = 0;
   private Cuboidf[] _selectionBoxes = null;
 
-  public Wire(BlockEntity blockentity) : base(blockentity) {}
-
   public override void Initialize(ICoreAPI api) {
     base.Initialize(api);
-    _WireTemplate = ParseTemplate(api, properties);
+    _wireTemplate = ParseTemplate(api, properties);
     _selectionBoxes = GetSelectionBoxes(api, _directions);
   }
 
@@ -92,7 +90,7 @@ public class Wire : TokenEmitter, IBlockEntityForward, IConnectable {
     if (api.Side == EnumAppSide.Server)
       return null;
     Dictionary<JsonObject, WireTemplate> cache = ObjectCacheUtil.GetOrCreate(
-        api, $"lambda-wire-mesh",
+        api, "lambda-wire-mesh",
         () => new Dictionary<JsonObject, WireTemplate>());
     if (cache.TryGetValue(properties, out WireTemplate template)) {
       return template;
@@ -116,14 +114,14 @@ public class Wire : TokenEmitter, IBlockEntityForward, IConnectable {
       return selectionBoxes;
     }
 
-    List<Cuboidf> boxes = new();
-    Cuboidf center = new Cuboidf(6.5f / 16, 6.5f / 16, 6.5f / 16, 9.5f / 16,
+    List<Cuboidf> boxes = [];
+    Cuboidf center = new(6.5f / 16, 6.5f / 16, 6.5f / 16, 9.5f / 16,
                                  9.5f / 16, 9.5f / 16);
     boxes.Add(center);
     for (int i = 0; i < 6; ++i) {
       if ((directions & (1 << i)) != 0) {
         // Start with the center cube.
-        Cuboidf side = new Cuboidf(6.5f / 16, 6.5f / 16, 6.5f / 16, 9.5f / 16,
+        Cuboidf side = new(6.5f / 16, 6.5f / 16, 6.5f / 16, 9.5f / 16,
                                    9.5f / 16, 9.5f / 16);
         // Expand the cuboid in the direction that the wire segment faces. After
         // this the cuboid will contain both the wire segment and the center.
@@ -135,11 +133,11 @@ public class Wire : TokenEmitter, IBlockEntityForward, IConnectable {
       }
     }
 
-    return cache[directions] = boxes.ToArray();
+    return cache[directions] = [.. boxes];
   }
 
   public override void EditMesh(MeshData mesh) {
-    if (_WireTemplate.IndexedOverrides.TryGetValue(_directions,
+    if (_wireTemplate.IndexedOverrides.TryGetValue(_directions,
                                                    out ShapeOverride over)) {
       mesh.Clear();
       mesh.AddMeshData(
@@ -148,9 +146,9 @@ public class Wire : TokenEmitter, IBlockEntityForward, IConnectable {
     }
     for (int i = 0; i < 6; ++i) {
       if ((_directions & (1 << i)) != 0 &&
-          _WireTemplate.IndexedShapes[i] != null) {
+          _wireTemplate.IndexedShapes[i] != null) {
         mesh.AddMeshData(Blockentity.GetBehavior<CacheMesh>()?.TessellateShape(
-            _WireTemplate.IndexedShapes[i]));
+            _wireTemplate.IndexedShapes[i]));
       }
     }
     base.EditMesh(mesh);
@@ -173,7 +171,7 @@ public class Wire : TokenEmitter, IBlockEntityForward, IConnectable {
     ++bits;
     if (bits > 64) {
       throw new Exception(
-          $"Block has more than the max supported networks with texture overrides.");
+          "Block has more than the max supported networks with texture overrides.");
     }
     return key;
   }

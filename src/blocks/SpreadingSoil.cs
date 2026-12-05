@@ -28,7 +28,7 @@ public class SpreadingSoil : BlockSoil {
         Attributes["spreadBlocks"]
             .AsObject<Dictionary<AssetLocation, AssetLocation>>(null,
                                                                 Code.Domain);
-    _spreadBlocks = new();
+    _spreadBlocks = [];
     foreach (KeyValuePair<AssetLocation, AssetLocation> spread in
                  unresolvedSpreadBlocks) {
       Block source = api.World.GetBlock(spread.Key);

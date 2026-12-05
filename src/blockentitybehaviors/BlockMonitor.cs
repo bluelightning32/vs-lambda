@@ -11,13 +11,8 @@ interface IBlockWatcher {
 }
 
 // Monitors for block replacement.
-public class BlockMonitor : BlockEntityBehavior, IBlockEntityForward {
+public class BlockMonitor(BlockEntity blockentity) : BlockEntityBehavior(blockentity), IBlockEntityForward {
   BlockPos _watcher = new(0);
-  public BlockMonitor(BlockEntity blockentity) : base(blockentity) {}
-
-  public override void Initialize(ICoreAPI api, JsonObject properties) {
-    base.Initialize(api, properties);
-  }
 
   public override void
   FromTreeAttributes(ITreeAttribute tree,

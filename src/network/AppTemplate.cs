@@ -75,7 +75,7 @@ public class AppTemplate : BlockNodeTemplate {
   private void CreateAll(TokenEmitter state, BlockPos pos, Node[] nodes,
                          string[] inventoryImports, string inventoryTerm,
                          int forNode) {
-    List<Token> added = new();
+    List<Token> added = [];
     NodePos outputPos = GetNodePosOrDefault(pos, _outputId);
     if (_applicand == -1 && _argument == -1) {
       added.Add(new Constant(outputPos, inventoryImports, inventoryTerm));

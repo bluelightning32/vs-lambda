@@ -16,7 +16,7 @@ enum OrientationMode { Slab, AllFaces, Horizontals }
 // the player selected for the placement and the direction of the player. If
 // `_networks` is non-empty, then the player selected orientation will be
 // overridden to connect the new block to the neighboring blocks.
-public class Orient : BlockBehavior {
+public class Orient(Block block) : BlockBehavior(block) {
   private string _facingCode;
   private OrientationMode _mode;
   private bool _flip;
@@ -25,7 +25,6 @@ public class Orient : BlockBehavior {
 
   // If true, rotate the block so that it connects to any of the neighbors.
   private bool _pairToAny;
-  public Orient(Block block) : base(block) {}
 
   public override void Initialize(JsonObject properties) {
     base.Initialize(properties);
@@ -113,22 +112,21 @@ public class Orient : BlockBehavior {
     string[] orientations;
     if (_mode == OrientationMode.Horizontals) {
       if (_pillar) {
-        orientations = new string[] { "we", "ns" };
+        orientations = ["we", "ns"];
       } else {
         orientations =
-            BlockFacing.HORIZONTALS.Select(face => face.Code).ToArray();
+            [.. BlockFacing.HORIZONTALS.Select(face => face.Code)];
       }
     } else {
       if (_pillar) {
-        orientations = new string[] { "we", "ud", "ns" };
+        orientations = ["we", "ud", "ns"];
       } else {
-        orientations = BlockFacing.ALLFACES.Select(face => face.Code).ToArray();
+        orientations = [.. BlockFacing.ALLFACES.Select(face => face.Code)];
       }
     }
-    return orientations
+    return [.. orientations
         .Select(orientation => world.BlockAccessor.GetBlock(
-                    block.CodeWithVariant(_facingCode, orientation)))
-        .ToList();
+                    block.CodeWithVariant(_facingCode, orientation)))];
   }
 
   private Dictionary<Block, PairState>
@@ -137,7 +135,7 @@ public class Orient : BlockBehavior {
     List<Block> filtered = GetOrientations(world);
     NetworkSystem networkSystem = NetworkSystem.GetInstance(world.Api);
     AutoStepManager manager = networkSystem.TokenEmitterManager;
-    List<BlockNodeTemplate> blockTemplates = new();
+    List<BlockNodeTemplate> blockTemplates = [];
     foreach (Block block in filtered) {
       if (block == null) {
         blockTemplates.Add(null);
@@ -187,8 +185,8 @@ public class Orient : BlockBehavior {
     // Search through the block's item drops. If any of the drops is an oriented
     // version of this block, then return it.
     ItemStack[] drops =
-        block.GetDrops(world, pos, null) ?? Array.Empty<ItemStack>();
-    HashSet<Block> orientations = new(GetOrientations(world));
+        block.GetDrops(world, pos, null) ?? [];
+    HashSet<Block> orientations = [.. GetOrientations(world)];
     foreach (ItemStack drop in drops) {
       if (orientations.Contains(drop.Block)) {
         handling = EnumHandling.PreventDefault;

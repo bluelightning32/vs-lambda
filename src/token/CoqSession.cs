@@ -59,7 +59,7 @@ public partial class TermInfo {
                 Type = RemoveOuterTypeScope(match.Groups[1].Value) };
     if (match.Groups[3].Value.StartsWith("constructor: ")) {
       result.Constructs =
-          match.Groups[3].Value.Substring("constructor: ".Length);
+          match.Groups[3].Value["constructor: ".Length..];
     } else {
       result.IsType = match.Groups[3].Value switch {
         "prod" => true,
@@ -85,7 +85,7 @@ public partial class TermInfo {
                 Type = RemoveOuterTypeScope(match.Groups[1].Value) };
     if (match.Groups[3].Value.StartsWith("constructor: ")) {
       result.Constructs =
-          match.Groups[3].Value.Substring("constructor: ".Length);
+          match.Groups[3].Value["constructor: ".Length..];
     } else {
       result.IsType = match.Groups[3].Value switch {
         "prod" => true,
@@ -180,7 +180,7 @@ public partial class DestructInfo {
     if (!match.Success) {
       throw new ArgumentException("Coq output does not match regex.");
     }
-    List<TermInfo> terms = new();
+    List<TermInfo> terms = [];
     string list = match.Groups[1].Value;
     int parens = 0;
     int start = 0;
@@ -263,7 +263,7 @@ public partial class DestructInfo {
 public partial class CoqResult {
   public bool Successful;
   public string ErrorMessage = null;
-  public HashSet<NodePos> ErrorLocations = new();
+  public HashSet<NodePos> ErrorLocations = [];
 
   public static CoqResult Success() {
     return new CoqResult() { Successful = true };
@@ -301,7 +301,7 @@ public partial class CoqResult {
       Successful = false,
       ErrorMessage =
           AssetLocation.Create(e.Message, CoreSystem.Domain).ToShortString(),
-      ErrorLocations = e.Nodes.ToHashSet()
+      ErrorLocations = [.. e.Nodes]
     };
   }
 
@@ -354,9 +354,8 @@ public partial class CoqResult {
   private static partial Regex ParseUnresolvedParameterType();
 }
 
-public partial class CoqSession : IDisposable {
-  private readonly ServerConfig _config;
-  public CoqSession(ServerConfig config) { _config = config; }
+public partial class CoqSession(ServerConfig config) : IDisposable {
+  private readonly ServerConfig _config = config;
 
   public void Dispose() { GC.SuppressFinalize(this); }
 
@@ -516,7 +515,7 @@ public partial class CoqSession : IDisposable {
   private static partial Regex VersionRegex();
 
   // clang-format off
-  private static readonly string TermInfoHeader = """
+  private const string TermInfoHeader = """
 From Ltac2 Require Import Ltac2.
 From Ltac2 Require Import Message.
 From Ltac2 Require Import Constr.

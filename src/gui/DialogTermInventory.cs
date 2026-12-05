@@ -19,12 +19,12 @@ public static partial class GuiComposerHelpers {
 }
 
 public class DialogTermInventory : GuiDialogBlockEntity {
-  private static int _instance = 0;
+  private static int s_instance = 0;
   public DialogTermInventory(string title, string description,
                              InventoryBase inventory, BlockPos blockPos,
                              ICoreClientAPI capi)
       : base(Lang.Get(title), inventory, blockPos, capi) {
-    int instance = _instance++;
+    int instance = s_instance++;
     ElementBounds dialogBounds =
         ElementStdBounds.AutosizedMainDialog
             .WithAlignment(EnumDialogArea.RightMiddle)

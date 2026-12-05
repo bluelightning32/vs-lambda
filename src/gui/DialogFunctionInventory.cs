@@ -39,7 +39,7 @@ public class DialogFunctionInventory : GuiDialogBlockEntity {
       }
     }
   }
-  private readonly float[] _scrollPos = new float[2] { 0, 0 };
+  private readonly float[] _scrollPos = [0, 0];
   // This is set to non-null when the scroll bar and rich text elements are
   // fully created. When this is null, any events from the scroll bar should be
   // ignored, because the scroll bar is still being initialized.
@@ -55,7 +55,7 @@ public class DialogFunctionInventory : GuiDialogBlockEntity {
     bar?.SetValues(_progress, 0, _totalTime);
   }
 
-  private static readonly int _insetDepth =
+  private static readonly int InsetDepth =
       GuiElementScrollbar.DeafultScrollbarPadding;
 
   public override void OnRenderGUI(float deltaTime) {
@@ -101,14 +101,14 @@ public class DialogFunctionInventory : GuiDialogBlockEntity {
     ElementBounds clipBounds =
         ElementBounds.Fixed(0, GuiStyle.TitleBarHeight, 400, 300);
     ElementBounds insetBounds = clipBounds.ForkBoundingParent(
-        _insetDepth, _insetDepth, _insetDepth, _insetDepth);
+        InsetDepth, InsetDepth, InsetDepth, InsetDepth);
     ElementBounds tabBounds = ElementBounds.Fixed(
         0, -buttonHeight, clipBounds.fixedWidth, buttonHeight);
 
-    GuiTab[] tabs = new GuiTab[] {
+    GuiTab[] tabs = [
       new() { Name = Lang.Get("lambda:tab-container"), DataInt = 0 },
       new() { Name = Lang.Get("lambda:tab-errors"), DataInt = 1 },
-    };
+    ];
 
     ElementBounds bgBounds = ElementBounds.Fill;
     bgBounds.BothSizing = ElementSizing.FitToChildren;
@@ -124,8 +124,8 @@ public class DialogFunctionInventory : GuiDialogBlockEntity {
       clipBounds =
           ElementBounds.Fixed(0, GuiStyle.TitleBarHeight, clipBounds.fixedWidth,
                               clipBounds.fixedHeight + 70);
-      insetBounds = clipBounds.ForkBoundingParent(_insetDepth, _insetDepth,
-                                                  _insetDepth, _insetDepth);
+      insetBounds = clipBounds.ForkBoundingParent(InsetDepth, InsetDepth,
+                                                  InsetDepth, InsetDepth);
     }
 
     ElementBounds textBounds =
@@ -147,7 +147,7 @@ public class DialogFunctionInventory : GuiDialogBlockEntity {
             .AddShadedDialogBG(bgBounds)
             .AddDialogTitleBar(DialogTitle, () => TryClose(), "title")
             .BeginChildElements(bgBounds)
-            .AddInset(insetBounds, _insetDepth)
+            .AddInset(insetBounds, InsetDepth)
             .BeginClip(clipBounds);
 
     if (_tab == 0) {
@@ -220,7 +220,7 @@ public class DialogFunctionInventory : GuiDialogBlockEntity {
       return;
     }
     _scrollPos[_tab] = value;
-    _richText.Bounds.fixedY = _insetDepth - value;
+    _richText.Bounds.fixedY = InsetDepth - value;
     _richText.Bounds.CalcWorldBounds();
   }
 

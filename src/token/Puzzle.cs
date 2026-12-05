@@ -9,7 +9,7 @@ using Vintagestory.API.Util;
 
 namespace Lambda.Token;
 
-public class Puzzle : Function {
+public class Puzzle(NodePos pos, int outputNodeId, BlockFacing face) : Function(pos, outputNodeId, face) {
   public override IReadOnlyList<Token> Children {
     get {
       Token[] parameterChildren = _parameters.GetChildrenAtLevel(
@@ -23,18 +23,15 @@ public class Puzzle : Function {
 
   public override string Name => "puzzle";
 
-  public Puzzle(NodePos pos, int outputNodeId, BlockFacing face)
-      : base(pos, outputNodeId, face) {}
-
   public Token AddResultType(TokenEmitter state, string[] imports,
                              string resultType) {
     if (_resultTypeChild != null) {
-      List<NodePos> blocks = new(_resultTypeChild.Blocks) { FirstBlock };
-      throw new InvalidFormatException(blocks.ToArray(), "already-has-result");
+      List<NodePos> blocks = [.. _resultTypeChild.Blocks, FirstBlock];
+      throw new InvalidFormatException([.. blocks], "already-has-result");
     }
     _resultType = resultType;
     _resultTypeChild = new TermInput("resultType", FirstBlock, this);
-    Token constant = new Constant(FirstBlock, imports, _resultType);
+    Constant constant = new(FirstBlock, imports, _resultType);
     constant.AddSink(_resultTypeChild);
     return _resultTypeChild;
   }
@@ -44,6 +41,7 @@ public class Puzzle : Function {
     _resultTypeChild = null;
     resultType?.Dispose();
     base.Dispose();
+    GC.SuppressFinalize(this);
   }
 
   protected override void WriteSubgraphNodes(GraphvizEmitter state) {

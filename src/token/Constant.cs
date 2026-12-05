@@ -6,22 +6,22 @@ using Lambda.Network;
 
 namespace Lambda.Token;
 
-public class Constant : ConstructRoot {
-  public readonly NodePos Pos;
-  private readonly string[] _imports;
-  public readonly string Term;
-  public override IReadOnlyList<NodePos> Blocks => new NodePos[] { Pos };
+public class Constant(NodePos pos, string[] imports, string term) : ConstructRoot {
+  public readonly NodePos Pos = pos;
+  private readonly string[] _imports = imports;
+  public readonly string Term = term;
+  public override IReadOnlyList<NodePos> Blocks => [Pos];
 
   public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
-      Array.Empty<NodePos>();
+      [];
 
   public override ConstructRoot Construct => this;
 
-  public override IReadOnlyList<Token> Children { get => Array.Empty<Token>(); }
+  public override IReadOnlyList<Token> Children { get => []; }
 
-  public override string Name { get; }
+  public override string Name { get; } = CreateName(term);
 
-  static readonly private char[] NameStopAt = new char[] { ' ' };
+  static readonly private char[] NameStopAt = [' '];
 
   private static string CreateName(string term) {
     int stop = term.IndexOfAny(NameStopAt);
@@ -31,14 +31,7 @@ public class Constant : ConstructRoot {
     if (stop == 0) {
       return "const";
     }
-    return term.Substring(0, stop);
-  }
-
-  public Constant(NodePos pos, string[] imports, string term) {
-    _imports = imports;
-    Name = CreateName(term);
-    Pos = pos;
-    Term = term;
+    return term[..stop];
   }
 
   public override void WriteConstruct(GraphvizEmitter state) {

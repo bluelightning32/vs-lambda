@@ -78,7 +78,7 @@ abstract public class Jig : BlockEntityDisplay,
 
     _termState = (TermState)tree.GetAsInt("termState", (int)TermState.Invalid);
     _lastTerms = (tree["lastTerms"] as StringArrayAttribute)?.value ??
-                 Array.Empty<string>();
+                 [];
     _hammerHits = tree.GetInt("hammerHits", 0);
     LoadTermInfo(tree, worldForResolving);
 
@@ -458,7 +458,7 @@ abstract public class Jig : BlockEntityDisplay,
 
   private void OnHammerStrike(EntityAgent byEntity, ItemSlot tool) {
     Api.Logger.Notification("Got hammer strike");
-    if (GetToolIsHitting(tool) == true) {
+    if (GetToolIsHitting(tool)) {
       Api.Logger.Notification("Still hitting the jig");
 
       Api.World.PlaySoundAt(

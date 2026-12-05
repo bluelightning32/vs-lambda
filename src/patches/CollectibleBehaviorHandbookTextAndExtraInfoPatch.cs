@@ -9,13 +9,13 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.GameContent;
 
-namespace Lambda;
+namespace Lambda.Patches;
 
 #pragma warning disable IDE1006
 
 [HarmonyPatch(typeof(CollectibleBehaviorHandbookTextAndExtraInfo))]
 // Adds inscription recipe info to the handbook.
-class CollectibleBehaviorHandbookTextAndExtraInfoPatch {
+static class CollectibleBehaviorHandbookTextAndExtraInfoPatch {
   [HarmonyPrefix]
   [HarmonyPatch("addCreatedByInfo")]
   static void addCreatedByInfoPrefix(out int __state, ICoreClientAPI capi,

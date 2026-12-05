@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
@@ -20,16 +21,10 @@ public enum PairState {
   PairedWithSource,
 }
 
-public struct NodeQueueItem : IComparable<NodeQueueItem> {
-  public int PropagationDistance = Node.InfDistance;
-  public BlockPos Pos;
-  public int NodeId;
-
-  public NodeQueueItem(int propagationDistance, BlockPos pos, int nodeId) {
-    PropagationDistance = propagationDistance;
-    Pos = pos;
-    NodeId = nodeId;
-  }
+public struct NodeQueueItem(int propagationDistance, BlockPos pos, int nodeId) : IComparable<NodeQueueItem> {
+  public int PropagationDistance = propagationDistance;
+  public BlockPos Pos = pos;
+  public int NodeId = nodeId;
 
   public readonly int CompareTo(NodeQueueItem other) {
     if (PropagationDistance != other.PropagationDistance) {
@@ -61,9 +56,9 @@ public struct NodeQueueItem : IComparable<NodeQueueItem> {
 [ProtoContract]
 public class SourcePendingUpdates {
   [ProtoMember(1)]
-  public SortedSet<NodeQueueItem> Queue = new SortedSet<NodeQueueItem>();
+  public SortedSet<NodeQueueItem> Queue = [];
   [ProtoMember(2)]
-  public HashSet<NodePos> Ejections = new HashSet<NodePos>();
+  public HashSet<NodePos> Ejections = [];
 
   public SourcePendingUpdates() {}
 
@@ -84,10 +79,10 @@ public class SourcePendingUpdates {
 }
 
 public class Manager {
-  readonly Dictionary<string, Type> _blockNodeTemplateClasses = new();
+  readonly Dictionary<string, Type> _blockNodeTemplateClasses = [];
   public const int OccupiedPortsBitsPerFace = 3;
   Dictionary<NodePos, SourcePendingUpdates> _pendingUpdates =
-      new Dictionary<NodePos, SourcePendingUpdates>();
+      [];
 
   private readonly int _distanceIncrementVariance = 18;
 
@@ -95,6 +90,7 @@ public class Manager {
     get { return 1 + (_distanceIncrementVariance >> 1); }
   }
 
+  [SuppressMessage("Performance", "CA1822", Justification = "Conformity with MaxDistanceIncrement")]
   public int MinDistanceIncrement {
     get { return 1; }
   }
@@ -126,7 +122,7 @@ public class Manager {
 
   public void Load(byte[] serialized) {
     if (serialized == null) {
-      _pendingUpdates = new Dictionary<NodePos, SourcePendingUpdates>();
+      _pendingUpdates = [];
       return;
     }
     _pendingUpdates =
@@ -140,6 +136,7 @@ public class Manager {
     _logger?.Debug(format, args);
   }
 
+  [SuppressMessage("Performance", "CA1822", Justification = "Conformity with IsPropagationDistanceTooHigh")]
   public bool IsPropagationDistanceTooLow(int parent, int child) {
     return parent >= child;
   }
@@ -247,7 +244,7 @@ public class Manager {
   }
 
   public string QueueDebugString() {
-    StringBuilder builder = new StringBuilder();
+    StringBuilder builder = new();
     builder.AppendLine(
         $"SourceQueueCount={_pendingUpdates.Count} First 2 source queues:");
     int printed = 0;
@@ -378,7 +375,7 @@ public class Manager {
         _accessor.GetBlock(pos.AddCopy(face), out Node[] nodes);
     int maxPairable = 1;
     int maxSources = 1;
-    List<PairState> result = new();
+    List<PairState> result = [];
     for (int i = 0; i < templates.Count; ++i) {
       if (templates[i] == null) {
         result.Add(PairState.Unpaired);
@@ -426,10 +423,10 @@ public class Manager {
                                                           int occupiedPorts,
                                                           int connectFaces) {
     List<NodeTemplate> nodeTemplates =
-        new(properties["nodes"]?.AsObject<NodeTemplate[]>() ??
-            Array.Empty<NodeTemplate>());
+        [.. properties["nodes"]?.AsObject<NodeTemplate[]>() ??
+            []];
     PortOption[] ports = properties["ports"]?.AsObject<PortOption[]>() ??
-                         Array.Empty<PortOption>();
+                         [];
     foreach (var port in ports) {
       NodeTemplate node = new() { Network = NetworkType.Placeholder,
                                   Name = port.Name, Parent = port.Parent };
@@ -440,13 +437,13 @@ public class Manager {
                              (portFace.Index * OccupiedPortsBitsPerFace)) &
                             mask);
         if (dir == PortDirection.DirectIn) {
-          node.Edges = new Edge[] { EdgeExtension.GetFaceCenter(portFace) };
+          node.Edges = [EdgeExtension.GetFaceCenter(portFace)];
           node.Network = port.Network;
           break;
         }
         if (dir == PortDirection.DirectOut) {
           node.Edges =
-              new Edge[] { EdgeExtension.GetFaceCenter(portFace), Edge.Source };
+              [EdgeExtension.GetFaceCenter(portFace), Edge.Source];
           node.Network = port.Network;
           break;
         }
@@ -457,14 +454,14 @@ public class Manager {
       if (nodeTemplates.Count < 1) {
         nodeTemplates.Add(new() { Name = "default" });
       }
-      HashSet<Edge> connectedEdges = new(nodeTemplates[0].Edges);
+      HashSet<Edge> connectedEdges = [.. nodeTemplates[0].Edges];
       for (int i = 0; i < 6; ++i) {
         BlockFacing connectedFace = BlockFacing.ALLFACES[i];
         if ((connectFaces & (1 << i)) != 0) {
           connectedEdges.Add(EdgeExtension.GetFaceCenter(connectedFace));
         }
       }
-      nodeTemplates[0].Edges = connectedEdges.ToArray();
+      nodeTemplates[0].Edges = [.. connectedEdges];
     }
     Type blockNodeType = _blockNodeTemplateClasses[properties["class"].AsString(
         "BlockNodeTemplate")];
@@ -488,7 +485,7 @@ public class Manager {
 
   public HashSet<BlockPos>
   ConvertErrorLocations(HashSet<NodePos> errorLocations) {
-    HashSet<BlockPos> result = new();
+    HashSet<BlockPos> result = [];
     foreach (NodePos pos in errorLocations) {
       BlockNodeTemplate template =
           _accessor.GetBlock(pos.Block, out Node[] nodes);

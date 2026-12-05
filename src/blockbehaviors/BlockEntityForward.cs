@@ -25,9 +25,7 @@ public interface IBlockEntityForward {
 }
 
 // Forwards more methods from the Block to the BlockEntity.
-public class BlockEntityForward : StrongBlockBehavior {
-  public BlockEntityForward(Block block) : base(block) {}
-
+public class BlockEntityForward(Block block) : StrongBlockBehavior(block) {
   public override void OnNeighbourBlockChange(IWorldAccessor world,
                                               BlockPos pos, BlockPos neibpos,
                                               ref EnumHandling handled) {
@@ -70,7 +68,7 @@ public class BlockEntityForward : StrongBlockBehavior {
           Cuboidf[] localResult = forward.GetSelectionBoxes(ref handled);
           if (handled != EnumHandling.PassThrough) {
             if (localResult != null) {
-              result ??= new();
+              result ??= [];
               result.AddRange(localResult);
             }
           }
@@ -91,7 +89,7 @@ public class BlockEntityForward : StrongBlockBehavior {
           Cuboidf[] localResult = forward.GetCollisionBoxes(ref handled);
           if (handled != EnumHandling.PassThrough) {
             if (localResult != null) {
-              result ??= new();
+              result ??= [];
               result.AddRange(localResult);
             }
           }
