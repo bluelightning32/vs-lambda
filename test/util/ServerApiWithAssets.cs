@@ -1,5 +1,7 @@
 using System.Reflection;
 
+using Mono.Cecil;
+
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
@@ -170,8 +172,16 @@ class ServerApiWithAssets {
       mods.Add(modContainer);
     }
 
-    // Add the haven mod to the list.
-    mods.AddRange(loader.LoadModInfos());
+    // Add the project's mod to the list.
+    List<ModContainer> discoveredMods = loader.LoadModInfos();
+    // In case the Vintage Story mods were copied to the test directory, remove
+    // them from the discovered mods. Any builtin VS mods are explicitly loaded
+    // above.
+    foreach (ModContainer mod in discoveredMods) {
+      mod.Unpack(loader.UnpackPath);
+      mod.AssemblyFiles.RemoveAll(AssemblyHasModInfoAttribute);
+    }
+    mods.AddRange(discoveredMods);
 
     loader.LoadMods(mods);
 
@@ -263,5 +273,17 @@ class ServerApiWithAssets {
     // This registers the save game callback.
     loadsavegame.OnBeginRunGame();
     return server;
+  }
+
+  private static bool AssemblyHasModInfoAttribute(string path) {
+    AssemblyDefinition assemblyDefinition =
+        AssemblyDefinition.ReadAssembly(path);
+    foreach (CustomAttribute attribute in assemblyDefinition.CustomAttributes) {
+      if (attribute.AttributeType.FullName ==
+          typeof(ModInfoAttribute).FullName) {
+        return true;
+      }
+    }
+    return false;
   }
 }
