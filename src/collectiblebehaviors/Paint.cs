@@ -115,14 +115,9 @@ public class Paint(CollectibleObject collObj) : CollectibleBehavior
       }
       if (secondsUsed > 0.6f) {
         ItemStack decorStack = new(decorBlock);
-        BlockSelection placePos = blockSel.Clone();
-        // This mimics the offset logic in
-        // `SystemMouseInWorldInteractions.OnBlockBuild` so that `TryPlaceBlock`
-        // gets the position it expects.
-        placePos.Position.Offset(blockSel.Face);
         if (!decorBlock.TryPlaceBlock(byEntity.World,
                                       (byEntity as EntityPlayer)?.Player,
-                                      decorStack, placePos, ref failureCode)) {
+                                      decorStack, blockSel, ref failureCode)) {
           ((byEntity as EntityPlayer)?.Player as IServerPlayer)
               ?.SendIngameError(failureCode);
           handling = EnumHandling.PreventSubsequent;
