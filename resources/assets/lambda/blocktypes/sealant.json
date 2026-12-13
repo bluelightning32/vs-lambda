@@ -17,7 +17,7 @@
   },
   variantgroups: [
   ],
-  renderPass: "Transparent",
+  renderPass: "Decor",
   drawtype: "surfacelayer",
   shapeInventory: {
     base: "game:block/basic/layers/0voxel", rotateX: 90
@@ -29,6 +29,10 @@
   replaceable: 700,
   resistance: 0,
   lightAbsorption: 0,
+  vertexflags: {
+    // Without this the sealant will be invisible on the north and west faces of blocks.
+    zOffset: 1
+  },
   textures: { 
     all: {  base: "sealant/decor" } 
   },
