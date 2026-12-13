@@ -84,8 +84,7 @@ public class ApplicationJig : Jig {
     ServerConfig config = CoreSystem.GetInstance(Api).ServerConfig;
     using CoqSession session = new(config);
 
-    TermInfo info =
-        session.GetTermInfo(Pos, [.. emitter.Imports.Keys], term);
+    TermInfo info = session.GetTermInfo(Pos, [..emitter.Imports.Keys], term);
 
     Api.Event.EnqueueMainThreadTask(() => CompilationDone(info), "lambda");
   }

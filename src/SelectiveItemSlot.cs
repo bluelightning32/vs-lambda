@@ -4,15 +4,18 @@ using Vintagestory.API.Common;
 
 namespace Lambda;
 
-class SelectiveItemSlot(InventoryBase inventory,
-SelectiveItemSlot.GetMaxStackForItemDelegate getMaxStackForItem) : ItemSlot(inventory) {
+class SelectiveItemSlot(
+    InventoryBase inventory,
+    SelectiveItemSlot.GetMaxStackForItemDelegate getMaxStackForItem)
+    : ItemSlot
+(inventory) {
   public delegate int GetMaxStackForItemDelegate(ItemStack item);
 
   public GetMaxStackForItemDelegate GetMaxStackForItem = getMaxStackForItem;
 
-  public override bool
-  CanTakeFrom(ItemSlot sourceSlot,
-              EnumMergePriority priority = EnumMergePriority.AutoMerge) {
+  public override bool CanTakeFrom(ItemSlot sourceSlot,
+                                   EnumMergePriority priority =
+                                       EnumMergePriority.AutoMerge) {
     return base.CanTakeFrom(sourceSlot, priority) &&
            GetMaxStackForItem(sourceSlot.Itemstack) > 0;
   }

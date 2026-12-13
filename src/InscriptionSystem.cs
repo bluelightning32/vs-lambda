@@ -90,20 +90,19 @@ public class InscriptionSystem : ModSystem {
       }
       first = false;
       SlideshowItemstackTextComponent ingredient =
-          new(capi, [.. group.Select(r => r.Ingredient.ResolvedItemStack)],
+          new(capi, [..group.Select(r => r.Ingredient.ResolvedItemStack)],
               GuiStyle.LargeFontSize, EnumFloat.Inline,
               (ingredient) =>
                   openDetailPageFor(GuiHandbookItemStackPage.PageCodeForStack(
                       ingredient))) { ShowStackSize = true };
       components.Add(ingredient);
       RichTextComponent text = new(
-          capi,
-          " => (" + group[0].PuzzleType.ReplaceLineEndings(" ") + ") => ",
+          capi, " => (" + group[0].PuzzleType.ReplaceLineEndings(" ") + ") => ",
           CairoFont.WhiteSmallText()) { VerticalAlign =
                                             EnumVerticalAlign.Middle };
       components.Add(text);
       SlideshowItemstackTextComponent output =
-          new(capi, [.. group.Select(r => r.Output.ResolvedItemStack)],
+          new(capi, [..group.Select(r => r.Output.ResolvedItemStack)],
               GuiStyle.LargeFontSize, EnumFloat.Inline,
               (output) =>
                   openDetailPageFor(GuiHandbookItemStackPage.PageCodeForStack(
@@ -118,10 +117,9 @@ public class InscriptionSystem : ModSystem {
     ICoreClientAPI capi = (ICoreClientAPI)_api;
     List<RichTextComponentBase> components = [];
 
-    SlideshowItemstackTextComponent ingredient =
-        new(capi, [recipe.Ingredient.ResolvedItemStack],
-            GuiStyle.LargeFontSize, EnumFloat.Inline,
-            OpenHandbookForItemStack) { ShowStackSize = true };
+    SlideshowItemstackTextComponent ingredient = new(
+        capi, [recipe.Ingredient.ResolvedItemStack], GuiStyle.LargeFontSize,
+        EnumFloat.Inline, OpenHandbookForItemStack) { ShowStackSize = true };
     components.Add(ingredient);
 
     RichTextComponent text = new(capi, " => ", CairoFont.WhiteSmallText()) {
@@ -146,7 +144,7 @@ public class InscriptionSystem : ModSystem {
     components.AddRange(
         VtmlUtil.Richtextify(capi, Lang.Get(recipe.Description.ToShortString()),
                              CairoFont.WhiteSmallText()));
-    return [.. components];
+    return [..components];
   }
 
   public void OpenHandbookForItemStack(ItemStack stack) {

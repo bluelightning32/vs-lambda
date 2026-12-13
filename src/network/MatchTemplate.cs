@@ -71,8 +71,7 @@ public class MatchTemplate : BlockNodeTemplate {
     Match m = GetMatch(state, sourcePos, nodes, -1);
     if (string.IsNullOrEmpty(inventoryTerm)) {
       throw new InvalidFormatException(
-          [ childMatchPos,
-                  new NodePos(childMatchPos.Block, childScopeId) ],
+          [childMatchPos, new NodePos(childMatchPos.Block, childScopeId)],
           "case-missing-constructor");
     }
     Case c = new(inventoryTerm, childMatchPos, m, childScopeId, face);

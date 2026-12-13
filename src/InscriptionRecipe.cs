@@ -103,7 +103,7 @@ public class InscriptionRecipe : RecipeBase, IByteSerializable {
                                 Ingredient.SkipVariants, world.Blocks)
             : GetWildcardValues(Ingredient.Code, Ingredient.AllowedVariants,
                                 Ingredient.SkipVariants, world.Items);
-    result[Ingredient.Name ?? "input"] = [.. values];
+    result[Ingredient.Name ?? "input"] = [..values];
     return result;
   }
 

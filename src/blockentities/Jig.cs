@@ -77,8 +77,7 @@ abstract public class Jig : BlockEntityDisplay,
     base.FromTreeAttributes(tree, worldForResolving);
 
     _termState = (TermState)tree.GetAsInt("termState", (int)TermState.Invalid);
-    _lastTerms = (tree["lastTerms"] as StringArrayAttribute)?.value ??
-                 [];
+    _lastTerms = (tree["lastTerms"] as StringArrayAttribute)?.value ?? [];
     _hammerHits = tree.GetInt("hammerHits", 0);
     LoadTermInfo(tree, worldForResolving);
 

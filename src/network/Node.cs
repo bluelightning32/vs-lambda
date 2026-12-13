@@ -32,9 +32,13 @@ public struct Node {
     }
   }
 
-  public readonly bool IsConnected() { return Source.IsSet() && !HasInfDistance; }
+  public readonly bool IsConnected() {
+    return Source.IsSet() && !HasInfDistance;
+  }
 
-  public readonly bool IsDisconnected() { return Source.IsSet() && HasInfDistance; }
+  public readonly bool IsDisconnected() {
+    return Source.IsSet() && HasInfDistance;
+  }
 
   public readonly bool IsEjected() { return !Source.IsSet(); }
 

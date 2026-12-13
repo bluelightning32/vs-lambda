@@ -32,7 +32,8 @@ public interface ICollectibleTarget {
 }
 
 // Forwards the attack events to the block that the player is targeting.
-public class ForwardToBlock(CollectibleObject collObj) : CollectibleBehavior(collObj) {
+public class ForwardToBlock(CollectibleObject collObj) : CollectibleBehavior
+(collObj) {
   protected ICoreAPI _api;
 
   public override void OnLoaded(ICoreAPI api) {
@@ -40,11 +41,10 @@ public class ForwardToBlock(CollectibleObject collObj) : CollectibleBehavior(col
     _api = api;
   }
 
-  public override void OnHeldAttackStart(ItemSlot slot, EntityAgent byEntity,
-                                         BlockSelection blockSel,
-                                         EntitySelection entitySel,
-                                         ref EnumHandHandling handHandling,
-                                         ref EnumHandling handled) {
+  public override void OnHeldAttackStart(
+      ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel,
+      EntitySelection entitySel, ref EnumHandHandling handHandling,
+      ref EnumHandling handled) {
     if (blockSel != null) {
       Block targetBlock = blockSel.Block;
       if (targetBlock == null && _api.Side == EnumAppSide.Server) {
@@ -54,8 +54,9 @@ public class ForwardToBlock(CollectibleObject collObj) : CollectibleBehavior(col
       EnumHandHandling localHandHandling = EnumHandHandling.NotHandled;
       WalkBlockBehaviors(
           _api.World.BlockAccessor, targetBlock, blockSel.Position,
-          (ICollectibleTarget forward, ref EnumHandling handled) => forward.OnHeldAttackStart(slot, byEntity, blockSel, entitySel,
-                                      ref localHandHandling, ref handled),
+          (ICollectibleTarget forward, ref EnumHandling handled) =>
+              forward.OnHeldAttackStart(slot, byEntity, blockSel, entitySel,
+                                        ref localHandHandling, ref handled),
           ref handled);
       if (handled != EnumHandling.PassThrough) {
         handHandling = localHandHandling;
@@ -79,11 +80,10 @@ public class ForwardToBlock(CollectibleObject collObj) : CollectibleBehavior(col
     slot.Itemstack.TempAttributes.RemoveAttribute("forward-targetZ");
   }
 
-  public override bool OnHeldAttackStep(float secondsPassed, ItemSlot slot,
-                                        EntityAgent byEntity,
-                                        BlockSelection blockSelection,
-                                        EntitySelection entitySel,
-                                        ref EnumHandling handled) {
+  public override bool OnHeldAttackStep(
+      float secondsPassed, ItemSlot slot, EntityAgent byEntity,
+      BlockSelection blockSelection, EntitySelection entitySel,
+      ref EnumHandling handled) {
     BlockPos target =
         slot.Itemstack.TempAttributes.GetBlockPos("forward-target");
     if (target != null) {
@@ -107,12 +107,10 @@ public class ForwardToBlock(CollectibleObject collObj) : CollectibleBehavior(col
                                  entitySel, ref handled);
   }
 
-  public override bool OnHeldAttackCancel(float secondsPassed, ItemSlot slot,
-                                          EntityAgent byEntity,
-                                          BlockSelection blockSelection,
-                                          EntitySelection entitySel,
-                                          EnumItemUseCancelReason cancelReason,
-                                          ref EnumHandling handled) {
+  public override bool OnHeldAttackCancel(
+      float secondsPassed, ItemSlot slot, EntityAgent byEntity,
+      BlockSelection blockSelection, EntitySelection entitySel,
+      EnumItemUseCancelReason cancelReason, ref EnumHandling handled) {
     BlockPos target =
         slot.Itemstack.TempAttributes.GetBlockPos("forward-target");
     if (target != null) {
@@ -141,12 +139,11 @@ public class ForwardToBlock(CollectibleObject collObj) : CollectibleBehavior(col
 
   public delegate void BlockBehaviorDelegate(BlockBehavior behavior,
                                              ref EnumHandling handled);
-  public static void
-  WalkBlockBehaviors(IBlockAccessor blockAccessor, Block block, BlockPos pos,
-                     BlockBehaviorDelegate callBehavior,
-                     BlockDelegate callBlock,
-                     BlockEntityForward.BlockEntityDelegate callEntity,
-                     ref EnumHandling handled) {
+  public static void WalkBlockBehaviors(
+      IBlockAccessor blockAccessor, Block block, BlockPos pos,
+      BlockBehaviorDelegate callBehavior, BlockDelegate callBlock,
+      BlockEntityForward.BlockEntityDelegate callEntity,
+      ref EnumHandling handled) {
     foreach (BlockBehavior behavior in block.BlockBehaviors) {
       EnumHandling behaviorHandled = EnumHandling.PassThrough;
       callBehavior(behavior, ref behaviorHandled);
@@ -198,10 +195,9 @@ public class ForwardToBlock(CollectibleObject collObj) : CollectibleBehavior(col
 
   private delegate void ICollectibleTargetDelegate(ICollectibleTarget forward,
                                                    ref EnumHandling handled);
-  private static void WalkBlockBehaviors(IBlockAccessor blockAccessor,
-                                         Block block, BlockPos pos,
-                                         ICollectibleTargetDelegate callForward,
-                                         ref EnumHandling handled) {
+  private static void WalkBlockBehaviors(
+      IBlockAccessor blockAccessor, Block block, BlockPos pos,
+      ICollectibleTargetDelegate callForward, ref EnumHandling handled) {
     WalkBlockBehaviors(
         blockAccessor, block, pos,
         (BlockBehavior behavior, ref EnumHandling handled) => {

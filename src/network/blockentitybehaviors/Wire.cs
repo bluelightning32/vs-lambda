@@ -48,7 +48,8 @@ public class WireTemplate {
   }
 }
 
-public class Wire(BlockEntity blockentity) : TokenEmitter(blockentity), IBlockEntityForward, IConnectable {
+public class Wire(BlockEntity blockentity) : TokenEmitter
+(blockentity), IBlockEntityForward, IConnectable {
   private WireTemplate _wireTemplate = null;
   private int _directions = 0;
   private Cuboidf[] _selectionBoxes = null;
@@ -75,9 +76,8 @@ public class Wire(BlockEntity blockentity) : TokenEmitter(blockentity), IBlockEn
     base.OnBlockPlaced(byItemStack);
   }
 
-  public override void
-  FromTreeAttributes(ITreeAttribute tree,
-                     IWorldAccessor worldAccessForResolve) {
+  public override void FromTreeAttributes(
+      ITreeAttribute tree, IWorldAccessor worldAccessForResolve) {
     // Set `_directions` before calling `base.FromTreeAttributes`, because it
     // accesses `_directions` in the process of setting `_template`.
     _directions = tree.GetInt("directions", _directions);
@@ -100,8 +100,8 @@ public class Wire(BlockEntity blockentity) : TokenEmitter(blockentity), IBlockEn
     return template;
   }
 
-  protected override BlockNodeTemplate
-  ParseBlockNodeTemplate(IWorldAccessor world, JsonObject properties) {
+  protected override BlockNodeTemplate ParseBlockNodeTemplate(
+      IWorldAccessor world, JsonObject properties) {
     return GetManager(world.Api).ParseBlockNodeTemplate(properties, 0,
                                                         _directions);
   }
@@ -115,14 +115,14 @@ public class Wire(BlockEntity blockentity) : TokenEmitter(blockentity), IBlockEn
     }
 
     List<Cuboidf> boxes = [];
-    Cuboidf center = new(6.5f / 16, 6.5f / 16, 6.5f / 16, 9.5f / 16,
-                                 9.5f / 16, 9.5f / 16);
+    Cuboidf center =
+        new(6.5f / 16, 6.5f / 16, 6.5f / 16, 9.5f / 16, 9.5f / 16, 9.5f / 16);
     boxes.Add(center);
     for (int i = 0; i < 6; ++i) {
       if ((directions & (1 << i)) != 0) {
         // Start with the center cube.
         Cuboidf side = new(6.5f / 16, 6.5f / 16, 6.5f / 16, 9.5f / 16,
-                                   9.5f / 16, 9.5f / 16);
+                           9.5f / 16, 9.5f / 16);
         // Expand the cuboid in the direction that the wire segment faces. After
         // this the cuboid will contain both the wire segment and the center.
         side.Expand(BlockFacing.ALLFACES[i], 6.5f / 16);
@@ -133,7 +133,7 @@ public class Wire(BlockEntity blockentity) : TokenEmitter(blockentity), IBlockEn
       }
     }
 
-    return cache[directions] = [.. boxes];
+    return cache[directions] = [..boxes];
   }
 
   public override void EditMesh(MeshData mesh) {
@@ -170,8 +170,8 @@ public class Wire(BlockEntity blockentity) : TokenEmitter(blockentity), IBlockEn
     bits += 6;
     ++bits;
     if (bits > 64) {
-      throw new Exception(
-          "Block has more than the max supported networks with texture overrides.");
+      throw new Exception("Block has more than the max supported networks " +
+                          "with texture overrides.");
     }
     return key;
   }

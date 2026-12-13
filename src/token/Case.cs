@@ -12,10 +12,7 @@ public class Case : Token {
   public readonly NodePos MatchPos;
   public readonly int ScopeNodeId;
   public override IReadOnlyList<NodePos> Blocks {
-    get {
-      return [ MatchPos,
-                             new NodePos(MatchPos.Block, ScopeNodeId) ];
-    }
+    get { return [MatchPos, new NodePos(MatchPos.Block, ScopeNodeId)]; }
   }
 
   private Match _match;
@@ -29,8 +26,7 @@ public class Case : Token {
   public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
       _scopeConnectors;
 
-  public override IReadOnlyList<NodePos> TermConnectors =>
-      [];
+  public override IReadOnlyList<NodePos> TermConnectors => [];
 
   public override string Name { get; }
 
@@ -78,9 +74,8 @@ public class Case : Token {
       added = newParam;
     } else {
       if (_parameters.Result != null) {
-        List<NodePos> blocks = [.. _parameters.Result.Blocks, pos];
-        throw new InvalidFormatException([.. blocks],
-                                         "already-has-result");
+        List<NodePos> blocks = [.._parameters.Result.Blocks, pos];
+        throw new InvalidFormatException([..blocks], "already-has-result");
       }
       _parameters.Result = new TermInput("result", pos, _match);
       added = _parameters.Result;

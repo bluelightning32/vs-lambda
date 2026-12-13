@@ -11,13 +11,16 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Network.BlockEntityBehaviors;
 
-public class TokenEmitter(BlockEntity blockentity) : BlockEntityBehavior(blockentity), IMeshGenerator {
+public class TokenEmitter(BlockEntity blockentity) : BlockEntityBehavior
+(blockentity), IMeshGenerator {
   protected BlockNodeTemplate _template;
   protected Node[] _nodes;
 
   protected class NetworkNodeAccessor(
-      System.Func<BlockPos, TokenEmitter> getBehavior) : NodeAccessor {
-    private readonly System.Func<BlockPos, TokenEmitter> _getBehavior = getBehavior;
+      System.Func<BlockPos, TokenEmitter> getBehavior)
+      : NodeAccessor {
+    private readonly System.Func<BlockPos, TokenEmitter> _getBehavior =
+        getBehavior;
 
     public override BlockNodeTemplate GetBlock(BlockPos pos, out Node[] nodes) {
       TokenEmitter behavior = _getBehavior(pos);
@@ -62,14 +65,13 @@ public class TokenEmitter(BlockEntity blockentity) : BlockEntityBehavior(blocken
     }
   }
 
-  protected virtual BlockNodeTemplate
-  ParseBlockNodeTemplate(IWorldAccessor world, JsonObject properties) {
+  protected virtual BlockNodeTemplate ParseBlockNodeTemplate(
+      IWorldAccessor world, JsonObject properties) {
     return GetManager(world.Api).ParseBlockNodeTemplate(properties, 0, 0);
   }
 
-  public override void
-  FromTreeAttributes(ITreeAttribute tree,
-                     IWorldAccessor worldAccessForResolve) {
+  public override void FromTreeAttributes(
+      ITreeAttribute tree, IWorldAccessor worldAccessForResolve) {
     base.FromTreeAttributes(tree, worldAccessForResolve);
     // FromTreeAttributes is called before Initialize, so ParseNetworks needs to
     // be called before accessing _template.
@@ -151,9 +153,10 @@ public class TokenEmitter(BlockEntity blockentity) : BlockEntityBehavior(blocken
 
   public virtual void EditMesh(MeshData mesh) {}
 
-  public class Manager(IWorldAccessor world) : AutoStepManager(world, new NetworkNodeAccessor(
-                          (pos) => world.BlockAccessor.GetBlockEntity(pos)
-                                       ?.GetBehavior<TokenEmitter>())) {
+  public class Manager(IWorldAccessor world) : AutoStepManager
+  (world,
+   new NetworkNodeAccessor((pos) => world.BlockAccessor.GetBlockEntity(pos)
+                                        ?.GetBehavior<TokenEmitter>())) {
     public override string GetNetworkName() { return "token"; }
   }
 

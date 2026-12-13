@@ -14,16 +14,14 @@ public class App : ConstructRoot {
 
   public override ConstructRoot Construct => this;
 
-  public override IReadOnlyList<Token> Children =>
-      [Applicand, Argument];
+  public override IReadOnlyList<Token> Children => [Applicand, Argument];
 
   public TermInput Applicand { get; private set; }
   public TermInput Argument { get; private set; }
 
   public override string Name => "app";
 
-  public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
-      [];
+  public override IReadOnlyList<NodePos> ScopeMatchConnectors => [];
 
   public App(NodePos pos, NodePos applicandPos, NodePos argumentPos) {
     Pos = pos;

@@ -8,7 +8,8 @@ namespace Lambda.Network.BlockBehaviors;
 
 // Prevents the block from being placed if it would cause a network conflict by
 // connecting two sources in the same network.
-public class Network(Block block) : BlockBehavior(block) {
+public class Network(Block block) : BlockBehavior
+(block) {
   private BlockNodeTemplate _blockTemplate;
 
   public override void OnLoaded(ICoreAPI api) {
@@ -28,10 +29,9 @@ public class Network(Block block) : BlockBehavior(block) {
     }
   }
 
-  public override bool CanPlaceBlock(IWorldAccessor world, IPlayer byPlayer,
-                                     BlockSelection blockSel,
-                                     ref EnumHandling handling,
-                                     ref string failureCode) {
+  public override bool CanPlaceBlock(
+      IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel,
+      ref EnumHandling handling, ref string failureCode) {
     if (!_blockTemplate.CanPlace(blockSel.Position, out failureCode)) {
       handling = EnumHandling.PreventSubsequent;
       return false;

@@ -4,8 +4,10 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Token;
 
-public class MatchIn(string name, NodePos matchPos, Match match, int scopeNodeId,
-               BlockFacing face) : Case(name, matchPos, match, scopeNodeId, face) {
+public class MatchIn(string name, NodePos matchPos, Match match,
+                     int scopeNodeId, BlockFacing face)
+    : Case
+(name, matchPos, match, scopeNodeId, face) {
   public override void EmitExpression(CoqEmitter emitter,
                                       bool app_needs_parens) {
     emitter.Write(' ', null);

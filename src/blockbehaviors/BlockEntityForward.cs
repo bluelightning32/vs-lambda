@@ -25,7 +25,8 @@ public interface IBlockEntityForward {
 }
 
 // Forwards more methods from the Block to the BlockEntity.
-public class BlockEntityForward(Block block) : StrongBlockBehavior(block) {
+public class BlockEntityForward(Block block) : StrongBlockBehavior
+(block) {
   public override void OnNeighbourBlockChange(IWorldAccessor world,
                                               BlockPos pos, BlockPos neibpos,
                                               ref EnumHandling handled) {
@@ -58,9 +59,8 @@ public class BlockEntityForward(Block block) : StrongBlockBehavior(block) {
     return base.OnPickBlock(world, pos, ref handled);
   }
 
-  public override Cuboidf[] GetSelectionBoxes(IBlockAccessor blockAccessor,
-                                              BlockPos pos,
-                                              ref EnumHandling handled) {
+  public override Cuboidf[] GetSelectionBoxes(
+      IBlockAccessor blockAccessor, BlockPos pos, ref EnumHandling handled) {
     List<Cuboidf> result = null;
     BlockEntity entity = blockAccessor.GetBlockEntity(pos);
     WalkBlockEntityBehaviors(
@@ -79,9 +79,8 @@ public class BlockEntityForward(Block block) : StrongBlockBehavior(block) {
     return base.GetSelectionBoxes(blockAccessor, pos, ref handled);
   }
 
-  public override Cuboidf[] GetCollisionBoxes(IBlockAccessor blockAccessor,
-                                              BlockPos pos,
-                                              ref EnumHandling handled) {
+  public override Cuboidf[] GetCollisionBoxes(
+      IBlockAccessor blockAccessor, BlockPos pos, ref EnumHandling handled) {
     List<Cuboidf> result = null;
     BlockEntity entity = blockAccessor.GetBlockEntity(pos);
     WalkBlockEntityBehaviors(
@@ -100,10 +99,9 @@ public class BlockEntityForward(Block block) : StrongBlockBehavior(block) {
     return base.GetCollisionBoxes(blockAccessor, pos, ref handled);
   }
 
-  public override bool OnBlockInteractStart(IWorldAccessor world,
-                                            IPlayer byPlayer,
-                                            BlockSelection blockSel,
-                                            ref EnumHandling handled) {
+  public override bool OnBlockInteractStart(
+      IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel,
+      ref EnumHandling handled) {
     bool result = true;
     BlockEntity entity = world.BlockAccessor.GetBlockEntity(blockSel.Position);
     WalkBlockEntityBehaviors(
@@ -155,10 +153,9 @@ public class BlockEntityForward(Block block) : StrongBlockBehavior(block) {
   private delegate void IBlockEntityForwardDelegate(IBlockEntityForward forward,
                                                     ref EnumHandling handled);
 
-  private static void
-  WalkBlockEntityBehaviors(BlockEntity entity,
-                           IBlockEntityForwardDelegate callForward,
-                           ref EnumHandling handled) {
+  private static void WalkBlockEntityBehaviors(
+      BlockEntity entity, IBlockEntityForwardDelegate callForward,
+      ref EnumHandling handled) {
     WalkBlockEntityBehaviors(
         entity,
         (BlockEntityBehavior behavior, ref EnumHandling handled) => {

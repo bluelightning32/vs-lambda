@@ -9,7 +9,8 @@ using Vintagestory.API.MathTools;
 
 namespace Lambda.Token;
 
-public class Function(NodePos pos, int outputNodeId, BlockFacing face) : ConstructRoot {
+public class Function(NodePos pos, int outputNodeId, BlockFacing face)
+    : ConstructRoot {
   public readonly NodePos ScopePos = pos;
   public readonly int OutputNodeId = outputNodeId;
   public override IReadOnlyList<NodePos> Blocks {
@@ -17,8 +18,7 @@ public class Function(NodePos pos, int outputNodeId, BlockFacing face) : Constru
       if (OutputNodeId == -1) {
         return [ScopePos];
       } else {
-        return [ ScopePos,
-                               new NodePos(ScopePos.Block, OutputNodeId) ];
+        return [ScopePos, new NodePos(ScopePos.Block, OutputNodeId)];
       }
     }
   }
@@ -69,9 +69,8 @@ public class Function(NodePos pos, int outputNodeId, BlockFacing face) : Constru
       added = newParam;
     } else {
       if (_parameters.Result != null) {
-        List<NodePos> blocks = [.. _parameters.Result.Blocks, pos];
-        throw new InvalidFormatException([.. blocks],
-                                         "already-has-result");
+        List<NodePos> blocks = [.._parameters.Result.Blocks, pos];
+        throw new InvalidFormatException([..blocks], "already-has-result");
       }
       _parameters.Result = new TermInput("result", pos, this);
       added = _parameters.Result;

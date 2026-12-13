@@ -11,7 +11,8 @@ public interface IAcceptPort {
 
 // Places the block as a decor. The decision of whether or not to accept the
 // port is forwarded to block entity behaviors that implement `IAcceptPort`.
-public class Port(Block block) : Vintagestory.GameContent.BlockBehaviorDecor(block) {
+public class Port(Block block) : Vintagestory.GameContent.BlockBehaviorDecor
+(block) {
   public PortDirection Direction { get; private set; }
 
   public override void Initialize(JsonObject properties) {
@@ -23,11 +24,10 @@ public class Port(Block block) : Vintagestory.GameContent.BlockBehaviorDecor(blo
                 PortDirection.None;
   }
 
-  public override bool TryPlaceBlock(IWorldAccessor world, IPlayer byPlayer,
-                                     ItemStack itemstack,
-                                     BlockSelection blockSel,
-                                     ref EnumHandling handling,
-                                     ref string failureCode) {
+  public override bool TryPlaceBlock(
+      IWorldAccessor world, IPlayer byPlayer, ItemStack itemstack,
+      BlockSelection blockSel, ref EnumHandling handling,
+      ref string failureCode) {
     handling = EnumHandling.PreventDefault;
 
     BlockPos pos = blockSel.Position.AddCopy(blockSel.Face.Opposite);

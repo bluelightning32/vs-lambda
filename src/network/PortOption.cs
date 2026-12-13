@@ -77,7 +77,8 @@ public class PortOption {
     Directions = directions;
     Faces = new BlockFacing[faces.Length];
     for (int i = 0; i < faces.Length; ++i) {
-      Faces[i] = BlockFacing.FromCode(faces[i]) ?? throw new ArgumentException($"Bad facing code: {faces[i]}");
+      Faces[i] = BlockFacing.FromCode(faces[i]) ??
+                 throw new ArgumentException($"Bad facing code: {faces[i]}");
     }
     FullTextures = fullTextures;
     Inventory = inventory;

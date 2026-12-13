@@ -16,7 +16,8 @@ enum OrientationMode { Slab, AllFaces, Horizontals }
 // the player selected for the placement and the direction of the player. If
 // `_networks` is non-empty, then the player selected orientation will be
 // overridden to connect the new block to the neighboring blocks.
-public class Orient(Block block) : BlockBehavior(block) {
+public class Orient(Block block) : BlockBehavior
+(block) {
   private string _facingCode;
   private OrientationMode _mode;
   private bool _flip;
@@ -40,11 +41,10 @@ public class Orient(Block block) : BlockBehavior(block) {
     _pairToAny = properties["pairToAny"].AsBool(true);
   }
 
-  public override bool TryPlaceBlock(IWorldAccessor world, IPlayer byPlayer,
-                                     ItemStack itemstack,
-                                     BlockSelection blockSel,
-                                     ref EnumHandling handling,
-                                     ref string failureCode) {
+  public override bool TryPlaceBlock(
+      IWorldAccessor world, IPlayer byPlayer, ItemStack itemstack,
+      BlockSelection blockSel, ref EnumHandling handling,
+      ref string failureCode) {
     BlockFacing face = blockSel.Face.Opposite;
     if (_mode == OrientationMode.Slab) {
       double axis1 = blockSel.HitPosition[((int)blockSel.Face.Axis + 1) % 3];
@@ -114,24 +114,22 @@ public class Orient(Block block) : BlockBehavior(block) {
       if (_pillar) {
         orientations = ["we", "ns"];
       } else {
-        orientations =
-            [.. BlockFacing.HORIZONTALS.Select(face => face.Code)];
+        orientations = [..BlockFacing.HORIZONTALS.Select(face => face.Code)];
       }
     } else {
       if (_pillar) {
         orientations = ["we", "ud", "ns"];
       } else {
-        orientations = [.. BlockFacing.ALLFACES.Select(face => face.Code)];
+        orientations = [..BlockFacing.ALLFACES.Select(face => face.Code)];
       }
     }
-    return [.. orientations
-        .Select(orientation => world.BlockAccessor.GetBlock(
-                    block.CodeWithVariant(_facingCode, orientation)))];
+    return [..orientations.Select(
+        orientation => world.BlockAccessor.GetBlock(
+            block.CodeWithVariant(_facingCode, orientation)))];
   }
 
-  private Dictionary<Block, PairState>
-  GetConnectedOrientations(IWorldAccessor world, BlockPos pos,
-                           BlockFacing preferredNeighbor) {
+  private Dictionary<Block, PairState> GetConnectedOrientations(
+      IWorldAccessor world, BlockPos pos, BlockFacing preferredNeighbor) {
     List<Block> filtered = GetOrientations(world);
     NetworkSystem networkSystem = NetworkSystem.GetInstance(world.Api);
     AutoStepManager manager = networkSystem.TokenEmitterManager;
@@ -184,9 +182,8 @@ public class Orient(Block block) : BlockBehavior(block) {
                                         ref EnumHandling handling) {
     // Search through the block's item drops. If any of the drops is an oriented
     // version of this block, then return it.
-    ItemStack[] drops =
-        block.GetDrops(world, pos, null) ?? [];
-    HashSet<Block> orientations = [.. GetOrientations(world)];
+    ItemStack[] drops = block.GetDrops(world, pos, null) ?? [];
+    HashSet<Block> orientations = [..GetOrientations(world)];
     foreach (ItemStack drop in drops) {
       if (orientations.Contains(drop.Block)) {
         handling = EnumHandling.PreventDefault;

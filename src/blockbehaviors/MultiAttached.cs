@@ -7,7 +7,8 @@ namespace Lambda.BlockBehaviors;
 
 // Rightclicking on the source block with the correct ingredient constructs a
 // new block.
-public class MultiAttached(Block block) : BlockBehavior(block) {
+public class MultiAttached(Block block) : BlockBehavior
+(block) {
   // Indexed by face
   private readonly AssetLocation[] _requiredSides = new AssetLocation[6];
 

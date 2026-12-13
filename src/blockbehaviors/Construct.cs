@@ -9,7 +9,8 @@ namespace Lambda.BlockBehaviors;
 
 // Rightclicking on the source block with the correct ingredient constructs a
 // new block.
-public class Construct(Block block) : BlockBehavior(block) {
+public class Construct(Block block) : BlockBehavior
+(block) {
   // Indexed by face
   private readonly AssetLocation[] _construct = new AssetLocation[6];
   CraftingRecipeIngredient _ingredient = null;
@@ -105,10 +106,9 @@ public class Construct(Block block) : BlockBehavior(block) {
     return true;
   }
 
-  public override bool OnBlockInteractStart(IWorldAccessor world,
-                                            IPlayer byPlayer,
-                                            BlockSelection blockSel,
-                                            ref EnumHandling handling) {
+  public override bool OnBlockInteractStart(
+      IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel,
+      ref EnumHandling handling) {
     if (TryConstruct(world, byPlayer, blockSel)) {
       handling = EnumHandling.PreventSubsequent;
       return true;

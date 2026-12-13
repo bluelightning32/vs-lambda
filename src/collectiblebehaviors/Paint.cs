@@ -12,7 +12,8 @@ public class PaintProperties {
 }
 
 // Forwards the attack events to the block that the player is targeting.
-public class Paint(CollectibleObject collObj) : CollectibleBehavior(collObj) {
+public class Paint(CollectibleObject collObj) : CollectibleBehavior
+(collObj) {
   private static PaintProperties GetHoldingPaint(EntityAgent byEntity) {
     ItemStack bucketStack = byEntity.LeftHandItemSlot?.Itemstack;
     if (bucketStack?.Collectible is not ILiquidSource liquid) {
@@ -22,10 +23,9 @@ public class Paint(CollectibleObject collObj) : CollectibleBehavior(collObj) {
     return paint?.ItemAttributes["paint"].AsObject<PaintProperties>();
   }
 
-  private static bool CanPaint(EntityAgent byEntity, BlockSelection blockSel,
-                               out string failureCode,
-                               out PaintProperties paint,
-                               out Block decorBlock) {
+  private static bool CanPaint(
+      EntityAgent byEntity, BlockSelection blockSel, out string failureCode,
+      out PaintProperties paint, out Block decorBlock) {
     paint = GetHoldingPaint(byEntity);
     decorBlock = null;
     if (paint == null) {
@@ -65,12 +65,10 @@ public class Paint(CollectibleObject collObj) : CollectibleBehavior(collObj) {
     return true;
   }
 
-  public override void OnHeldInteractStart(ItemSlot slot, EntityAgent byEntity,
-                                           BlockSelection blockSel,
-                                           EntitySelection entitySel,
-                                           bool firstEvent,
-                                           ref EnumHandHandling handHandling,
-                                           ref EnumHandling handling) {
+  public override void OnHeldInteractStart(
+      ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel,
+      EntitySelection entitySel, bool firstEvent,
+      ref EnumHandHandling handHandling, ref EnumHandling handling) {
     if (byEntity.Controls.ShiftKey || blockSel?.Position == null) {
       base.OnHeldInteractStart(slot, byEntity, blockSel, entitySel, firstEvent,
                                ref handHandling, ref handling);
@@ -97,11 +95,10 @@ public class Paint(CollectibleObject collObj) : CollectibleBehavior(collObj) {
     byEntity.Attributes.SetBool("didpaint", false);
   }
 
-  public override bool OnHeldInteractStep(float secondsUsed, ItemSlot slot,
-                                          EntityAgent byEntity,
-                                          BlockSelection blockSel,
-                                          EntitySelection entitySel,
-                                          ref EnumHandling handling) {
+  public override bool OnHeldInteractStep(
+      float secondsUsed, ItemSlot slot, EntityAgent byEntity,
+      BlockSelection blockSel, EntitySelection entitySel,
+      ref EnumHandling handling) {
     if (!byEntity.Attributes.GetBool("startpaint")) {
       return base.OnHeldInteractStep(secondsUsed, slot, byEntity, blockSel,
                                      entitySel, ref handling);
@@ -146,11 +143,10 @@ public class Paint(CollectibleObject collObj) : CollectibleBehavior(collObj) {
     return secondsUsed < 1;
   }
 
-  public override void OnHeldInteractStop(float secondsUsed, ItemSlot slot,
-                                          EntityAgent byEntity,
-                                          BlockSelection blockSel,
-                                          EntitySelection entitySel,
-                                          ref EnumHandling handling) {
+  public override void OnHeldInteractStop(
+      float secondsUsed, ItemSlot slot, EntityAgent byEntity,
+      BlockSelection blockSel, EntitySelection entitySel,
+      ref EnumHandling handling) {
     if (!byEntity.Attributes.GetBool("startpaint")) {
       base.OnHeldAttackStop(secondsUsed, slot, byEntity, blockSel, entitySel,
                             ref handling);

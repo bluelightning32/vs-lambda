@@ -6,7 +6,8 @@ using Vintagestory.API.MathTools;
 namespace Lambda.Token;
 
 public class ParameterList(BlockFacing constructFace) : IDisposable {
-  public SortedSet<Parameter> Parameters = new(new TokenComparer(constructFace));
+  public SortedSet<Parameter> Parameters =
+      new(new TokenComparer(constructFace));
   public TermInput Result = null;
 
   public Parameter GetNext(Parameter after) {

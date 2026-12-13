@@ -18,8 +18,7 @@ public class Match : ConstructRoot {
       if (OutputNodeId == -1) {
         return [MatchPos];
       } else {
-        return [ MatchPos,
-                               new NodePos(MatchPos.Block, OutputNodeId) ];
+        return [MatchPos, new NodePos(MatchPos.Block, OutputNodeId)];
       }
     }
   }
@@ -37,7 +36,7 @@ public class Match : ConstructRoot {
         e = e.Prepend(_matchIn);
       }
       e = e.Prepend(Input);
-      return [.. e];
+      return [..e];
     }
   }
 

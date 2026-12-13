@@ -18,7 +18,8 @@ public interface IConnectable {
 // This is used by the wire blocks, where they actually add edges when placed.
 // For other blocks, the possible edges are static, and the edges are either
 // paired or unpaired depending on whether the neighboring block reciprocates.
-public class AutoConnect(Block block) : BlockBehavior(block) {
+public class AutoConnect(Block block) : BlockBehavior
+(block) {
   private bool _singleConnect = false;
   // Disconnect the edge on this block when a neighbor loses its corresponding
   // edge, even if the neighbor does not have the connect behavior.
@@ -33,8 +34,7 @@ public class AutoConnect(Block block) : BlockBehavior(block) {
     _disconnectOnNeighborChange =
         properties["disconnectOnNeighborChange"].AsBool();
     _disconnectOnBreak = properties["disconnectOnBreak"].AsBool(true);
-    _networks =
-        properties["networks"].AsArray<NetworkType>([NetworkType.Term]);
+    _networks = properties["networks"].AsArray<NetworkType>([NetworkType.Term]);
   }
 
   public override void OnNeighbourBlockChange(IWorldAccessor world,
@@ -61,10 +61,9 @@ public class AutoConnect(Block block) : BlockBehavior(block) {
     base.OnNeighbourBlockChange(world, pos, neibpos, ref handling);
   }
 
-  public override void OnBlockBroken(IWorldAccessor world, BlockPos pos,
-                                     IPlayer byPlayer,
-                                     float dropQuantityMultiplier,
-                                     ref EnumHandling handling) {
+  public override void OnBlockBroken(
+      IWorldAccessor world, BlockPos pos, IPlayer byPlayer,
+      float dropQuantityMultiplier, ref EnumHandling handling) {
     base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier,
                        ref handling);
     foreach (BlockFacing face in BlockFacing.ALLFACES) {
@@ -81,10 +80,9 @@ public class AutoConnect(Block block) : BlockBehavior(block) {
     }
   }
 
-  public override bool DoPlaceBlock(IWorldAccessor world, IPlayer byPlayer,
-                                    BlockSelection blockSel,
-                                    ItemStack byItemStack,
-                                    ref EnumHandling handling) {
+  public override bool DoPlaceBlock(
+      IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel,
+      ItemStack byItemStack, ref EnumHandling handling) {
     world.BlockAccessor.SetBlock(block.BlockId, blockSel.Position, byItemStack);
 
     IConnectable connectable =

@@ -64,7 +64,7 @@ public class BlockNodeTemplate {
     // HashSet is tolerant of adding the same key more than once, but _textures
     // is not. So add the new textures to a hashset first, then add the hashset
     // to the dictionary.
-    HashSet<string> newTextures = [.. template.Textures];
+    HashSet<string> newTextures = [..template.Textures];
     foreach (var scopeEntry in template.ReplacementTextures) {
       foreach (var entry in scopeEntry.Value) {
         newTextures.Add(entry.Key);
@@ -84,7 +84,7 @@ public class BlockNodeTemplate {
       return null;
     }
 
-    return new TreeArrayAttribute([.. info]);
+    return new TreeArrayAttribute([..info]);
   }
 
   public int Count {
@@ -160,14 +160,12 @@ public class BlockNodeTemplate {
     }
     if (scope != Scope.None) {
       composite = composite.Clone();
-      BlendedOverlayTexture scopeBlend = new() {
-        Base = new AssetLocation(
-            CoreSystem.Domain, $"scope/{scope.GetCode()}"),
-        BlendMode = EnumColorBlendMode.ColorBurn
-      };
+      BlendedOverlayTexture scopeBlend =
+          new() { Base = new AssetLocation(CoreSystem.Domain,
+                                           $"scope/{scope.GetCode()}"),
+                  BlendMode = EnumColorBlendMode.ColorBurn };
       composite.BlendedOverlays =
-          composite.BlendedOverlays?.Append(scopeBlend) ??
-          [scopeBlend];
+          composite.BlendedOverlays?.Append(scopeBlend) ?? [scopeBlend];
     }
     return BakeTexture(capi, composite, block);
   }
@@ -289,8 +287,8 @@ public class BlockNodeTemplate {
       key |= (ulong)nodes[template.Id].Scope;
     }
     if (bits > 64) {
-      throw new Exception(
-          "Block has more than the max supported networks with texture overrides.");
+      throw new Exception("Block has more than the max supported networks " +
+                          "with texture overrides.");
     }
 
     return key;
@@ -373,7 +371,7 @@ public class BlockNodeTemplate {
   // Add's the node's source to the pending list, unless it is already there.
   // The node may be its own source.
   static protected void AddPendingNodeSource(TokenEmitter state, NodePos pos,
-                                      Node[] nodes) {
+                                             Node[] nodes) {
     // The port should be properly emitted by a connector from its source.
     // If the port is disconnected, then treat the port itself as the
     // source.

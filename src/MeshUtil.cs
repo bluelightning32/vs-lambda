@@ -164,19 +164,17 @@ public static class MeshUtil {
     bool clamped;
     FastVec3f oldVertex =
         new(mesh.xyz[origVertex * 3], mesh.xyz[origVertex * 3 + 1],
-                      mesh.xyz[origVertex * 3 + 2]);
+            mesh.xyz[origVertex * 3 + 2]);
     FastVec3f newVertex = oldVertex;
     clamped = Clamp(ref newVertex.X, clamp.X1, clamp.X2);
     clamped |= Clamp(ref newVertex.Y, clamp.Y1, clamp.Y2);
     clamped |= Clamp(ref newVertex.Z, clamp.Z1, clamp.Z2);
     if (!clamped)
       return true;
-    FastVec3f n1V =
-        new(mesh.xyz[neighbor1 * 3], mesh.xyz[neighbor1 * 3 + 1],
-                      mesh.xyz[neighbor1 * 3 + 2]);
-    FastVec3f n2V =
-        new(mesh.xyz[neighbor2 * 3], mesh.xyz[neighbor2 * 3 + 1],
-                      mesh.xyz[neighbor2 * 3 + 2]);
+    FastVec3f n1V = new(mesh.xyz[neighbor1 * 3], mesh.xyz[neighbor1 * 3 + 1],
+                        mesh.xyz[neighbor1 * 3 + 2]);
+    FastVec3f n2V = new(mesh.xyz[neighbor2 * 3], mesh.xyz[neighbor2 * 3 + 1],
+                        mesh.xyz[neighbor2 * 3 + 2]);
     GetTriangleProjection(project, newVertex, oldVertex, n1V, n2V, out float t,
                           out float u);
     if (skipOutOfBounds &&

@@ -11,12 +11,12 @@ interface IBlockWatcher {
 }
 
 // Monitors for block replacement.
-public class BlockMonitor(BlockEntity blockentity) : BlockEntityBehavior(blockentity), IBlockEntityForward {
+public class BlockMonitor(BlockEntity blockentity) : BlockEntityBehavior
+(blockentity), IBlockEntityForward {
   BlockPos _watcher = new(0);
 
-  public override void
-  FromTreeAttributes(ITreeAttribute tree,
-                     IWorldAccessor worldAccessForResolve) {
+  public override void FromTreeAttributes(
+      ITreeAttribute tree, IWorldAccessor worldAccessForResolve) {
     base.FromTreeAttributes(tree, worldAccessForResolve);
 
     _watcher = tree.GetBlockPos("watcher", _watcher);

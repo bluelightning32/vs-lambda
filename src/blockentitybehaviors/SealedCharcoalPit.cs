@@ -30,7 +30,8 @@ public class SortBlockPosByY : IComparer<BlockPos> {
 }
 
 // Monitors for block replacement.
-public class SealedCharcoalPit(BlockEntity blockentity) : BlockEntityBehavior(blockentity), ICharcoalConverter {
+public class SealedCharcoalPit(BlockEntity blockentity) : BlockEntityBehavior
+(blockentity), ICharcoalConverter {
   private float _minCharcoalPerLog = 0.125f;
   private float _maxCharcoalPerLog = 0.25f;
   private AssetLocation[] _sealedDecors = [];
@@ -41,8 +42,7 @@ public class SealedCharcoalPit(BlockEntity blockentity) : BlockEntityBehavior(bl
         properties["minCharcoalPerLog"].AsFloat(_minCharcoalPerLog);
     _maxCharcoalPerLog =
         properties["maxCharcoalPerLog"].AsFloat(_maxCharcoalPerLog);
-    _sealedDecors = properties["sealedDecors"].AsArray<AssetLocation>(
-        []);
+    _sealedDecors = properties["sealedDecors"].AsArray<AssetLocation>([]);
   }
 
   public bool ConvertPit() {
@@ -108,10 +108,9 @@ public class SealedCharcoalPit(BlockEntity blockentity) : BlockEntityBehavior(bl
     return true;
   }
 
-  private void ConvertColumn(BlockPos basePos,
-                             Dictionary<BlockPos, int> logsPerLocation,
-                             float charcoalPerLogBase,
-                             float charcoalPerLogVariable) {
+  private void ConvertColumn(
+      BlockPos basePos, Dictionary<BlockPos, int> logsPerLocation,
+      float charcoalPerLogBase, float charcoalPerLogVariable) {
     float charcoalFloat =
         logsPerLocation[basePos] *
         (charcoalPerLogBase +

@@ -6,14 +6,13 @@ using Lambda.Network;
 
 namespace Lambda.Token;
 
-public class TermInput(string name, NodePos pos, ConstructRoot construct) : Token {
+public class TermInput(string name, NodePos pos, ConstructRoot construct)
+    : Token {
   NodePos _pos = pos;
   public override IReadOnlyList<NodePos> Blocks => [_pos];
 
-  public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
-      [];
-  public override IReadOnlyList<NodePos> TermConnectors =>
-      [];
+  public override IReadOnlyList<NodePos> ScopeMatchConnectors => [];
+  public override IReadOnlyList<NodePos> TermConnectors => [];
 
   private ConstructRoot _construct = construct;
   public override ConstructRoot Construct => _construct;
@@ -46,8 +45,7 @@ public class TermInput(string name, NodePos pos, ConstructRoot construct) : Toke
   private List<ConstructRoot> _anchored = null;
 
   public IReadOnlyList<ConstructRoot> Anchored {
-    get =>
-        (IReadOnlyList<ConstructRoot>)_anchored ?? [];
+    get => (IReadOnlyList<ConstructRoot>)_anchored ?? [];
   }
 
   public override string Name { get; } = name;

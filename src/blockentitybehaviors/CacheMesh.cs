@@ -21,7 +21,8 @@ interface IMeshGenerator {
   public TextureAtlasPosition GetTexture(string textureCode) { return null; }
 }
 
-public class CacheMeshTextureSource(CacheMesh cache, ITexPositionSource def) : ITexPositionSource {
+public class CacheMeshTextureSource(CacheMesh cache, ITexPositionSource def)
+    : ITexPositionSource {
   private readonly CacheMesh _cache = cache;
   private readonly ITexPositionSource _def = def;
 
@@ -32,7 +33,8 @@ public class CacheMeshTextureSource(CacheMesh cache, ITexPositionSource def) : I
   public Size2i AtlasSize => _def.AtlasSize;
 }
 
-public class CacheMesh(BlockEntity blockentity) : BlockEntityBehavior(blockentity) {
+public class CacheMesh(BlockEntity blockentity) : BlockEntityBehavior
+(blockentity) {
   private MeshData _mesh;
 
   public override void Initialize(ICoreAPI api, JsonObject properties) {

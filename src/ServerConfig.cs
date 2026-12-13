@@ -39,11 +39,12 @@ public class ServerConfig {
               .Split(Path.PathSeparator)
               .SelectMany(s => new string[] { Path.Combine(s, "coqc"),
                                               Path.Combine(s, "coqc.exe") })
-              .FirstOrDefault(File.Exists) ?? throw new FileNotFoundException(
-            "The coqc program is required on the server side. First verify " +
-            "that Coq is installed. If Coq is installed, then either add " +
-            "coqc's path to the PATH environment variable, or set the " +
-            "CoqcPath config option to the location of the file.");
+              .FirstOrDefault(File.Exists) ??
+          throw new FileNotFoundException(
+              "The coqc program is required on the server side. First verify " +
+              "that Coq is installed. If Coq is installed, then either add " +
+              "coqc's path to the PATH environment variable, or set the " +
+              "CoqcPath config option to the location of the file.");
     }
   }
 }

@@ -220,7 +220,7 @@ public class FunctionContainer : SingleTermContainer {
       HashSet<BlockPos> errorLocations =
           manager.ConvertErrorLocations(result.ErrorLocations);
       Api.World.HighlightBlocks(player, MultiblockStructure.HighlightSlotId,
-                                [.. errorLocations]);
+                                [..errorLocations]);
       _errorHighlights.Add(player);
       if (errorLocations.Count < 5) {
         foreach (BlockPos pos in errorLocations) {

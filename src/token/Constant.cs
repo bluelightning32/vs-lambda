@@ -6,14 +6,14 @@ using Lambda.Network;
 
 namespace Lambda.Token;
 
-public class Constant(NodePos pos, string[] imports, string term) : ConstructRoot {
+public class Constant(NodePos pos, string[] imports, string term)
+    : ConstructRoot {
   public readonly NodePos Pos = pos;
   private readonly string[] _imports = imports;
   public readonly string Term = term;
   public override IReadOnlyList<NodePos> Blocks => [Pos];
 
-  public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
-      [];
+  public override IReadOnlyList<NodePos> ScopeMatchConnectors => [];
 
   public override ConstructRoot Construct => this;
 

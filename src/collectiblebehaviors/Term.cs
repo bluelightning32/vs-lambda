@@ -12,7 +12,8 @@ using Vintagestory.API.Util;
 namespace Lambda.CollectibleBehaviors;
 
 // Identifies the item as a Coq term and provides introspection of the term.
-public class Term(CollectibleObject collObj) : CollectibleBehavior(collObj) {
+public class Term(CollectibleObject collObj) : CollectibleBehavior
+(collObj) {
   private string _term;
   private string _type;
   private string _constructs;
@@ -35,8 +36,7 @@ public class Term(CollectibleObject collObj) : CollectibleBehavior(collObj) {
     _isTypeFamily = properties["isTypeFamily"].Exists
                         ? properties["isTypeFamily"].AsBool()
                         : null;
-    _implicitArguments =
-        properties["implicitArguments"].AsArray<int>([]);
+    _implicitArguments = properties["implicitArguments"].AsArray<int>([]);
   }
 
   public override void OnLoaded(ICoreAPI api) {
@@ -80,8 +80,8 @@ public class Term(CollectibleObject collObj) : CollectibleBehavior(collObj) {
   }
 
   public string[] GetImports(ItemStack stack) {
-    return _imports ?? (stack.Attributes["imports"] as StringArrayAttribute)?.value ??
-           [];
+    return _imports ??
+           (stack.Attributes["imports"] as StringArrayAttribute)?.value ?? [];
   }
 
   public static string Escape(string s) {
@@ -113,11 +113,10 @@ public class Term(CollectibleObject collObj) : CollectibleBehavior(collObj) {
     }
   }
 
-  static private Dictionary<string, CollectibleObject>
-  GetTermDict(ICoreAPI api) {
+  static private Dictionary<string, CollectibleObject> GetTermDict(
+      ICoreAPI api) {
     return ObjectCacheUtil.GetOrCreate(
-        api, "lambda-terms",
-        () => new Dictionary<string, CollectibleObject>());
+        api, "lambda-terms", () => new Dictionary<string, CollectibleObject>());
   }
 
   public static ItemStack Find(ICoreAPI api, TermInfo termInfo) {

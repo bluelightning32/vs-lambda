@@ -8,7 +8,10 @@ using Vintagestory.API.Util;
 
 namespace Lambda.Network;
 
-public abstract class AutoStepManager(IWorldAccessor world, NodeAccessor accessor) : Manager(world.Api.Side, world.Logger, accessor) {
+public abstract class AutoStepManager(IWorldAccessor world,
+                                      NodeAccessor accessor)
+    : Manager
+(world.Api.Side, world.Logger, accessor) {
   public bool SingleStep = false;
 
   protected readonly IWorldAccessor _world = world;

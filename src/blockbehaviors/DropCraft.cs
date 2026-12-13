@@ -13,7 +13,8 @@ public interface IDropCraftListener {
   void OnDropCraft(IWorldAccessor world, BlockPos pos, BlockPos dropper);
 }
 
-public class DropCraft(Block block) : BlockBehavior(block), IBlockWatcher {
+public class DropCraft(Block block) : BlockBehavior
+(block), IBlockWatcher {
   ICoreAPI _api;
   int _yieldStrength = 3;
   int _listenerSearchDist = 3;

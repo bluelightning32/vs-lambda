@@ -17,7 +17,8 @@ public class CaseTemplate : BlockNodeTemplate, IAcceptScopePort {
   public CaseTemplate(NodeAccessor accessor, Manager manager, string face,
                       NodeTemplate[] nodeTemplates)
       : base(accessor, manager, face, nodeTemplates) {
-    _face = BlockFacing.FromCode(face) ?? throw new ArgumentException($"Unknown face code {face}.");
+    _face = BlockFacing.FromCode(face) ??
+            throw new ArgumentException($"Unknown face code {face}.");
     for (int i = 0; i < nodeTemplates.Length; ++i) {
       NodeTemplate nodeTemplate = nodeTemplates[i];
       if (nodeTemplate.Network == NetworkType.Placeholder) {

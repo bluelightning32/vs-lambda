@@ -9,7 +9,8 @@ using Vintagestory.API.Util;
 
 namespace Lambda.Token;
 
-public class Puzzle(NodePos pos, int outputNodeId, BlockFacing face) : Function(pos, outputNodeId, face) {
+public class Puzzle(NodePos pos, int outputNodeId, BlockFacing face) : Function
+(pos, outputNodeId, face) {
   public override IReadOnlyList<Token> Children {
     get {
       Token[] parameterChildren = _parameters.GetChildrenAtLevel(
@@ -26,8 +27,8 @@ public class Puzzle(NodePos pos, int outputNodeId, BlockFacing face) : Function(
   public Token AddResultType(TokenEmitter state, string[] imports,
                              string resultType) {
     if (_resultTypeChild != null) {
-      List<NodePos> blocks = [.. _resultTypeChild.Blocks, FirstBlock];
-      throw new InvalidFormatException([.. blocks], "already-has-result");
+      List<NodePos> blocks = [.._resultTypeChild.Blocks, FirstBlock];
+      throw new InvalidFormatException([..blocks], "already-has-result");
     }
     _resultType = resultType;
     _resultTypeChild = new TermInput("resultType", FirstBlock, this);

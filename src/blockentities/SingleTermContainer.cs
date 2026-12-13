@@ -26,8 +26,7 @@ public class SingleTermContainer : BlockEntityOpenableContainer {
   // Pass in null for the API and inventory class name for now. The correct
   // values will be passed by `BlockEntityOpenableContainer` when it calls
   // LateInitialize from inside of `BlockEntityOpenableContainer.Initialize`.
-  private readonly InventoryGeneric _inventory =
-      new(1, null, null);
+  private readonly InventoryGeneric _inventory = new(1, null, null);
   public override InventoryBase Inventory => _inventory;
 
   protected string _inventoryClassName = "term";

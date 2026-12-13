@@ -14,8 +14,7 @@ public class NetworkSystem : ModSystem {
   public AutoStepManager TokenEmitterManager { get; private set; }
 
   // Indexed by behavior name
-  private readonly Dictionary<string, Type> _networkBlockEntityBehaviors =
-      [];
+  private readonly Dictionary<string, Type> _networkBlockEntityBehaviors = [];
   // Indexed by behavior name
   public IReadOnlyDictionary<string, Type> NetworkBlockEntityBehaviors {
     get { return _networkBlockEntityBehaviors; }
@@ -74,7 +73,8 @@ public class NetworkSystem : ModSystem {
 
     network.BeginSubCommand("pending")
         .WithDescription("Prints out the next items in the queue.")
-        .HandleWith((args) => TextCommandResult.Success(manager.QueueDebugString()))
+        .HandleWith((args) =>
+                        TextCommandResult.Success(manager.QueueDebugString()))
         .EndSubCommand();
 
     network.BeginSubCommand("step")

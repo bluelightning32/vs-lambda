@@ -58,8 +58,7 @@ public partial class TermInfo {
         new() { Imports = imports, Term = match.Groups[2].Value,
                 Type = RemoveOuterTypeScope(match.Groups[1].Value) };
     if (match.Groups[3].Value.StartsWith("constructor: ")) {
-      result.Constructs =
-          match.Groups[3].Value["constructor: ".Length..];
+      result.Constructs = match.Groups[3].Value["constructor: ".Length..];
     } else {
       result.IsType = match.Groups[3].Value switch {
         "prod" => true,
@@ -84,8 +83,7 @@ public partial class TermInfo {
         new() { Imports = imports, Term = match.Groups[2].Value,
                 Type = RemoveOuterTypeScope(match.Groups[1].Value) };
     if (match.Groups[3].Value.StartsWith("constructor: ")) {
-      result.Constructs =
-          match.Groups[3].Value["constructor: ".Length..];
+      result.Constructs = match.Groups[3].Value["constructor: ".Length..];
     } else {
       result.IsType = match.Groups[3].Value switch {
         "prod" => true,
@@ -301,7 +299,7 @@ public partial class CoqResult {
       Successful = false,
       ErrorMessage =
           AssetLocation.Create(e.Message, CoreSystem.Domain).ToShortString(),
-      ErrorLocations = [.. e.Nodes]
+      ErrorLocations = [..e.Nodes]
     };
   }
 

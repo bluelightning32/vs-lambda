@@ -59,8 +59,7 @@ static public class CoqSanitizer {
           } else {
             command.Append(c);
             if (command.Length > 1000) {
-              throw new ArgumentException(
-                  $"Command '{command}' is too long.");
+              throw new ArgumentException($"Command '{command}' is too long.");
             }
           }
           break;
@@ -74,8 +73,7 @@ static public class CoqSanitizer {
                      char.IsWhiteSpace(c)) {
             command.Append(c);
             if (command.Length > 1000) {
-              throw new ArgumentException(
-                  $"Import '{command}' is too long.");
+              throw new ArgumentException($"Import '{command}' is too long.");
             }
           } else {
             throw new ArgumentException(
@@ -184,22 +182,26 @@ static public class CoqSanitizer {
   }
 
   private static readonly HashSet<char> AllowedOperators =
-      [ ':', '(', ')', ',', '*', '+', '-',
-              '>', '<', '=', '|', '[', ']', ';' ];
+      [':', '(', ')', ',', '*', '+', '-', '>', '<', '=', '|', '[', ']', ';'];
 
   private static bool IsOperator(char c) {
     return AllowedOperators.Contains(c);
   }
 
   private static readonly List<string> AllowedImports = [
-    "Coq.Lists.List",    "Coq.Reals.Reals", "Coq.ZArith.ZArith",
+    "Coq.Lists.List",
+    "Coq.Reals.Reals",
+    "Coq.ZArith.ZArith",
 
-    "Ltac2.Ltac2",       "Ltac2.Message",   "Ltac2.Constr",
-    "Ltac2.Constructor", "Ltac2.Printf",
+    "Ltac2.Ltac2",
+    "Ltac2.Message",
+    "Ltac2.Constr",
+    "Ltac2.Constructor",
+    "Ltac2.Printf",
   ];
 
   private static void SanitizeImport(string import) {
-    List<string> tokens = [.. import.Split()];
+    List<string> tokens = [..import.Split()];
     if (tokens[^1][^1] != '.') {
       throw new ArgumentException("Import command does not end in period.");
     }

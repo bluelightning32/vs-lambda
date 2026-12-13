@@ -21,7 +21,8 @@ public enum PairState {
   PairedWithSource,
 }
 
-public struct NodeQueueItem(int propagationDistance, BlockPos pos, int nodeId) : IComparable<NodeQueueItem> {
+public struct NodeQueueItem(int propagationDistance, BlockPos pos, int nodeId)
+    : IComparable<NodeQueueItem> {
   public int PropagationDistance = propagationDistance;
   public BlockPos Pos = pos;
   public int NodeId = nodeId;
@@ -81,8 +82,7 @@ public class SourcePendingUpdates {
 public class Manager {
   readonly Dictionary<string, Type> _blockNodeTemplateClasses = [];
   public const int OccupiedPortsBitsPerFace = 3;
-  Dictionary<NodePos, SourcePendingUpdates> _pendingUpdates =
-      [];
+  Dictionary<NodePos, SourcePendingUpdates> _pendingUpdates = [];
 
   private readonly int _distanceIncrementVariance = 18;
 
@@ -90,7 +90,8 @@ public class Manager {
     get { return 1 + (_distanceIncrementVariance >> 1); }
   }
 
-  [SuppressMessage("Performance", "CA1822", Justification = "Conformity with MaxDistanceIncrement")]
+  [SuppressMessage("Performance", "CA1822",
+                   Justification = "Conformity with MaxDistanceIncrement")]
   public int MinDistanceIncrement {
     get { return 1; }
   }
@@ -136,7 +137,9 @@ public class Manager {
     _logger?.Debug(format, args);
   }
 
-  [SuppressMessage("Performance", "CA1822", Justification = "Conformity with IsPropagationDistanceTooHigh")]
+  [SuppressMessage("Performance", "CA1822",
+                   Justification =
+                       "Conformity with IsPropagationDistanceTooHigh")]
   public bool IsPropagationDistanceTooLow(int parent, int child) {
     return parent >= child;
   }
@@ -423,10 +426,8 @@ public class Manager {
                                                           int occupiedPorts,
                                                           int connectFaces) {
     List<NodeTemplate> nodeTemplates =
-        [.. properties["nodes"]?.AsObject<NodeTemplate[]>() ??
-            []];
-    PortOption[] ports = properties["ports"]?.AsObject<PortOption[]>() ??
-                         [];
+        [..properties["nodes"]?.AsObject<NodeTemplate[]>() ?? []];
+    PortOption[] ports = properties["ports"]?.AsObject<PortOption[]>() ?? [];
     foreach (var port in ports) {
       NodeTemplate node = new() { Network = NetworkType.Placeholder,
                                   Name = port.Name, Parent = port.Parent };
@@ -442,8 +443,7 @@ public class Manager {
           break;
         }
         if (dir == PortDirection.DirectOut) {
-          node.Edges =
-              [EdgeExtension.GetFaceCenter(portFace), Edge.Source];
+          node.Edges = [EdgeExtension.GetFaceCenter(portFace), Edge.Source];
           node.Network = port.Network;
           break;
         }
@@ -454,14 +454,14 @@ public class Manager {
       if (nodeTemplates.Count < 1) {
         nodeTemplates.Add(new() { Name = "default" });
       }
-      HashSet<Edge> connectedEdges = [.. nodeTemplates[0].Edges];
+      HashSet<Edge> connectedEdges = [..nodeTemplates[0].Edges];
       for (int i = 0; i < 6; ++i) {
         BlockFacing connectedFace = BlockFacing.ALLFACES[i];
         if ((connectFaces & (1 << i)) != 0) {
           connectedEdges.Add(EdgeExtension.GetFaceCenter(connectedFace));
         }
       }
-      nodeTemplates[0].Edges = [.. connectedEdges];
+      nodeTemplates[0].Edges = [..connectedEdges];
     }
     Type blockNodeType = _blockNodeTemplateClasses[properties["class"].AsString(
         "BlockNodeTemplate")];

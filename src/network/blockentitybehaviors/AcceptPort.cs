@@ -20,8 +20,7 @@ namespace Lambda.Network.BlockEntityBehaviors;
 public class PortConfiguration {
   [JsonProperty]
   public readonly PortOption[] Ports;
-  private readonly Dictionary<BlockFacing, PortOption> _faceIndex =
-      [];
+  private readonly Dictionary<BlockFacing, PortOption> _faceIndex = [];
   public IReadOnlyDictionary<BlockFacing, PortOption> FaceIndex {
     get { return _faceIndex; }
   }
@@ -37,7 +36,8 @@ public class PortConfiguration {
   }
 }
 
-public class AcceptPort(BlockEntity blockentity) : TokenEmitter(blockentity), IAcceptPort, IInventoryControl {
+public class AcceptPort(BlockEntity blockentity) : TokenEmitter
+(blockentity), IAcceptPort, IInventoryControl {
   // Each face uses 1 bit to indicate whether a port is present.
   private int _portedSides = 0;
   // Each face uses 3 bits to indicate which kind of port is present.
@@ -59,15 +59,14 @@ public class AcceptPort(BlockEntity blockentity) : TokenEmitter(blockentity), IA
     return configuration;
   }
 
-  static private BlockNodeTemplate ParseBlockNodeTemplate(IWorldAccessor world,
-                                                   JsonObject properties,
-                                                   int occupiedPorts) {
+  static private BlockNodeTemplate ParseBlockNodeTemplate(
+      IWorldAccessor world, JsonObject properties, int occupiedPorts) {
     return GetManager(world.Api).ParseBlockNodeTemplate(properties,
                                                         occupiedPorts, 0);
   }
 
-  protected override BlockNodeTemplate
-  ParseBlockNodeTemplate(IWorldAccessor world, JsonObject properties) {
+  protected override BlockNodeTemplate ParseBlockNodeTemplate(
+      IWorldAccessor world, JsonObject properties) {
     return ParseBlockNodeTemplate(world, properties, _occupiedPorts);
   }
 
@@ -146,18 +145,17 @@ public class AcceptPort(BlockEntity blockentity) : TokenEmitter(blockentity), IA
     key |= (inventoryFull ? 1ul : 0) << bits;
     ++bits;
     if (bits > 64) {
-      throw new Exception(
-          "Block has more than the max supported networks with texture overrides.");
+      throw new Exception("Block has more than the max supported networks " +
+                          "with texture overrides.");
     }
     return key;
   }
 
   public override object GetImmutableKey() { return GetKey(); }
 
-  protected virtual bool CanAcceptPort(PortOption option,
-                                       PortDirection direction,
-                                       BlockFacing face,
-                                       out string failureCode) {
+  protected virtual bool CanAcceptPort(
+      PortOption option, PortDirection direction, BlockFacing face,
+      out string failureCode) {
     if (!option.Directions.Contains(direction)) {
       failureCode = "wrongdirection";
       return false;

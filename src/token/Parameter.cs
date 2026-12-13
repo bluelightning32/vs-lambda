@@ -7,14 +7,14 @@ using Lambda.Network;
 namespace Lambda.Token;
 
 public class Parameter(NodePos pos, ConstructRoot construct,
-                 ParameterList parameters) : TermSource {
+                       ParameterList parameters)
+    : TermSource {
   public readonly NodePos Pos = pos;
   public override NodePos FirstBlock => Pos;
 
   public override IReadOnlyList<NodePos> Blocks => [Pos];
 
-  public override IReadOnlyList<NodePos> ScopeMatchConnectors =>
-      [];
+  public override IReadOnlyList<NodePos> ScopeMatchConnectors => [];
 
   private ConstructRoot _construct = construct;
   public override ConstructRoot Construct => _construct;
