@@ -105,16 +105,9 @@ public class CoreSystem : ModSystem {
     api.RegisterBlockBehaviorClass("MultiAttached",
                                    typeof(BlockBehaviors.MultiAttached));
     api.RegisterBlockBehaviorClass("Orient", typeof(BlockBehaviors.Orient));
-    api.RegisterBlockEntityClass("FunctionContainer",
-                                 typeof(BlockEntities.FunctionContainer));
-    api.RegisterBlockEntityClass("ApplicationJig",
-                                 typeof(BlockEntities.ApplicationJig));
-    api.RegisterBlockEntityClass("DestructionJig",
-                                 typeof(BlockEntities.DestructionJig));
-    api.RegisterBlockEntityClass("SingleTermContainer",
-                                 typeof(BlockEntities.SingleTermContainer));
-    api.RegisterBlockEntityClass("TermContainer",
-                                 typeof(BlockEntities.TermContainer));
+
+    RegisterBlockEntityClasses(api);
+
     api.RegisterBlockEntityBehaviorClass(
         "CacheMesh", typeof(BlockEntityBehaviors.CacheMesh));
     api.RegisterBlockEntityBehaviorClass(
@@ -122,6 +115,21 @@ public class CoreSystem : ModSystem {
     api.RegisterBlockEntityBehaviorClass(
         "SealedCharcoalPit", typeof(BlockEntityBehaviors.SealedCharcoalPit));
     api.RegisterItemClass("BlockReplacer", typeof(Items.BlockReplacer));
+  }
+
+  static private void RegisterBlockEntityClasses(ICoreAPI api) {
+    api.RegisterBlockEntityClass(nameof(BlockEntities.ApplicationJig),
+                                 typeof(BlockEntities.ApplicationJig));
+    api.RegisterBlockEntityClass(nameof(BlockEntities.BehaviorizedCharcoalPit),
+                                 typeof(BlockEntities.BehaviorizedCharcoalPit));
+    api.RegisterBlockEntityClass(nameof(BlockEntities.DestructionJig),
+                                 typeof(BlockEntities.DestructionJig));
+    api.RegisterBlockEntityClass(nameof(BlockEntities.FunctionContainer),
+                                 typeof(BlockEntities.FunctionContainer));
+    api.RegisterBlockEntityClass(nameof(BlockEntities.SingleTermContainer),
+                                 typeof(BlockEntities.SingleTermContainer));
+    api.RegisterBlockEntityClass(nameof(BlockEntities.TermContainer),
+                                 typeof(BlockEntities.TermContainer));
   }
 
   public override void StartClientSide(ICoreClientAPI api) {}

@@ -1,6 +1,11 @@
 [
   {
     side: "server",
+    file: "game:blocktypes/charcoalpit", op: "replace", path: "/entityClass",
+    value: "BehaviorizedCharcoalPit"
+  },
+  {
+    side: "server",
     file: "game:blocktypes/charcoalpit", op: "addmerge", path: "/entityBehaviors",
     value: [
       {
