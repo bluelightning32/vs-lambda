@@ -80,6 +80,13 @@ This mod is in early access. It is still missing the following features:
 
 ## Building
 
+This project includes storytest as a git submodule. After checking out the
+source code, verify that the storytest directory is non-empty. If it is empty,
+tell git to check out the submodules:
+```
+git submodule update --init --recursive
+```
+
 The `VINTAGE_STORY` environment variable must be set before loading the
 project. It should be set to the install location of Vintage Story (the
 directory that contains VintagestoryLib.dll).
