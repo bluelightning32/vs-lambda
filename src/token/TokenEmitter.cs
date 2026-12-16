@@ -578,6 +578,12 @@ public class TokenEmitter(NodeAccessor accessor) : IDisposable {
     HashSet<Token> ancestors = [];
     foreach (ConstructRoot c in _unreferencedRoots) {
       HashSet<Parameter> hashset = [];
+      // ancestors is a temporary variable for CollectConstructParameterParents.
+      // It starts out empty each time. CollectConstructParameterParents
+      // internally adds elements to the container and removes them again before
+      // returning. It is passed in to each CollectConstructParameterParents
+      // call to avoid reallocating the object.
+      Debug.Assert(ancestors.Count == 0);
       CollectConstructParameterParents(c, ancestors, cache, hashset);
       result[c] = hashset;
     }

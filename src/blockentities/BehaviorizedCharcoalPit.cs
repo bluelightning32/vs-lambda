@@ -15,9 +15,10 @@ public interface ICharcoalPitBehavior {
   /// Converts the pit into firewood
   /// </summary>
   /// <param name="pit">the pit getting converted</param>
-  /// <param name="pitEfficiency">the overall efficiency of the pit. The behavior can modify this to change the efficiency of subsequent behaviors and the default conversion.</param>
-  /// <returns>controls whether subsequent behaviors and the default conversion
-  /// should be called</returns>
+  /// <param name="pitEfficiency">the overall efficiency of the pit. The
+  /// behavior can modify this to change the efficiency of subsequent behaviors
+  /// and the default conversion.</param> <returns>controls whether subsequent
+  /// behaviors and the default conversion should be called</returns>
   public EnumHandling ConvertPit(BehaviorizedCharcoalPit pit,
                                  ref float pitEfficiency) {
     return EnumHandling.PassThrough;
@@ -38,7 +39,8 @@ public interface ICharcoalPitBehavior {
 }
 
 /// <summary>
-/// Replacement for BlockEntityCharcoalPit that calls behaviors for the charcoal pit logic.
+/// Replacement for BlockEntityCharcoalPit that calls behaviors for the charcoal
+/// pit logic.
 /// </summary>
 public class BehaviorizedCharcoalPit : BlockEntityCharcoalPit {
   protected override void ConvertPit() {

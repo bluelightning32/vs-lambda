@@ -50,7 +50,7 @@ public class SealedCharcoalPit(BlockEntity blockentity) : BlockEntityBehavior
                                  sealedBorderFaces / borderFaces;
     CoreSystem.GetInstance(Api).Mod.Logger.Debug(
         "Converting charcoal block at {0}. {1} out of {2} faces were sealed. " +
-        "Multiplying the pit efficiency by {3}",
+            "Multiplying the pit efficiency by {3}",
         Pos, sealedBorderFaces, borderFaces, efficiencyMult);
     pitEfficiency *= efficiencyMult;
     return EnumHandling.Handled;
@@ -66,7 +66,8 @@ public class SealedCharcoalPit(BlockEntity blockentity) : BlockEntityBehavior
         continue;
       }
       IWorldChunk chunk = Api.World.BlockAccessor.GetChunkAtBlockPos(consider);
-      if (pit.IsFirewoodPile(pos, consider, facing, chunk) || consider == pit.Pos) {
+      if (pit.IsFirewoodPile(pos, consider, facing, chunk) ||
+          consider == pit.Pos) {
         discoveredPiles.Add(consider);
         continue;
       }
