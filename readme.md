@@ -7,7 +7,7 @@ This is a [mod](https://mods.vintagestory.at/lambda) for the Vintage Story video
   The program is built by connecting more blocks to the function block, which
   act as a visual programming language that compiles into Coq.
 
-To learn how to play the mod after it is installed, see the [getting started guide](getting-started.md).
+To learn how to play the mod after it is installed, see the [getting started guide](docs/getting-started.md).
 
 ![Swap and solution](screenshots/swap-and-solution.png)
 
@@ -67,7 +67,7 @@ the rest of the computer.
 
 This mod is in early access. It is still missing the following features:
 1. A primitive destruct block to introduce the player to the concept of `match` without having to build a full match with cases in a function scope. The destruct block would also let the player unlock the rest of the constructor terms (most can only be accessed in creative mode).
-2. Handbook entries or maybe a wiki. For now, look at the [getting started guide](getting-started.md) to see how to use the application jig. If you're feeling adventurous, look up the inscription recipes in the source code, and try solving them in creative mode.
+2. Handbook entries or maybe a wiki. For now, look at the [getting started guide](docs/getting-started.md) to see how to use the application jig. If you're feeling adventurous, look up the inscription recipes in the source code, and try solving them in creative mode.
 3. Recipes to obtain the blocks to perform inscription crafting (can only be accessed in creative mode currently). The application jig blocks have recipes.
 5. Balanced inscription recipes.
 6. A few reward items (maybe a slightly more powerful axe?) to motivate the player to solve the puzzles.

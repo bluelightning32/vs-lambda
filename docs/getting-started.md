@@ -1,7 +1,7 @@
 This page explains how to play the mod after it is correctly installed. The
 client side does not need Coq installed. However, if you are running a server,
 or playing in single player mode, Coq must be installed, as explained on the
-[readme page](readme.md).
+[readme page](../readme.md).
 
 These are the items that are not solely involved with crafting terms:
 * Primitive term storage - a basket that can be crafted in the stone age and is big as a chest, but only holds terms.
@@ -41,7 +41,7 @@ This is the mod's early game form of crafting. Many of the term objects are
 functions, and the application jig allows combining them together to create new
 terms.
 
-![Application jig](screenshots/application-jig.png)
+![Application jig](../screenshots/application-jig.png)
 
 The screenshot above shows the application jig on the bottom. It is the main
 block used to perfom the function application. The jig is created with stones
@@ -107,7 +107,7 @@ provide a little bit of fruit satiety.
 The lambda tree can be found in the world near acacia trees. Its distinguishing
 features are its bluelish logs, and its upward curving branches.
 
-![lambda tree](screenshots/lambda-tree.png)
+![lambda tree](../screenshots/lambda-tree.png)
 
 Or instead of exploring to find it, its seed can be crafted from a walnut seed
 plus the term `(pair, S)`.
@@ -121,7 +121,7 @@ with the tree sap.
 
 ## Destruction jig
 
-![Destruction jig](screenshots/destruction-jig.png)
+![Destruction jig](../screenshots/destruction-jig.png)
 
 The destruction jig allows one to break apart terms into a constructor and its
 arguments. The input term must be an inductive type. The constructor is a very
@@ -176,7 +176,7 @@ available in creative mode. So until the recipes and full directions are
 complete, inscription crafting should be considered a preview feature for
 adventurous players.
 
-![Swap and solution](screenshots/swap-and-solution.png)
+![Swap and solution](../screenshots/swap-and-solution.png)
 
 The screenshot above shows solution for an inscription recipe that requires a
 `forall A B, A*B -> B*A` function. The input item for the inscription recipe
