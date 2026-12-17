@@ -12,16 +12,23 @@ Write for a reader who:
 - Has ~**3 years of .NET** experience.
 - Has ~**1 year of functional programming** experience.
 
-### Document Locations & Architecture
-- **Working design doc**: `/home/kyle/vintage_source/vs-lambda-doc/docs/lambda_design.md` (in the `doc/design-draft` git worktree so VS Code shows native Git diffs on every edit), symlinked into `/home/kyle/.gemini/antigravity/brain/11468331-d5a3-40f8-93cf-2f590f1a054f/lambda_design.md` (and `writing_guide.md`). In chat updates, always link to the `.gemini` symlink path so clicking it opens Antigravity's rendered Artifact viewer with `+ Comment`.
-- **Two strictly separated parts**:
-  1. **Main Document (User-Reviewed)**: High-level design prose covering how the mod currently works alongside planned changes (clearly marking current behavior vs. planned changes). Once mature, we will split this into a checked-in **Current Design** doc in the `vs-lambda` git repo (`docs/`) and a separate **Planned Changes** roadmap.
-  2. **Implementation Notes Appendix (Agent Reference)**: Placed at the end of `lambda_design.md`. Holds concrete source-code facts (files, classes, methods, data structures, edge cases) gathered from the codebase to prevent hallucinations. Source-code details stay out of the reviewed section by default; if you ask about specific class names or internals, I will promote only those relevant parts into the reviewed section. You do not need to review this appendix and will likely delete it from the final checked-in doc.
+### Workspace, Git Worktree, and Symlink Setup
+- **Canonical files**: `/home/kyle/vintage_source/vs-lambda-doc/docs/lambda_design.md` and `/home/kyle/vintage_source/vs-lambda-doc/docs/writing_guide.md` live in a dedicated git worktree (`doc/design-draft` branch) separate from the main `vs-lambda` code tree. This isolates doc edits from code changes, gives native VS Code Git diffs, and makes reverting unwanted edits trivial—so edit these files directly without hesitating to keep the working tree clean.
+- **Artifact symlinks**: Both files are symlinked into `/home/kyle/.gemini/antigravity/brain/11468331-d5a3-40f8-93cf-2f590f1a054f/` so Antigravity renders the Markdown and enables inline `+ Comment` review. In chat replies, **always link to the `.gemini` symlink paths** so clicking opens the rendered Artifact viewer.
+- **Two strictly separated parts inside `lambda_design.md`**:
+  1. **Main Document (User-Reviewed)**: High-level design prose covering how the mod currently works alongside planned changes (clearly marking current behavior vs. planned changes). Once mature, we will split this into a checked-in **Current Design** doc in `vs-lambda/docs/` and a separate **Planned Changes** roadmap.
+  2. **Implementation Notes Appendix (Agent Reference)**: Placed at the end of `lambda_design.md`. Holds concrete source-code facts (files, classes, methods, data structures, edge cases) gathered from the codebase to prevent hallucinations. Keep source-code details out of the reviewed section unless the user explicitly asks about class names or internals.
 
-### Prose & Structure Rules (Main Document)
-- **Progressive disclosure**: Open with big-picture purpose and overview, then build into deeper conceptual detail in later sections.
-- **Prose first**: Explain ideas in coherent, connected prose. Use bullet lists and tables sparingly.
-- **Paragraph craft**: Every sentence in a paragraph must belong together, and successive paragraphs in a section must build up a meaningful concept worth conveying.
+### Prose, Abstraction Level, and Capitalization Rules
+- **Progressive disclosure & section discipline**: Open with big-picture purpose and overview, then build into deeper detail in later sections. Match detail to the section's job: high-level sections explain *what* a mechanism accomplishes and *why* it exists, never step-by-step operating instructions or edge-case minutiae.
+- **Prose first & paragraph length**: Explain ideas in coherent, connected prose, using bullet lists and tables sparingly. Every sentence in a paragraph must belong together, and successive paragraphs must build up a meaningful concept. Cap paragraphs at roughly **3–5 sentences**; if a walked example runs longer, split setup from dataflow.
+- **Literal, third-person prose after the hook**: Reserve second-person ("you/your") for the opening hook paragraph only; use "the player" or system nouns everywhere else. Prefer precise literal verbs ("looking up a recipe", "loading into a jig") over conversational idioms that aren't literally true ("living in the handbook", "copying down a recipe") or weak verb+preposition phrases ("place together").
+- **Standard English capitalization**: Do **not** Title-Case defined technical terms or mod blocks/items mid-sentence. Common nouns—including defined terms like *contraption*, *conduit graph*, *term graph*, *application jig*, *function block*, *hard gate*, and *survival reward*—stay lowercase in running prose (bold or italicize on first introduction for emphasis). Capitalize only proper nouns (*Vintage Story*, *Rocq*, *Lean 4*), named historical/progression eras (*Stone Age*, *Copper Age*, *Bronze Age*, *Iron Age*, *Steel Age*, *Temporal Age*), exact UI button labels (*Inscribe*), and actual PascalCase code identifiers (`ExprNode`).
+
+### Terminology & Citation Rigor
+- **Search thoroughly for established terms first**: Before coining a custom name, actively research academic and industry literature (compilers, term-graph rewriting, type theory, security, game design). Do not take shortcuts: download primary sources and verify that (a) the quote literally contains the proposed term and (b) the source's domain assumptions match Lambda (e.g., typed vs. untyped lambda calculus).
+- **Cross-domain reinforcement vs. collision**: Evaluate existing meanings in adjacent domains (C#/.NET, Rocq/Lean, Vintage Story lore, factory mods). Borrow terms when the outside meaning *reinforces* the concept (e.g., *conduit*, *let-insertion*, *context*), and reject terms that *collide* confusingly (`IRNode` looking like a C# interface, `Extraction` colliding with Rocq/Lean code extraction, `Jonas Age` implying Jonas Falx's past era).
+- **Terminology table lifecycle**: Keep verified URLs and verbatim one-sentence quotes directly inside Section 3's table while terminology is still evolving so agents stay honest and grounded. Once the terminology stabilizes, we will convert the table into a clean definition-style bullet list focused on the accepted terms.
 
 ### Diagram Rules
 - Assume every diagram renders on an **8.5 × 11 in page with standard Google Docs margins** (~6.5 in wide) with **no text smaller than 12pt**. Avoid wide horizontal (`LR`) chains that shrink text to fit the page width; prefer compact vertical (`TD`) layouts when a diagram is warranted.
@@ -30,7 +37,7 @@ Write for a reader who:
 
 ### Review Cadence
 - **New sections**: Draft **1 to 5 pages** at a time, then pause for review.
-- **Follow-up revisions**: Keep edits targeted in response to your inline comments.
+- **Follow-up revisions**: Keep edits targeted in response to inline comments.
 
 ---
 
@@ -53,9 +60,9 @@ Studying your design docs for **Gourmand**, **Haven**, and **Restaurant** highli
 
 1. **Phase 1 (Complete)**: Study Gourmand/Haven/Restaurant style, read `notes.txt`/`readme.md`/`docs/getting-started.md`, survey `src/`/`test/`/`resources/`, research Lean 4/WASM/security, populate the Implementation Notes Appendix, and draft **Checkpoint 1** (Outline, Purpose & Background, Overview, and Proposed Terminology) in `docs/lambda_design.md`.
 2. **Phase 2 (Incremental Drafting — 1–5 pages per checkpoint)**: Draft each remaining section of `docs/lambda_design.md` one major topic at a time, pausing for review after each:
-   - **Checkpoint 2**: Routing Graph & Visual Block Language (current behavior + renames)
-   - **Checkpoint 3**: Compilation Pipeline & Targeted Error Attribution (current Term Graph→AST→Rocq pipeline + diagnostic improvements)
+   - **Checkpoint 2**: Conduit Graph & Visual Block Language *(drafted; awaiting review after Sections 1–3 wrap up)*
+   - **Checkpoint 3**: Compilation Pipeline & Targeted Error Attribution (current Term Graph→AST→Rocq pipeline, `ExprNode`/`TermInput` hierarchy, + diagnostic improvements)
    - **Checkpoint 4**: Proof Assistant Backend: Rocq vs. Lean 4, Portability (WASM / .NET), and Server Security
-   - **Checkpoint 5**: Game Design, Reward Taxonomy, Age-by-Age Progression Pacing, and Skill Balance
-   - **Checkpoint 6**: Missing Features & Future Roadmap (including optional vs. required-progression companion mod)
+   - **Checkpoint 5**: Game Design, Collectible & Gate Taxonomy, Age-by-Age Progression Pacing, and Skill Balance
+   - **Checkpoint 6**: Missing Features & Future Roadmap (including factory pipes, runnable control programs, mandatory-progression companion mod, and graded dependent type theory)
 3. **Phase 3 (Split & Check In)**: Split `docs/lambda_design.md` into a checked-in **Current Design** document in `vs-lambda/docs/` (removing the Implementation Notes Appendix) and a separate **Planned Changes** roadmap.
