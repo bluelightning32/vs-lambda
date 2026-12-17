@@ -110,9 +110,16 @@ dotnet build -c Debug
 
 ### Run unit tests
 
+On Windows, Linux, or macOS:
 ```
 dotnet test -c Debug --logger:"console;verbosity=detailed"
 ```
+
+On Linux/macOS (or Git Bash/WSL on Windows), you can alternatively use the wrapper script, which checks prerequisites and works inside sandboxes with a read-only `$HOME`:
+```
+./test.sh
+```
+Any extra arguments (such as `--filter ...` or `-e GRAPHVIZ=1`) are forwarded to `dotnet test`.
 
 ### Run unit tests with graphviz output
 
