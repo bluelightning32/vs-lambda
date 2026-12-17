@@ -10,8 +10,8 @@
 1. **Purpose & Background** *(drafted below)*
 2. **Overview** *(drafted below)*
 3. **Proposed Terminology** *(drafted below)*
-4. **Spatial Circuit & Visual Block Language** *(next checkpoint)* — How in-world blocks connect across typed channels, maintain single-source spanning trees, propagate scope styling, and represent functions, matches, and applications.
-5. **Compilation Pipeline & Targeted Error Attribution** *(planned)* — How the spatial circuit lowers into a Term DAG, runs free-variable analysis and let-insertion into an AST, emits proof-assistant code with a source map, and how to replace fragile error-message regexes with programmatic subexpression attribution.
+4. **Routing Graph & Visual Block Language** *(next checkpoint)* — How in-world blocks connect across typed channels (currently scopes, pattern matches, and term wires, extensible to future item/fluid pipes), maintain single-source spanning trees, propagate scope styling, and represent functions, matches, and applications.
+5. **Compilation Pipeline & Targeted Error Attribution** *(planned)* — How the routing graph lowers into a Term DAG, runs free-variable analysis and let-insertion into an AST, emits proof-assistant code with a source map, and how to replace fragile error-message regexes with programmatic subexpression attribution.
 6. **Proof Assistant Backend: Portability, Security, and Rocq vs. Lean 4** *(planned)* — Evaluating installation friction, Windows/macOS/Linux bundling (native vs. .NET ports vs. WASM-in-.NET), and multiplayer server security against arbitrary code/filesystem access.
 7. **Game Design, Progression Pacing, and Skill Balance** *(planned)* — Balancing Internal Enablers vs. Base-Game Payoffs across Vintage Story's ages, principled challenge/repetition modeling, and balancing non-programmer walkthroughs against programming skill expression.
 8. **Missing Features & Future Roadmap** *(planned)* — Remaining early-access gaps (survival recipes for inscription blocks, primitive destruct block, port type inspection, solution-block consumption, fixpoints, term-checking puzzles) and the far-off required-progression companion mod.
@@ -23,7 +23,7 @@
 
 Lambda is a Vintage Story mod that turns your workshop into a working computer. You collect values and functions—called **terms**—fit them together on stone jigs, and eventually wire up 3D logic contraptions out of blocks to transform ordinary items through **inscription**. Under the hood, a real mathematical proof assistant checks every contraption you build, so the crafting rules are not arbitrary game logic—they are genuine type theory you can hold in your hands.
 
-Most sandbox tech mods offer deep crafting trees, yet their rules are bespoke inventions. Even when a mod borrows terminology from mechanical or electrical engineering, the underlying mechanics are too simplified for real-world intuition to carry over. Building anything new means pausing play, opening the in-game handbook, and copying down a recipe that could never be deduced from first principles. Lambda plays by real rules instead: because its crafting system rests on actual functional programming, players who understand types and functions can deduce new crafting paths rather than looking everything up.
+Most sandbox tech mods offer deep crafting trees, yet their rules are bespoke inventions. Even when a mod borrows terminology from mechanical or electrical engineering, the underlying mechanics are too simplified for real-world intuition to carry over. Building anything new means pausing play, opening the in-game handbook, and looking up a recipe that could never be deduced from first principles. Lambda plays by real rules instead: because its crafting system rests on actual functional programming, players who understand types and functions can deduce new crafting paths rather than looking everything up.
 
 At the same time, Lambda is built for multiplayer servers where many players have never written a line of code. An official walkthrough provides a concrete, step-by-step recipe for every required item, so non-programmers can progress smoothly from start to finish. Meanwhile, players who know functional programming can put that knowledge to work right away: instead of following a single fixed recipe, they can combine whatever compatible terms they have into alternative solutions that reach the same goal faster. Keeping that skill expression genuinely rewarding without making the mod feel unfair or "programmers-only" is a core balancing goal.
 
@@ -48,13 +48,13 @@ In the mid-to-late game (currently a creative-mode preview), **visual inscriptio
 
 ### System Architecture at a Glance
 
-Behind those three mechanics sit three loosely coupled layers. All proof-assistant execution runs strictly on the server so game clients never need Rocq installed; only visual state, block labels, error messages, and error highlights sync back to the client.
+Behind those three mechanics sit three loosely coupled layers. The proof assistant runs only on the server, so game clients never need Rocq installed; only visual state, block labels, error messages, and error highlights sync back to the client.
 
 The **World Blocks & Gameplay Layer** owns the Vintage Story blocks, block entities, items, recipes, and dialogs. It handles player interactions, jig crafting, item rendering, and presenting error messages and block highlights in the world.
 
-The **Spatial Circuit Layer** *(currently called `network`)* tracks how adjacent inscription blocks connect across three independent channels—scopes, pattern-match attachments, and term wires. For each connected component, it maintains a single-source spanning tree so every block knows which construct owns it, what color tint to display, and how values flow across the layout.
+The **Routing Graph Layer** *(currently called `network`)* tracks how adjacent blocks connect across independent typed channels—currently scopes, pattern-match attachments, and term wires, and general enough to expand later to factory transport channels such as item and fluid pipes. For each connected component, it maintains a single-source spanning tree so every block knows which construct owns it, what color tint to display, and how values or resources flow across the layout.
 
-The **Compiler Pipeline & Proof Checker Layer** *(currently called `token`)* walks the spatial circuit starting at the Function Block, extracts an expression graph, resolves scoping and shared subexpressions, and emits sanitized proof-assistant code alongside a source map back to block positions. It runs the proof checker asynchronously on a background thread and maps any reported errors back onto the blocks in the world.
+The **Compiler Pipeline & Proof Checker Layer** *(currently called `token`)* walks the routing graph starting at the Function Block, extracts an expression graph, resolves scoping and shared subexpressions, and emits sanitized proof-assistant code alongside a source map back to block positions. It runs the proof checker asynchronously on a background thread and maps any reported errors back onto the blocks in the world.
 
 Four planned themes cut across these layers in the later sections of this document: adopting clearer compiler and game-design terminology, replacing brittle error-message regexes with programmatic subexpression error spans, evaluating a migration from Rocq to Lean 4 (potentially bundled portably via WebAssembly or .NET), and designing a complete, optional age-by-age progression curve from the Stone Age through the post-Steel late game.
 
@@ -62,27 +62,28 @@ Four planned themes cut across these layers in the later sections of this docume
 
 ## 3. Proposed Terminology
 
-Several names chosen during the original rush collide with unrelated concepts (such as "network" colliding with Vintage Story's client-server networking, or "token" colliding with lexical tokens in a compiler). Adopting standard compiler, functional-programming, and game-design terms makes both the design doc and future code much clearer.
+Several names chosen during the original rush collide with unrelated concepts (such as "network" colliding with Vintage Story's client-server networking, or "token" colliding with lexical tokens in a compiler). Adopting standard compiler, functional-programming, and game-design terms—paired with concise C#-idiomatic method and class names—makes both the design doc and future code much clearer.
 
-| Current Name / Gap | Proposed Term | Why This Term Fits Better |
-| --- | --- | --- |
-| **Network** (`Scope`, `Match`, `Term` networks) | **Spatial Circuit** (with **Scope**, **Match**, and **Term** **Channels**) | Avoids confusion with client-server networking and reflects that one block can participate in multiple independent wiring channels at once. |
-| **Token** / **Token Graph** | **IR Node** / **Term DAG** | In compilers, a *token* is a flat lexer unit, not an expression graph node. Calling the pre-lowering structure a **Term DAG** makes multi-parent sharing explicit. |
-| `Process` (`""` stage) | **Graph Extraction** | Clearly describes walking the spatial circuit to construct the Term DAG. |
-| `CollectConstructParameterParents` (`.parameters`) | **Free-Variable Analysis** | Standard lambda-calculus/compiler term for computing which enclosing parameters each subgraph references. |
-| `ScopeUnused` (`.unusedscoped`) | **Dangling-Term Anchoring** | Clarifies that unreferenced subgraphs are bound inside the deepest scope containing their free variables so they still get type-checked. |
-| `ScopeMultiuse` (`.scoped`) | **Let-Insertion** (or **DAG-to-AST Lowering**) | Standard compiler term for hoisting shared DAG nodes into `let`-bindings at their lowest common ancestor to produce a printable **AST**. |
-| `CoqEmitter` + `CoqSanitizer` | **Code Generator & Source Map** + **Syntax Sanitizer** | Separates target-code emission (and byte-offset-to-block tracking) from the security boundary and makes swapping Rocq for Lean 4 cleaner. |
-| Mod-only crafting items (hard vs. soft blockers) | **Internal Enablers** (*Hard Gates* and *Soft Accelerators*) | Distinguishes items that only advance Lambda's own tech tree, separating mandatory unlocks from optional convenience steps. |
-| Items that help vanilla survival | **Base-Game Payoffs** | Clearly separates rewards that improve standard Vintage Story gameplay (tools, storage, automation, resource finding) from internal crafting steps. |
-| Post-Steel late-game stage | **Jonas Age** | Matches established Vintage Story terminology for the late-game tier unlocked via Jonas parts (night vision mask, rift ward, glider, etc.). |
+| Current Name / Gap | Proposed Term (and Short Code Name) | Origin | Why This Term Fits Better |
+| --- | --- | --- | --- |
+| **Network** (`Scope`, `Match`, `Term` networks) | **Routing Graph** with typed **Channels** (`Scope`, `Match`, `Term`, plus future `Item`/`Fluid` pipes) | Coined for Lambda | Avoids confusion with client-server networking and generalizes cleanly beyond logic wires to future factory item/fluid transport pipes. |
+| **Token** / **Token Graph** | **Term DAG** / **`TermNode`** *(avoids `IRNode`, which looks like a C# interface)* | **DAG**: Industry-standard (compilers); `TermNode`: Coined for C# | In compilers, a *token* is a flat lexer unit, not an expression graph node. Calling the pre-lowering graph a **Term DAG** makes multi-parent sharing explicit while keeping the C# base class clearly non-interface. |
+| `Process` (`""` stage) | **Graph Extraction** (`Extract`) | Coined for Lambda | Clearly describes walking the routing graph to construct the Term DAG. |
+| `CollectConstructParameterParents` (`.parameters`) | **Free-Variable Analysis** (`FindFreeVars`) | Industry-standard (lambda calculus / compilers) | Standard term for computing which enclosing parameters each subgraph references, paired with a short verb for code. |
+| `ScopeUnused` (`.unusedscoped`) | **Dangling-Term Anchoring** (`AnchorUnused`) | Coined for Lambda | Clarifies that unreferenced subgraphs are bound inside the deepest scope containing their free variables so they still get type-checked. |
+| `ScopeMultiuse` (`.scoped`) | **Let-Insertion** (`InsertLets`) → **AST** | Industry-standard (functional compilers) | Standard term for hoisting shared DAG nodes into `let`-bindings at their lowest common ancestor to produce a printable Abstract Syntax Tree (**AST**). |
+| `CoqEmitter` | **Code Generator** (`CoqCodeGen`) + **Source Map** (`SourceMap`) *(planned split into two classes)* | Industry-standard (compilers / transpilers) | Separates backend-specific syntax printing from generic `(line, col) -> TermNode` offset tracking so Rocq and a future Lean 4 backend can share the same `SourceMap`. |
+| `CoqSanitizer` | **Syntax Sanitizer** (`CoqSanitizer`) | Industry-standard (security / compilers) | Clearly identifies the pre-execution allowlist gate that blocks dangerous commands and imports. |
+| Mod-only crafting items (hard vs. soft blockers) | **Internal Enablers** (*Hard Gates* and *Soft Gates / Accelerators*) | *Hard/Soft Gate*: Industry-standard (game design); *Internal Enablers*: Coined | Distinguishes items that only advance Lambda's own tech tree, separating mandatory unlocks from optional convenience steps. |
+| Items that help vanilla survival | **Base-Game Payoffs** | Coined for Lambda | Clearly separates rewards that improve standard Vintage Story gameplay (tools, storage, automation, resource finding) from internal crafting steps. |
+| Post-Steel late-game stage | **Jonas Age** | Vintage Story community term | Matches established Vintage Story terminology for the late-game tier unlocked via Jonas parts (night vision mask, rift ward, glider, etc.). |
 
 *(In subsequent sections of this working draft, we will use the proposed terms once we agree on them, while noting the existing code name on first reference where helpful.)*
 
 ---
 
-## 4. Spatial Circuit & Visual Block Language
-*(Planned for Checkpoint 2 — will cover multi-channel block connectivity, single-source spanning trees with distance-slack propagation, visual scope tinting, port placement, and how players compose functions, matches, cases, and applications in 3D.)*
+## 4. Routing Graph & Visual Block Language
+*(Planned for Checkpoint 2 — will cover multi-channel block connectivity (extensible to future item/fluid transport pipes), single-source spanning trees with distance-slack propagation, visual scope tinting, port placement, and how players compose functions, matches, cases, and applications in 3D.)*
 
 ---
 
@@ -107,7 +108,7 @@ Several names chosen during the original rush collide with unrelated concepts (s
 ---
 
 ## 8. Missing Features & Future Roadmap
-*(Planned for Checkpoint 6 — will cover remaining early-access items from `readme.md` such as survival recipes for inscription blocks, primitive destruct block, port type inspection, term-checking puzzles, fixpoints; future factory automation linking persistent puzzle layouts; the far-off companion mod making Lambda progression mandatory for vanilla milestones; and far-off research into **graded dependent type theory** to model linear crafting resources—such as copper nuggets, charcoal, and reusable tools like crucibles—directly as typed functions without allowing item duplication, noting open problems around error messages, modeling time as an input, and function reuse vs. termination checking.)*
+*(Planned for Checkpoint 6 — will cover remaining early-access items from `readme.md` such as survival recipes for inscription blocks, primitive destruct block, port type inspection, term-checking puzzles, fixpoints; future factory automation linking persistent puzzle layouts via item/fluid transport pipes built on the Routing Graph (plus weighing Vintage Story's native mechanical power vs. adding electricity); the far-off companion mod making Lambda progression mandatory for vanilla milestones; and far-off research into **graded dependent type theory** to model linear crafting resources—such as copper nuggets, charcoal, and reusable tools like crucibles—directly as typed functions without allowing item duplication, noting open problems around error messages, modeling time as an input, and function reuse vs. termination checking.)*
 
 ---
 

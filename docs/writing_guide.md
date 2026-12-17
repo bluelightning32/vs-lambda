@@ -13,7 +13,7 @@ Write for a reader who:
 - Has ~**1 year of functional programming** experience.
 
 ### Document Locations & Architecture
-- **Working design doc**: `/home/kyle/vintage_source/vs-lambda-doc/docs/lambda_design.md` (in the `doc/design-draft` git worktree so VS Code shows native Git diffs on every edit).
+- **Working design doc**: `/home/kyle/vintage_source/vs-lambda-doc/docs/lambda_design.md` (in the `doc/design-draft` git worktree so VS Code shows native Git diffs on every edit), symlinked into `/home/kyle/.gemini/antigravity/brain/11468331-d5a3-40f8-93cf-2f590f1a054f/lambda_design.md` (and `writing_guide.md`). In chat updates, always link to the `.gemini` symlink path so clicking it opens Antigravity's rendered Artifact viewer with `+ Comment`.
 - **Two strictly separated parts**:
   1. **Main Document (User-Reviewed)**: High-level design prose covering how the mod currently works alongside planned changes (clearly marking current behavior vs. planned changes). Once mature, we will split this into a checked-in **Current Design** doc in the `vs-lambda` git repo (`docs/`) and a separate **Planned Changes** roadmap.
   2. **Implementation Notes Appendix (Agent Reference)**: Placed at the end of `lambda_design.md`. Holds concrete source-code facts (files, classes, methods, data structures, edge cases) gathered from the codebase to prevent hallucinations. Source-code details stay out of the reviewed section by default; if you ask about specific class names or internals, I will promote only those relevant parts into the reviewed section. You do not need to review this appendix and will likely delete it from the final checked-in doc.
@@ -53,7 +53,7 @@ Studying your design docs for **Gourmand**, **Haven**, and **Restaurant** highli
 
 1. **Phase 1 (Complete)**: Study Gourmand/Haven/Restaurant style, read `notes.txt`/`readme.md`/`docs/getting-started.md`, survey `src/`/`test/`/`resources/`, research Lean 4/WASM/security, populate the Implementation Notes Appendix, and draft **Checkpoint 1** (Outline, Purpose & Background, Overview, and Proposed Terminology) in `docs/lambda_design.md`.
 2. **Phase 2 (Incremental Drafting — 1–5 pages per checkpoint)**: Draft each remaining section of `docs/lambda_design.md` one major topic at a time, pausing for review after each:
-   - **Checkpoint 2**: Spatial Circuit & Visual Block Language (current behavior + renames)
+   - **Checkpoint 2**: Routing Graph & Visual Block Language (current behavior + renames)
    - **Checkpoint 3**: Compilation Pipeline & Targeted Error Attribution (current DAG→AST→Rocq pipeline + diagnostic improvements)
    - **Checkpoint 4**: Proof Assistant Backend: Rocq vs. Lean 4, Portability (WASM / .NET), and Server Security
    - **Checkpoint 5**: Game Design, Reward Taxonomy, Age-by-Age Progression Pacing, and Skill Balance
