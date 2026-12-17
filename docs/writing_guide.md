@@ -54,7 +54,7 @@ Studying your design docs for **Gourmand**, **Haven**, and **Restaurant** highli
 1. **Phase 1 (Complete)**: Study Gourmand/Haven/Restaurant style, read `notes.txt`/`readme.md`/`docs/getting-started.md`, survey `src/`/`test/`/`resources/`, research Lean 4/WASM/security, populate the Implementation Notes Appendix, and draft **Checkpoint 1** (Outline, Purpose & Background, Overview, and Proposed Terminology) in `docs/lambda_design.md`.
 2. **Phase 2 (Incremental Drafting — 1–5 pages per checkpoint)**: Draft each remaining section of `docs/lambda_design.md` one major topic at a time, pausing for review after each:
    - **Checkpoint 2**: Routing Graph & Visual Block Language (current behavior + renames)
-   - **Checkpoint 3**: Compilation Pipeline & Targeted Error Attribution (current DAG→AST→Rocq pipeline + diagnostic improvements)
+   - **Checkpoint 3**: Compilation Pipeline & Targeted Error Attribution (current Term Graph→AST→Rocq pipeline + diagnostic improvements)
    - **Checkpoint 4**: Proof Assistant Backend: Rocq vs. Lean 4, Portability (WASM / .NET), and Server Security
    - **Checkpoint 5**: Game Design, Reward Taxonomy, Age-by-Age Progression Pacing, and Skill Balance
    - **Checkpoint 6**: Missing Features & Future Roadmap (including optional vs. required-progression companion mod)
