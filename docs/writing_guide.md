@@ -21,6 +21,7 @@ Write for a reader who:
 
 ### Prose, Abstraction Level, and Capitalization Rules
 - **Progressive disclosure & section discipline**: Open with big-picture purpose and overview, then build into deeper detail in later sections. Match detail to the section's job: high-level sections explain *what* a mechanism accomplishes and *why* it exists, never step-by-step operating instructions or edge-case minutiae.
+- **Short sentences & gradual concept buildup**: Favor short, single-thought sentences (typically **12–22 words**; split 35+ word semicolon, colon, or em-dash chains into separate sentences with periods). Introduce **one unfamiliar concept at a time**, showing what the player physically builds or sees before explaining the underlying data structure or invariant—matching the calm, step-by-step pacing of Gourmand, Haven, and Restaurant.
 - **Prose first & paragraph length**: Explain ideas in coherent, connected prose, using bullet lists and tables sparingly. Every sentence in a paragraph must belong together, and successive paragraphs must build up a meaningful concept. Cap paragraphs at roughly **3–5 sentences**; if a walked example runs longer, split setup from dataflow.
 - **Literal, third-person prose after the hook**: Reserve second-person ("you/your") for the opening hook paragraph only; use "the player" or system nouns everywhere else. Prefer precise literal verbs ("looking up a recipe", "loading into a jig") over conversational idioms that aren't literally true ("living in the handbook", "copying down a recipe") or weak verb+preposition phrases ("place together").
 - **Standard English capitalization**: Do **not** Title-Case defined technical terms or mod blocks/items mid-sentence. Common nouns—including defined terms like *contraption*, *conduit graph*, *term graph*, *application jig*, *function block*, *hard gate*, and *survival reward*—stay lowercase in running prose (bold or italicize on first introduction for emphasis). Capitalize only proper nouns (*Vintage Story*, *Rocq*, *Lean 4*), named historical/progression eras (*Stone Age*, *Copper Age*, *Bronze Age*, *Iron Age*, *Steel Age*, *Temporal Age*), exact UI button labels (*Inscribe*), and actual PascalCase code identifiers (`ExprNode`).
@@ -36,8 +37,8 @@ Write for a reader who:
 - Only add a diagram when it clarifies a relationship or flow better than prose.
 
 ### Review Cadence
-- **New sections**: Draft **1 to 5 pages** at a time, then pause for review.
-- **Follow-up revisions**: Keep edits targeted in response to inline comments.
+- **New sections**: Draft **1 to 5 pages** at a time, then pause for review. Do not advance to drafting brand-new chapters until the user asks to move forward.
+- **Revisions & cross-cutting updates**: When revising based on comments, propagate agreed terminology, capitalization, and style rules consistently across the entire document, and feel free to proactively polish already-drafted sections the user has not reviewed yet (Git diffs in `vs-lambda-doc` make every edit easy to inspect or revert).
 
 ---
 
