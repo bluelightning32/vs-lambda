@@ -91,61 +91,86 @@ Several names chosen during the original rush collide with unrelated concepts (s
 
 ## 4. Block Language & Conduit Graph
 
-Late-game inscription asks the player to build a physical 3D function in the world. Rather than opening an in-game text editor, Lambda defines a **block language** in the tradition of Scratch, Blockly, and MIT App Inventor. Whereas those 2D block languages snap graphical blocks together on a canvas, Lambda wires 3D blocks and ports together in the world. Each physical program built in the world using that block language is a **contraption**.
+Late-game inscription asks the player to build a physical function in the world. Rather than opening an in-game text editor, Lambda defines a **block language** in the tradition of Scratch, Blockly, and MIT App Inventor. Players place and wire 3D blocks and ports together in the world, and each finished build is a **contraption**. The next subsection introduces the block language through flat 2D diagrams, followed by how those symbols map onto 3D blocks in the world.
 
-Vintage Story stores the world as independent blocks on a 3D grid, with no built-in notion of multi-block wiring or lexical scopes. If Lambda only needed connectivity when the player clicked *Inscribe*, the compiler could scan neighboring blocks on demand. However, players assemble and debug contraptions one block at a time.
+### 4.1 How Blocks Represent a Program
 
-As each block is placed, the game tints scope frames immediately so the player can see which function or branch owns that block. It also rejects invalid connections immediately—such as wiring two outputs together—before the player builds a larger structure around a mistake. To support that live feedback, Lambda maintains an incremental connectivity layer called the **conduit graph** (currently named the "network" subsystem). When the player clicks *Inscribe*, the compiler reads this validated conduit graph instead of scanning raw world coordinates.
+To see how connected blocks form a computer program, consider the polymorphic identity function `forall A, A -> A`, which takes a type `A` and a value `x` of type `A` and returns `x`. Every inscription contraption begins with a **function** tile holding an inscribable recipe item, which sets that target type signature. Starting from the function tile, a closed loop of **scope** tiles outlines the function's lexical scope.
 
-### 4.1 The Block Language
+Inputs and outputs cross that scope boundary through directional **ports** placed along the frame. Parameter ports introduce the function's bound inputs—here `A` and `x`—and emit them onto wires inside the scope. Because tiles carry no textual variable names, each scope sorts its parameter ports geometrically **left-to-right, then top-to-bottom**. A single result port on the frame collects the return expression, so running a **wire** from the `x` parameter port to the result port completes `fun A x => x`.
 
-Every inscription contraption begins with a **function block**. Placing an inscribable item inside it displays the recipe's required function type on a top label. Starting from that block, the player builds a connected frame of slab-shaped **scope blocks** and **scope corners** to outline the function's lexical scope.
+> [!NOTE]
+> **2D Diagram Placeholder — Polymorphic Identity (`forall A, A -> A`)**: Replace this placeholder once the 2D diagram renderer (designed in `docs/diagram_tool_design.md`) is implemented. Render the following top-down 2D schematic (two parameter ports `A` and `x` on the top scope wall, with `x` wired to the result port on the right wall while `A` stays unwired):
+> ```text
+> @: puzzle "forall A, A -> A"
+> ---
+> /*   A x  */
+> #@#i#i##
+> #    + #
+> #    ++o
+> ########
+> ```
 
-Instead of providing separate block variants for every input and output orientation, Lambda uses flat **out ports** and **in ports** attached onto block faces like Vintage Story decor. Attaching an out port onto a function's scope frame creates a parameter that emits a value into the contraption. Attaching an in port onto that frame creates the result port where the function's return value must arrive.
+Additional constructs transform values rather than passing an input directly to the output. **Wires** can branch from one output port to feed multiple consumers, and a **wire-crossing** icon lets two perpendicular wires cross paths on a 2D diagram without connecting, like a crossover in an electronic schematic. Inside a scope, **application** tiles apply a function (the *applicand*) to an argument through input ports and emit the result from an output port.
 
-Because blocks do not use textual variable names, parameter order comes entirely from geometry. Each scope sorts its parameter ports **left-to-right, then top-to-bottom** relative to the front face of the block that owns the scope. Players can arrange parameters across one or more rows on a scope wall and read them in order like lines of text.
+Each application tile also has an inventory slot that holds a term item as a constant. With no input ports attached, it acts as a pure constant and outputs its stored item directly. With one input port attached, the stored item supplies whichever input—applicand or argument—is left unwired.
 
-**Wires** connect out ports to in ports to carry terms across space. Those pieces alone suffice to build the polymorphic identity function `forall A, A -> A`. Its blue scope frame holds two parameter out ports—`A` on the left and `x : A` on the right—plus one result in port. A wire connects the `x` parameter port directly to the result port, leaving `A` unwired.
+To inspect inductive values such as pairs, sums, or lists, a wire feeds the value into a **match** tile's input port, and the chosen branch's result emerges from its output port. One or more **case** tiles attach to the match tile to define its branches. Placing a constructor item (such as `pair`, `inl`, or `inr`) inside a case tile selects that constructor and starts an inner scope frame whose parameter ports bind the constructor's fields and whose result port returns that branch's expression.
 
-To transform values rather than returning an input unchanged, **application blocks** apply functions to arguments inside a scope. An application block can receive both the function (the *applicand*) and its argument through attached in ports, emitting the result from an out port. It also provides an inventory slot that holds a term item as a constant. With no input ports attached, the block outputs its stored item directly, and with one input port attached, the stored item supplies whichever input is not wired in.
+Two constructs support explicit dependent types when needed. A **forall** tile opens its own scope to build a dependent function type (`forall x : A, B`) rather than a value expression. A **match input and return type** tile (shortened to **match-in**) attaches to a match tile to supply an explicit dependent `in ... return ...` type annotation when the proof assistant cannot infer a match's return type automatically.
 
-To deconstruct inductive values such as pairs, sums, or lists, a wire feeds the value into a **match block**. One or more **case blocks** attach to that match block to handle each constructor branch. Placing a constructor item (such as `pair`) inside a case block selects that branch and starts an inner scope frame of its own. Out ports on that inner frame bind the constructor's fields, while an in port returns the branch result through the match block.
+The swap puzzle `forall A B, A * B -> B * A` (currently shown as a 3D screenshot in [swap-and-solution.png](file:///home/kyle/vintage_source/vs-lambda/screenshots/swap-and-solution.png)) combines these constructs in a nested build. Its outer blue function scope binds three parameters from left to right—`A`, `B`, and `ab : A * B`—and routes `ab` into a match tile whose output feeds the outer result port. Attached to that match tile is a case tile holding the `pair` constructor, which opens an orange inner scope binding the pair's first and second elements.
 
-Two additional blocks support dependent types. A **forall block** starts its own scope to construct dependent function types (`forall x : A, B`) when a puzzle requires returning a type expression. A **match input and return type block** (shortened to **match-in**) attaches to a match block to provide an explicit dependent `in ... return ...` clause when the proof assistant cannot infer a match's return type automatically.
+Inside that orange scope, two chained application tiles apply the curried `pair` constructor in reverse order. Because the second element must reach the first application tile while the first element crosses over to the second application tile, their two wires cross through a wire-crossing icon without connecting. The second application tile emits the rebuilt `B * A` pair into the case scope's result port, returning it through the match tile as the function's output.
 
-The swap puzzle `forall A B, A * B -> B * A` (shown in [swap-and-solution.png](file:///home/kyle/vintage_source/vs-lambda/screenshots/swap-and-solution.png)) illustrates how these constructs combine. Placing the recipe item into the function block displays that target signature on top and tints its outer scope frame blue. Along the blue frame sit three parameter out ports—binding `A`, `B`, and `ab : A * B` from left to right—alongside one result in port.
+> [!NOTE]
+> **2D Diagram Placeholder — Pair Swap (`forall A B, A * B -> B * A`)**: Replace this placeholder (and retire the 3D screenshot reference above if desired) once the 2D diagram renderer in `docs/diagram_tool_design.md` is built. Render the following top-down 2D schematic, showing the outer blue function scope, the `M` match block attached to the `pair` case block `c` with its orange inner scope, the non-connecting wire crossing `%` swapping the two pair fields, and the two curried `A` application blocks fed by the `pair` constant `p`:
+> ```text
+> @: puzzle "forall A B, A * B -> B * A"
+> c: case "pair"
+> p: const "pair"
+> ---
+> /*   A B ab            */
+> #@#i#i#i############
+> #      +           #
+> #      +M++++++++++o
+> #       c#i###i### #
+> #       # +   +  # #
+> #       # +++ +  # #
+> #       #   + +  # #
+> #       # ++%++  # #
+> #       # + +    # #
+> #       #pA+A++++o #
+> #       ########## #
+> #                  #
+> ####################
+> ```
 
-A wire carries `ab` from the third parameter port into a match block. Attached to that match block is a case block holding the `pair` constructor item, which starts an orange inner scope frame. Two out ports on the orange frame bind the pair's first and second elements, and an inner in port collects the branch result.
+### 4.2 From 2D Diagrams to 3D Blocks and the Conduit Graph
 
-Inside the orange scope, two chained application blocks rebuild the curried `pair` constructor with its arguments reversed. The first application block holds `pair` in its slot, receives the second element on its argument port, and outputs a partially applied function. A wire feeds that output into the applicand port of the second application block, which takes the first element as its argument. Its output has type `B * A` and travels back through the case and match blocks to the function's result port.
+In the 3D Vintage Story world, each 2D diagram icon maps onto placed blocks and face attachments. Construct blocks display their slotted item or type signature on a top label, scope frames are built from slab-shaped **scope blocks** and **scope corners**, and **ports** attach flat onto block faces like Vintage Story decor. There is no dedicated wire-crossing block in 3D. Whenever a 2D diagram shows a wire-crossing icon, the player routes one **wire** over or around the other in the third dimension.
 
-### 4.2 Typed Channels and Multi-Point Block Faces
+Vintage Story already connects certain adjacent blocks into larger assemblies: fixed cuboid multiblocks forward interactions to a controller block, and mechanical power networks link windmills, axles, and gears across neighboring blocks. Lambda provides a comparable spatial connectivity layer—called the **conduit graph** (currently named the "network" subsystem)—tailored to nested lexical scopes and typed signal wires.
 
-In the swap contraption, three distinct kinds of block-to-block connections coexist in adjacent blocks. Scope frames link blocks to their owning function or case block. Case blocks link structurally to their parent match block. Wires carry term values from outputs to inputs.
+The conduit graph is responsible for two tasks. First, as the player places or breaks blocks one at a time, it drives immediate build-time feedback: tinting connected scope blocks with their owner's color, adjusting wire arms, and blocking invalid placements before a larger structure is built around a wiring mistake. Second, it maintains the validated connectivity graph that the compiler reads directly when the player clicks *Inscribe*.
 
-If every block participated in a single shared connectivity graph, touching blocks of different kinds would short-circuit one another, forcing players to leave empty air gaps throughout a build. Instead, the conduit graph separates connections into independent **channels**: **scope**, **match**, and **term**. Two adjacent blocks connect only where they expose the same channel on touching faces.
+That build-time feedback keeps nested contraptions readable in the world. Each scope-owning block type—**function**, **case**, **forall**, and **match-in**—propagates its own color tint along its scope frame, so an orange case scope stands out clearly inside a blue function scope and any unlinked block remains untinted. Likewise, placing a wire automatically links its arms to compatible neighboring term faces while skipping any neighbor that would create a source conflict, and breaking a neighbor prunes the removed arm immediately.
+
+### 4.3 Typed Channels and Multi-Point Block Faces
+
+In a contraption like swap, three distinct kinds of block-to-block connections sit adjacent to one another: scope frames, match-to-case links, and term wires. If every block participated in a single shared connectivity graph, touching blocks of different kinds would short-circuit one another, forcing players to leave empty air gaps throughout a build. Instead, the conduit graph separates connections into independent **channels** (**scope**, **match**, and **term**), and adjacent blocks connect only where they expose the same channel on touching faces.
 
 A single block can participate in multiple channels simultaneously. For instance, a scope block carries a scope outline while also forwarding the match channel internally. In a multi-branch match (such as handling both `inl` and `inr` on a sum type), only the first case block needs to touch the match block directly. Additional case blocks placed further along the scope frame still reach the match block over the match channel while opening their own separate inner scopes.
 
-Even with separate channels, whole-face connections are too coarse for nested scopes. In the swap build, the orange case scope sits directly inside the blue function scope, and a **double-sided scope** block can even pack two opposing scope slabs into a single block space. If the scope channel connected across entire faces, neighboring scopes would merge whenever they touched.
+Even with separate channels, whole-face connections are too coarse for nested scopes. In the swap build, the orange case scope sits directly inside the blue function scope, and a **double-sided scope** block can pack two opposing scope slabs into a single block space. Lambda keeps touching scopes separate by dividing each of a block's six faces into five contact points: one **face center** and four **border edges** (up, down, left, right). Wires, ports, and match links connect through face centers, while slab-shaped scope blocks connect only along matching border edges, allowing nested scopes to sit adjacent—or share a double-sided scope block—without merging.
 
-To prevent that, Lambda divides each of a block's six faces into five contact points: one **face center** and four **border edges** (up, down, left, right). Term wires, ports, and match links connect through face centers. Slab-shaped scope blocks connect only along the border edges where their slabs meet, matching opposite edges symmetrically across touching faces. Two nested scopes can therefore sit adjacent to each other—or share a double-sided scope block—without merging.
+### 4.4 Single-Source Spanning Trees and Online Propagation
 
-### 4.3 Visual Tinting and Auto-Connecting Wires
+Every connected component on a channel obeys one invariant: it may have **at most one source**. A function or case block is the source of its scope channel, a match block is the source of its match channel, and an output port is the source of its term channel. Whenever placing a block or port would bridge two different sources on the same channel, placement is rejected immediately so ambiguous wiring cannot exist when the player later clicks *Inscribe*.
 
-When a contraption nests cases inside functions, color tinting shows the player which scope owns each block. Each scope-owning block type—**function**, **case**, **forall**, and **match-in**—propagates its own color tint along its scope channel. Connected blocks render with that scope's color, so an orange case frame is clearly distinct inside a blue function frame. Any uncolored scope block (or a case block displaying its disconnected texture) makes a wiring gap immediately visible.
+Because the conduit graph must validate placements and update scope tinting as each block is edited—rather than producing a one-shot result only when *Inscribe* is clicked—it uses an incremental **online algorithm**. Each source maintains a directed **spanning tree** over its connected nodes, recording each node's owning source, upstream parent direction, and an integer **propagation distance** that increases by 10 per hop by default. Any child distance between 1 and 19 above its parent remains valid. That slack band absorbs local edits (such as adding a shortcut across a loop) within one or two hops instead of cascading distance updates across the entire contraption.
 
-Wires manage their arm connections automatically as the player builds. Placing a wire links it to compatible neighboring term-channel faces while skipping any neighbor that would create a source conflict. Breaking a wire or an adjacent port prunes the removed arm so the visible wire shape always matches the live conduit graph.
-
-### 4.4 Single-Source Spanning Trees and Incremental Propagation
-
-Every connected component on a channel obeys one invariant: it may have **at most one source**. A function or case block is the source of its scope channel, a match block is the source of its match channel, and an out port is the source of its term channel. Whenever placing a block or port would bridge two different sources on the same channel, placement is rejected immediately. Enforcing this invariant at placement time prevents ambiguous wiring before the player ever clicks *Inscribe*.
-
-To enforce that rule locally, the conduit graph maintains a directed **spanning tree** rooted at each source. Each connected node tracks its owning source, its upstream parent direction, and an integer **propagation distance** that increases by 10 per hop by default. Rather than requiring every step to equal 10 exactly, any child distance between 1 and 19 above its parent remains valid. That slack absorbs small local edits—such as adding a shortcut across a loop—within one or two hops instead of cascading distance updates across the entire contraption.
-
-Removing a block requires handling loops in wires or scope frames. Neighbors that depended on the removed block are temporarily marked disconnected, while still-connected neighbors around the gap are queued to expand first. If an alternate route around a loop exists, propagation reaches the orphaned nodes from the other side and heals their upstream links. Only after all alternate paths have finished expanding are any still-unreachable nodes cleared back to an unowned, uncolored state.
-
-All conduit propagation runs on the server, while clients receive synced state for rendering and tooltips. Rather than traversing an entire graph synchronously during block placement, the server advances pending propagation steps incrementally across main-thread ticks.
+Removing a block requires healing loops in wires or scope frames. Neighbors that depended on the removed block are temporarily marked disconnected while still-connected neighbors around the gap expand first. If an alternate route around a loop exists, propagation reaches the orphaned nodes from the other side and repairs their upstream links, and any nodes still unreachable once expansion finishes are cleared back to an unowned, uncolored state. All propagation runs on the server and advances incrementally across main-thread ticks, syncing visual state to clients.
 
 ### 4.5 Planned Extensions
 
@@ -155,11 +180,11 @@ Under the planned *at-most-one-term-out* rule (Section 7), players will run usef
 
 ### 4.6 Alternatives Considered
 
-#### ~~Recomputing the whole conduit graph on every block edit~~
-Running a fresh breadth-first search from scratch whenever a player places or breaks a block would avoid storing upstream links, distance slack, and deferred disconnection checks.
+#### ~~One-shot scan at Inscribe time or full recomputation on every edit~~
+Scanning connected blocks from scratch only when *Inscribe* is clicked would eliminate persistent spanning trees, while running a full breadth-first search on every block edit would avoid distance slack and deferred loop-healing checks.
 
-- **Pros**: Simpler propagation logic with no incremental update state to maintain.
-- **Cons**: Breaking one block in a large contraption—or a future base-wide pipe network—would trigger a synchronous traversal on the server's main thread. That risks multiplayer tick spikes and removes the ability to single-step propagation in debug mode when diagnosing edge cases.
+- **Pros**: Simpler graph traversal with no incremental spanning-tree state to maintain.
+- **Cons**: Waiting until *Inscribe* would leave scopes untinted while building and allow short-circuits to go unnoticed until the contraption was finished, whereas recomputing the entire component synchronously on every edit risks server tick spikes on large contraptions or future pipe networks.
 
 #### ~~One channel per block across full faces~~
 Limiting each block to a single channel and connecting across whole faces would eliminate per-face border edges and multi-channel blocks.
