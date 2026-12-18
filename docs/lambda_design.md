@@ -100,15 +100,17 @@ To see how connected blocks form a computer program, consider the polymorphic id
 Inputs and outputs cross that scope boundary through directional **ports** placed along the frame. Parameter ports introduce the function's bound inputs—here `A` and `x`—and emit them onto wires inside the scope. Because tiles carry no textual variable names, each scope sorts its parameter ports geometrically **left-to-right, then top-to-bottom**. A single result port on the frame collects the return expression, so running a **wire** from the `x` parameter port to the result port completes `fun A x => x`.
 
 > [!NOTE]
-> **2D Diagram Placeholder — Polymorphic Identity (`forall A, A -> A`)**: Replace this placeholder once the 2D diagram renderer (designed in `docs/diagram_tool_design.md`) is implemented. Render the following top-down 2D schematic (two parameter ports `A` and `x` on the top scope wall, with `x` wired to the result port on the right wall while `A` stays unwired):
+> **2D Diagram Placeholder — Polymorphic Identity (`forall A, A -> A`)**: Replace this placeholder once the 2D diagram renderer (designed in `docs/diagram_tool_design.md`) is implemented. Render the following top-down 2D contraption (two parameter ports `A` and `x` on the top scope wall, with `x` wired to the result port on the right wall while `A` stays unwired):
 > ```text
+> <!-- lambda-diagram: identity
 > @: puzzle "forall A, A -> A"
 > ---
-> /*   A x  */
+> /* A x */
 > #@#i#i##
 > #    + #
 > #    ++o
 > ########
+> -->
 > ```
 
 Additional constructs transform values rather than passing an input directly to the output. **Wires** can branch from one output port to feed multiple consumers, and a **wire-crossing** icon lets two perpendicular wires cross paths on a 2D diagram without connecting, like a crossover in an electronic schematic. Inside a scope, **application** tiles apply a function (the *applicand*) to an argument through input ports and emit the result from an output port.
@@ -124,26 +126,29 @@ The swap puzzle `forall A B, A * B -> B * A` (currently shown as a 3D screenshot
 Inside that orange scope, two chained application tiles apply the curried `pair` constructor in reverse order. Because the second element must reach the first application tile while the first element crosses over to the second application tile, their two wires cross through a wire-crossing icon without connecting. The second application tile emits the rebuilt `B * A` pair into the case scope's result port, returning it through the match tile as the function's output.
 
 > [!NOTE]
-> **2D Diagram Placeholder — Pair Swap (`forall A B, A * B -> B * A`)**: Replace this placeholder (and retire the 3D screenshot reference above if desired) once the 2D diagram renderer in `docs/diagram_tool_design.md` is built. Render the following top-down 2D schematic, showing the outer blue function scope, the `M` match block attached to the `pair` case block `c` with its orange inner scope, the non-connecting wire crossing `%` swapping the two pair fields, and the two curried `A` application blocks fed by the `pair` constant `p`:
+> **2D Diagram Placeholder — Pair Swap (`forall A B, A * B -> B * A`)**: Replace this placeholder (and retire the 3D screenshot reference above if desired) once the 2D diagram renderer in `docs/diagram_tool_design.md` is built. Render the following top-down 2D contraption, showing the outer blue function scope, the `M` match block attached to the `pair` case block `c` with its orange inner scope, the non-connecting wire crossing `%` swapping the two pair fields, and the two curried `A` application blocks fed by the `pair` constant `p`:
 > ```text
+> <!-- lambda-diagram: swap
 > @: puzzle "forall A B, A * B -> B * A"
-> c: case "pair"
-> p: const "pair"
+> c: case "pair" hover="Case branch matching the pair constructor"
+> p: const "pair" hover="Constant block outputting pair"
 > ---
-> /*   A B ab            */
+> /* A B ab */
 > #@#i#i#i############
 > #      +           #
 > #      +M++++++++++o
-> #       c#i###i### #
-> #       # +   +  # #
-> #       # +++ +  # #
-> #       #   + +  # #
-> #       # ++%++  # #
-> #       # + +    # #
-> #       #pA+A++++o #
+> #       . /*x   y*/#
+> #       c###i###i# #
+> #       #   +   +  #
+> #       #   +++ +  #
+> #       #     + +  #
+> #       #   ++%++  #
+> #       #   + +    #
+> #       #  pA+A++o #
 > #       ########## #
 > #                  #
 > ####################
+> -->
 > ```
 
 ### 4.2 From 2D Diagrams to 3D Blocks and the Conduit Graph
